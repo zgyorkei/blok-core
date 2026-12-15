@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import {FloorPlanModel} from '../types/floorplan';
 import {ProjectParts} from '../types/project';
 
 /**
@@ -22,6 +23,8 @@ export interface ProjectPart<T = unknown> {
   media?(value: T): Iterable<string>;
   /** What a desktop save sends of it; the part as it is when absent. */
   toSave?(value: T | undefined): unknown;
+  /** The plan as the part changes it (a fitted kitchen's arranged units); the plan itself when absent. */
+  plan?(plan: FloorPlanModel, value: T): FloorPlanModel;
   /** Whether the desktop store sends it when making a project (default true). */
   sentOnCreate?: boolean;
 }
@@ -81,4 +84,15 @@ export function partsMedia(source: Partial<ProjectParts>): string[] {
     if (value !== undefined && part.media) files.push(...part.media(value));
   }
   return files;
+}
+
+/** A plan as the registered parts of a document change it, in the order they were registered. */
+export function planWithParts(plan: FloorPlanModel, source: Partial<ProjectParts>): FloorPlanModel {
+  const given = source as Record<string, unknown>;
+  let out = plan;
+  for (const part of parts.values()) {
+    const value = given[part.key];
+    if (value !== undefined && part.plan) out = part.plan(out, value);
+  }
+  return out;
 }

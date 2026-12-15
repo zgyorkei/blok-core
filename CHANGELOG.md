@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.3.0
+
+The views, the project store and the page side of the MCP core, moved out of
+BLOK.AI. The package now ships TSX: React 19, react-dom and lucide-react join
+three as peer dependencies; the app sets Tailwind's `@source` and Vite's
+`optimizeDeps.exclude` (README, Settings an app needs).
+
+- UI (`ui/*`): the plan views and layers, the items, compare and diagnostics
+  panels, pickers, the Blender still panel and the dollhouse overlay; hooks
+  (`ui/hooks/*`), Blender helpers (`ui/blender/*`: `useBlender`, the sheet,
+  the overlap, `dollhouseCamera`) and Street View (`ui/streetview/*`).
+- The shell (`ui/App`) with a project kinds registry (`projects/kinds`,
+  `registerProjectKind`): it opens a project in the view its kind registered.
+- Projects: the format, the browser and desktop stores, the store picker
+  (`projects/index`), autosave, bootstrap and floor plans. A parts registry
+  (`projects/parts`, `registerProjectPart`) stores an app's own parts of a
+  project: revive, empty, media, the desktop save, the plan they change.
+- `registerBlenderScene` (`ui/blender/builder`): `useBlender` renders a scene
+  the app builds; `BlenderSceneInput` takes an app's own parts by module
+  augmentation.
+- The MCP page side (`mcp/core`, `mcp/changes`): a project read, items made and
+  changed, compare and render prompts, for an app's server to bundle.
+- `types/bridge`: the desktop bridge the library uses, as a global
+  `Window.desktop`.
+- Stayed in BLOK.AI for now: the workspace and its kitchen, doors, lamps and
+  garden views, the project list and cards (the site cards and the item mode
+  switch are its own), the walkthrough and the drawn-piece card.
+
 ## 0.2.0
 
 The items core, the sunlight, the render prompts and the 3D scene, moved out of

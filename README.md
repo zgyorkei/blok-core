@@ -20,7 +20,7 @@ Pin a tagged release's tarball, as a dependency in `package.json`:
 
 ```json
 "dependencies": {
-  "blok-core": "https://github.com/zgyorkei/blok-core/archive/refs/tags/v0.2.0.tar.gz"
+  "blok-core": "https://github.com/zgyorkei/blok-core/archive/refs/tags/v0.3.0.tar.gz"
 }
 ```
 
@@ -101,10 +101,77 @@ fitted kitchen and its doors) it passes to the scene builders as `parts`
 (`three/sceneParts`): each part builds its own object, and may name the wall
 openings it fills and the fixtures it stands for.
 
+### Project parts, kinds and the Blender scene
+
+An app's own parts of a project (above) are stored by the registry in
+`projects/parts`: how each is revived from a file, what a new project starts
+with, the media files it points at, what a desktop save sends of it, and how
+it changes the plan it is drawn on.
+
+```ts
+import {registerProjectPart} from 'blok-core/projects/parts';
+
+registerProjectPart<Kitchen>({
+  key: 'kitchen',
+  revive: reviveKitchen,          // the stand-in for a project from before it
+  empty: () => EMPTY_KITCHEN,
+  media: kitchenMedia,            // optional
+  toSave: (kitchen) => ...,       // optional: what a desktop save sends
+  plan: withKitchen,              // optional: the plan as the part changes it
+});
+```
+
+The shell (`ui/App`) opens the app's list at launch and a project in the
+view of its kind; it knows no kind of its own. The app registers each kind
+(`projects/kinds`) and gives its list, which opens a document with
+`open(kind, document)`:
+
+```tsx
+import {App} from 'blok-core/ui/App';
+import {registerProjectKind} from 'blok-core/projects/kinds';
+
+registerProjectKind<ProjectDocument>({
+  id: 'home',
+  view: ({document, onExit}) => <Workspace project={document} onExit={onExit} />,
+  key: (project) => project.id,
+  onOpen: (project) => setActivePlan(project.plan),
+});
+
+<App title="My planner" list={({store, open}) => <MyList store={store} onOpen={(p) => open('home', p)} />} />
+```
+
+`useBlender` (`ui/blender/useBlender`) renders a still of a scene the app
+builds: register the builder with `registerBlenderScene`
+(`ui/blender/builder`); an app with its own parts in the scene adds them to
+`BlenderSceneInput` by module augmentation.
+
+The MCP page side (`mcp/core`) reads a project as the workspace does, for an
+MCP server in the app's main process: the app re-exports it from its own core
+with its registrations and its own tools, and bundles that.
+
+### Settings an app needs
+
+blok-core ships TypeScript and TSX source. Tailwind v4 skips `node_modules`,
+so the app's CSS names the views' source, and Vite compiles the package as
+the app's own:
+
+```css
+@import "tailwindcss";
+@source "../node_modules/blok-core/src";
+```
+
+```ts
+optimizeDeps: {exclude: ['blok-core']},
+```
+
+React 19, react-dom, lucide-react and three are peer dependencies.
+
 ### The desktop bridge
 
-`window.desktop`, what an Electron main process offers its page, is the app's
-own: blok-core declares no globals. The bridges' parts that are about the
+`window.desktop`, what an Electron main process offers its page, is declared by
+blok-core (`types/bridge`, a global `Window.desktop`) with the parts the library
+uses: the projects, the Blender and viewer bridges. An app adds its own parts
+by augmenting `DesktopBridge`. The bridges' parts that are about the
 model (`BlenderBridge`, `ViewerPublishBridge` and the payloads they pass) are
 in `types/items` for an app to put together.
 
