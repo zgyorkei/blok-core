@@ -15,6 +15,11 @@
     "./data/*": "./src/data/*.ts",
     "./three/*": "./src/three/*.ts",
     "./projects/*": "./src/projects/*.ts",
+    "./mcp/*": "./src/mcp/*.ts",
+    "./ui/hooks/*": "./src/ui/hooks/*.ts",
+    "./ui/blender/*": "./src/ui/blender/*.ts",
+    "./ui/streetview/*": "./src/ui/streetview/*.ts",
+    "./ui/*": "./src/ui/*.tsx",
     "./package.json": "./package.json"
   },
   "files": [
@@ -34,12 +39,20 @@
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "@types/three": "^0.186.0",
+    "lucide-react": "^0.546.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "three": "^0.186.1",
     "typescript": "^7.0.2",
     "vitest": "^5.0.5"
   },
   "peerDependencies": {
-    "three": "^0.186.1"
+    "three": "^0.186.1",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "lucide-react": "^0.546.0"
   }
 }

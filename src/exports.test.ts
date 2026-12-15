@@ -15,21 +15,29 @@ import {describe, expect, it} from 'vitest';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as {exports: Record<string, string>};
 
-/** The .ts modules (not tests) an export pattern such as "./src/data/*.ts" reaches. */
+/** The modules (not tests) an export pattern such as "./src/data/*.ts" or "./src/ui/*.tsx" reaches, in its folder and below. */
 function modulesOf(target: string): string[] {
-  if (!target.endsWith('/*.ts')) return [];
-  const dir = join(root, target.slice(0, -'/*.ts'.length));
-  return readdirSync(dir, {withFileTypes: true})
-    .filter((entry) => entry.isFile() && entry.name.endsWith('.ts') && !entry.name.endsWith('.test.ts'))
-    .map((entry) => join(dir, entry.name));
+  const match = /^(.*)\/\*(\.tsx?)$/.exec(target);
+  if (!match) return [];
+  const [, folder, ext] = match;
+  const walk = (dir: string): string[] =>
+    readdirSync(dir, {withFileTypes: true}).flatMap((entry) => {
+      const path = join(dir, entry.name);
+      if (entry.isDirectory()) return walk(path);
+      return entry.name.endsWith(ext) && !/\.test\.tsx?$/.test(entry.name) ? [path] : [];
+    });
+  return walk(join(root, folder));
 }
 
-const modules = Object.values(pkg.exports).flatMap(modulesOf);
+/** What a module may import besides the package: three, React and the icons, the peer dependencies. */
+const PEERS = /^(three|react|react-dom|lucide-react)(\/|$)/;
+
+const modules = [...new Set(Object.values(pkg.exports).flatMap(modulesOf))];
 
 describe('the exports', () => {
-  it('reach the types, the data, the 3D scene and the projects', () => {
+  it('reach the types, the data, the 3D scene, the projects, the UI and the MCP core', () => {
     expect(Object.keys(pkg.exports)).toEqual(
-      expect.arrayContaining(['./types/*', './data/*', './three/*', './projects/*']),
+      expect.arrayContaining(['./types/*', './data/*', './three/*', './projects/*', './ui/*', './ui/hooks/*', './mcp/*']),
     );
     expect(modules.length).toBeGreaterThan(20);
   });
@@ -43,10 +51,10 @@ describe('the exports', () => {
     const outside: string[] = [];
     for (const file of modules) {
       const source = readFileSync(file, 'utf8');
-      for (const [, spec] of source.matchAll(/from '([^']+)'/g)) {
+      for (const [, spec] of source.matchAll(/(?:from |import\(|import )'([^']+)'/g)) {
         if (spec.startsWith('.')) {
           if (relative(join(root, 'src'), join(dirname(file), spec)).startsWith('..')) outside.push(`${file}: ${spec}`);
-        } else if (spec !== 'three' && !spec.startsWith('three/')) {
+        } else if (!PEERS.test(spec)) {
           outside.push(`${relative(root, file)}: ${spec}`);
         }
       }
