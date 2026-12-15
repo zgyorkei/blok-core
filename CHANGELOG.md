@@ -7,8 +7,10 @@ BLOK.AI. The package now ships TSX: React 19, react-dom and lucide-react join
 three as peer dependencies; the app sets Tailwind's `@source` and Vite's
 `optimizeDeps.exclude` (README, Settings an app needs).
 
-- UI (`ui/*`): the plan views and layers, the items, compare and diagnostics
-  panels, pickers, the Blender still panel and the dollhouse overlay; hooks
+- UI (`ui/*`): the plan layers (structure, services, guides, wall edits, the
+  derived plan source), the 3D room view, the item list, layer, lighting and
+  model queue cards, compare and diagnostics, the pickers, the Blender still
+  panel and the dollhouse overlay; hooks
   (`ui/hooks/*`), Blender helpers (`ui/blender/*`: `useBlender`, the sheet,
   the overlap, `dollhouseCamera`) and Street View (`ui/streetview/*`).
 - The shell (`ui/App`) with a project kinds registry (`projects/kinds`,
@@ -24,9 +26,12 @@ three as peer dependencies; the app sets Tailwind's `@source` and Vite's
   changed, compare and render prompts, for an app's server to bundle.
 - `types/bridge`: the desktop bridge the library uses, as a global
   `Window.desktop`.
-- Stayed in BLOK.AI for now: the workspace and its kitchen, doors, lamps and
-  garden views, the project list and cards (the site cards and the item mode
-  switch are its own), the walkthrough and the drawn-piece card.
+- Stayed in BLOK.AI for now, because they still use its kitchen, doors,
+  lamps, plants, designs, blueprints or sites, which need seams first: the
+  workspace, the floor plan, the derived plan layers, the isometric view, the
+  room inspector and visualiser, the day light panel, the items panel with its
+  model card, and the project list and cards. The walkthrough and the
+  drawn-piece card stay for good.
 
 ## 0.2.1
 
