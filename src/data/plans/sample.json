@@ -1,0 +1,1280 @@
+{
+  "apartmentCode": "Sample flat",
+  "unitTitle": "A made-up two-bedroom flat to try the app on",
+  "rooms": [
+    {
+      "id": "01_hall",
+      "code": "01",
+      "name": "Entrance hall",
+      "englishName": "Entrance Hall",
+      "floorFinish": "Porcelain tile",
+      "polygon": [
+        {
+          "x": 3.5,
+          "y": 0
+        },
+        {
+          "x": 5.5,
+          "y": 0
+        },
+        {
+          "x": 5.5,
+          "y": 4.4
+        },
+        {
+          "x": 3.5,
+          "y": 4.4
+        }
+      ],
+      "color": "#dedbd2",
+      "statedArea": 8.8,
+      "calculatedArea": 8.8,
+      "perimeter": 12.8,
+      "labelPosition": {
+        "x": 4.55,
+        "y": 1.55
+      },
+      "description": "Entrance Hall, porcelain tile, 8.80 m². Part of the sample plan.",
+      "windows": [],
+      "doors": [
+        "entrance",
+        "door_bedroom",
+        "door_main_bedroom",
+        "door_bathroom",
+        "door_living"
+      ],
+      "features": [
+        "Floor finish: Porcelain tile",
+        "Area 8,80 m²"
+      ]
+    },
+    {
+      "id": "02_bedroom",
+      "code": "02",
+      "name": "Bedroom",
+      "englishName": "Bedroom",
+      "floorFinish": "Oak parquet",
+      "polygon": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 3.4,
+          "y": 0
+        },
+        {
+          "x": 3.4,
+          "y": 3.3
+        },
+        {
+          "x": 0,
+          "y": 3.3
+        }
+      ],
+      "color": "#e9e2d6",
+      "statedArea": 11.22,
+      "calculatedArea": 11.22,
+      "perimeter": 13.4,
+      "labelPosition": {
+        "x": 1.7,
+        "y": 1.65
+      },
+      "description": "Bedroom, oak parquet, 11.22 m². Part of the sample plan.",
+      "windows": [
+        "window_bedroom"
+      ],
+      "doors": [
+        "door_bedroom"
+      ],
+      "features": [
+        "Floor finish: Oak parquet",
+        "Area 11,22 m²"
+      ]
+    },
+    {
+      "id": "03_main_bedroom",
+      "code": "03",
+      "name": "Main bedroom",
+      "englishName": "Main Bedroom",
+      "floorFinish": "Oak parquet",
+      "polygon": [
+        {
+          "x": 0,
+          "y": 3.4
+        },
+        {
+          "x": 3.4,
+          "y": 3.4
+        },
+        {
+          "x": 3.4,
+          "y": 7
+        },
+        {
+          "x": 0,
+          "y": 7
+        }
+      ],
+      "color": "#e4ddd0",
+      "statedArea": 12.24,
+      "calculatedArea": 12.24,
+      "perimeter": 14,
+      "labelPosition": {
+        "x": 1.7,
+        "y": 5.2
+      },
+      "description": "Main Bedroom, oak parquet, 12.24 m². Part of the sample plan.",
+      "windows": [
+        "window_main_bedroom",
+        "balcony_door_bedroom"
+      ],
+      "doors": [
+        "door_main_bedroom"
+      ],
+      "features": [
+        "Floor finish: Oak parquet",
+        "Area 12,24 m²"
+      ]
+    },
+    {
+      "id": "04_bathroom",
+      "code": "04",
+      "name": "Bathroom",
+      "englishName": "Bathroom",
+      "floorFinish": "Ceramic tile",
+      "polygon": [
+        {
+          "x": 3.5,
+          "y": 4.5
+        },
+        {
+          "x": 5.5,
+          "y": 4.5
+        },
+        {
+          "x": 5.5,
+          "y": 7
+        },
+        {
+          "x": 3.5,
+          "y": 7
+        }
+      ],
+      "color": "#d9e3ea",
+      "statedArea": 5,
+      "calculatedArea": 5,
+      "perimeter": 9,
+      "labelPosition": {
+        "x": 4.3,
+        "y": 5.65
+      },
+      "description": "Bathroom, ceramic tile, 5.00 m². Part of the sample plan.",
+      "windows": [],
+      "doors": [
+        "door_bathroom"
+      ],
+      "features": [
+        "Floor finish: Ceramic tile",
+        "Area 5,00 m²"
+      ]
+    },
+    {
+      "id": "05_kitchen",
+      "code": "05",
+      "name": "Kitchen",
+      "englishName": "Kitchen",
+      "floorFinish": "Porcelain tile",
+      "polygon": [
+        {
+          "x": 5.7,
+          "y": 0
+        },
+        {
+          "x": 10,
+          "y": 0
+        },
+        {
+          "x": 10,
+          "y": 2.9
+        },
+        {
+          "x": 5.7,
+          "y": 2.9
+        }
+      ],
+      "color": "#e6dde6",
+      "statedArea": 12.47,
+      "calculatedArea": 12.47,
+      "perimeter": 14.4,
+      "labelPosition": {
+        "x": 7.85,
+        "y": 1.45
+      },
+      "description": "Kitchen, porcelain tile, 12.47 m². Part of the sample plan. It shares one open space with the living room.",
+      "windows": [
+        "window_kitchen"
+      ],
+      "doors": [],
+      "features": [
+        "Floor finish: Porcelain tile",
+        "Area 12,47 m²"
+      ]
+    },
+    {
+      "id": "06_living",
+      "code": "06",
+      "name": "Living room",
+      "englishName": "Living Room",
+      "floorFinish": "Oak parquet",
+      "polygon": [
+        {
+          "x": 5.7,
+          "y": 2.9
+        },
+        {
+          "x": 10,
+          "y": 2.9
+        },
+        {
+          "x": 10,
+          "y": 7
+        },
+        {
+          "x": 5.7,
+          "y": 7
+        }
+      ],
+      "color": "#dfe6dc",
+      "statedArea": 17.63,
+      "calculatedArea": 17.63,
+      "perimeter": 16.8,
+      "labelPosition": {
+        "x": 7.85,
+        "y": 4.95
+      },
+      "description": "Living Room, oak parquet, 17.63 m². Part of the sample plan. It shares one open space with the kitchen.",
+      "windows": [
+        "window_living",
+        "balcony_door_living"
+      ],
+      "doors": [
+        "door_living"
+      ],
+      "features": [
+        "Floor finish: Oak parquet",
+        "Area 17,63 m²"
+      ]
+    },
+    {
+      "id": "e1_balcony",
+      "code": "E1",
+      "name": "Balcony",
+      "englishName": "Balcony",
+      "floorFinish": "Frost-proof tile",
+      "polygon": [
+        {
+          "x": 0.3,
+          "y": 7.3
+        },
+        {
+          "x": 9.7,
+          "y": 7.3
+        },
+        {
+          "x": 9.7,
+          "y": 8.8
+        },
+        {
+          "x": 0.3,
+          "y": 8.8
+        }
+      ],
+      "color": "#dde4e4",
+      "statedArea": 14.1,
+      "calculatedArea": 14.1,
+      "perimeter": 21.8,
+      "labelPosition": {
+        "x": 5,
+        "y": 8.05
+      },
+      "description": "Balcony, frost-proof tile, 14.10 m². Part of the sample plan. Its open sides have a balustrade.",
+      "windows": [
+        "balcony_door_bedroom",
+        "balcony_door_living"
+      ],
+      "doors": [],
+      "features": [
+        "Floor finish: Frost-proof tile",
+        "Area 14,10 m²"
+      ]
+    }
+  ],
+  "walls": [
+    {
+      "id": "northa",
+      "start": {
+        "x": -0.3,
+        "y": -0.15
+      },
+      "end": {
+        "x": 4,
+        "y": -0.15
+      },
+      "thickness": 0.3,
+      "type": "party_wall",
+      "isLoadBearing": true,
+      "material": "masonry"
+    },
+    {
+      "id": "northb",
+      "start": {
+        "x": 5,
+        "y": -0.15
+      },
+      "end": {
+        "x": 10.3,
+        "y": -0.15
+      },
+      "thickness": 0.3,
+      "type": "party_wall",
+      "isLoadBearing": true,
+      "material": "masonry"
+    },
+    {
+      "id": "westa",
+      "start": {
+        "x": -0.15,
+        "y": -0.3
+      },
+      "end": {
+        "x": -0.15,
+        "y": 1
+      },
+      "thickness": 0.3,
+      "type": "exterior",
+      "isLoadBearing": true,
+      "material": "masonry"
+    },
+    {
+      "id": "westb",
+      "start": {
+        "x": -0.15,
+        "y": 2.4
+      },
+      "end": {
+        "x": -0.15,
+        "y": 4.6
+      },
+      "thickness": 0.3,
+      "type": "exterior",
+      "isLoadBearing": true,
+      "material": "masonry"
+    },
+    {
+      "id": "westc",
+      "start": {
+        "x": -0.15,
+        "y": 5.8
+      },
+      "end": {
+        "x": -0.15,
+        "y": 7.3
+      },
+      "thickness": 0.3,
+      "type": "exterior",
+      "isLoadBearing": true,
+      "material": "masonry"
+    },
+    {
+      "id": "easta",
+      "start": {
+        "x": 10.15,
+        "y": -0.3
+      },
+      "end": {
+        "x": 10.15,
+        "y": 0.8
+      },
+      "thickness": 0.3,
+      "type": "exterior",
+      "isLoadBearing": true,
+      "material": "masonry"
+    },
+    {
+      "id": "eastb",
+      "start": {
+        "x": 10.15,
+        "y": 2
+      },
+      "end": {
+        "x": 10.15,
+        "y": 4
+      },
+      "thickness": 0.3,
+      "type": "exterior",
+      "isLoadBearing": true,
+      "material": "masonry"
+    },
+    {
+      "id": "eastc",
+      "start": {
+        "x": 10.15,
+        "y": 5.6
+      },
+      "end": {
+        "x": 10.15,
+        "y": 7.3
+      },
+      "thickness": 0.3,
+      "type": "exterior",
+      "isLoadBearing": true,
+      "material": "masonry"
+    },
+    {
+      "id": "southa",
+      "start": {
+        "x": -0.3,
+        "y": 7.15
+      },
+      "end": {
+        "x": 1.2,
+        "y": 7.15
+      },
+      "thickness": 0.3,
+      "type": "exterior",
+      "isLoadBearing": true,
+      "material": "masonry"
+    },
+    {
+      "id": "southb",
+      "start": {
+        "x": 2.2,
+        "y": 7.15
+      },
+      "end": {
+        "x": 7,
+        "y": 7.15
+      },
+      "thickness": 0.3,
+      "type": "exterior",
+      "isLoadBearing": true,
+      "material": "masonry"
+    },
+    {
+      "id": "southc",
+      "start": {
+        "x": 8.6,
+        "y": 7.15
+      },
+      "end": {
+        "x": 10.3,
+        "y": 7.15
+      },
+      "thickness": 0.3,
+      "type": "exterior",
+      "isLoadBearing": true,
+      "material": "masonry"
+    },
+    {
+      "id": "spinea",
+      "start": {
+        "x": 5.6,
+        "y": 0
+      },
+      "end": {
+        "x": 5.6,
+        "y": 3.2
+      },
+      "thickness": 0.2,
+      "type": "interior_partition",
+      "isLoadBearing": true,
+      "material": "concrete"
+    },
+    {
+      "id": "spineb",
+      "start": {
+        "x": 5.6,
+        "y": 4.1
+      },
+      "end": {
+        "x": 5.6,
+        "y": 7
+      },
+      "thickness": 0.2,
+      "type": "interior_partition",
+      "isLoadBearing": true,
+      "material": "concrete"
+    },
+    {
+      "id": "halla",
+      "start": {
+        "x": 3.45,
+        "y": 0
+      },
+      "end": {
+        "x": 3.45,
+        "y": 2.3
+      },
+      "thickness": 0.1,
+      "type": "interior_partition",
+      "isLoadBearing": false,
+      "material": "partition"
+    },
+    {
+      "id": "hallb",
+      "start": {
+        "x": 3.45,
+        "y": 3.2
+      },
+      "end": {
+        "x": 3.45,
+        "y": 3.5
+      },
+      "thickness": 0.1,
+      "type": "interior_partition",
+      "isLoadBearing": false,
+      "material": "partition"
+    },
+    {
+      "id": "hallc",
+      "start": {
+        "x": 3.45,
+        "y": 4.3
+      },
+      "end": {
+        "x": 3.45,
+        "y": 7
+      },
+      "thickness": 0.1,
+      "type": "interior_partition",
+      "isLoadBearing": false,
+      "material": "partition"
+    },
+    {
+      "id": "bedsa",
+      "start": {
+        "x": 0,
+        "y": 3.35
+      },
+      "end": {
+        "x": 3.45,
+        "y": 3.35
+      },
+      "thickness": 0.1,
+      "type": "interior_partition",
+      "isLoadBearing": false,
+      "material": "partition"
+    },
+    {
+      "id": "batha",
+      "start": {
+        "x": 3.45,
+        "y": 4.45
+      },
+      "end": {
+        "x": 3.9,
+        "y": 4.45
+      },
+      "thickness": 0.1,
+      "type": "interior_partition",
+      "isLoadBearing": false,
+      "material": "partition"
+    },
+    {
+      "id": "bathb",
+      "start": {
+        "x": 4.7,
+        "y": 4.45
+      },
+      "end": {
+        "x": 5.6,
+        "y": 4.45
+      },
+      "thickness": 0.1,
+      "type": "interior_partition",
+      "isLoadBearing": false,
+      "material": "partition"
+    },
+    {
+      "id": "parapet_sa",
+      "start": {
+        "x": 0.15,
+        "y": 8.875
+      },
+      "end": {
+        "x": 9.85,
+        "y": 8.875
+      },
+      "thickness": 0.15,
+      "type": "balcony_parapet",
+      "isLoadBearing": true
+    },
+    {
+      "id": "parapet_wa",
+      "start": {
+        "x": 0.225,
+        "y": 7.3
+      },
+      "end": {
+        "x": 0.225,
+        "y": 8.95
+      },
+      "thickness": 0.15,
+      "type": "balcony_parapet",
+      "isLoadBearing": true
+    },
+    {
+      "id": "parapet_ea",
+      "start": {
+        "x": 9.775,
+        "y": 7.3
+      },
+      "end": {
+        "x": 9.775,
+        "y": 8.95
+      },
+      "thickness": 0.15,
+      "type": "balcony_parapet",
+      "isLoadBearing": true
+    }
+  ],
+  "openings": [
+    {
+      "id": "entrance",
+      "type": "door",
+      "start": {
+        "x": 4,
+        "y": -0.15
+      },
+      "end": {
+        "x": 5,
+        "y": -0.15
+      },
+      "width": 1,
+      "height": 2.1,
+      "hinge": {
+        "x": 4,
+        "y": -0.15
+      },
+      "leafTip": {
+        "x": 4,
+        "y": 0.85
+      },
+      "label": "Entrance door 100×210 cm",
+      "roomId": "01_hall"
+    },
+    {
+      "id": "door_bedroom",
+      "type": "door",
+      "start": {
+        "x": 3.45,
+        "y": 2.3
+      },
+      "end": {
+        "x": 3.45,
+        "y": 3.2
+      },
+      "width": 0.9,
+      "height": 2.1,
+      "hinge": {
+        "x": 3.45,
+        "y": 2.3
+      },
+      "leafTip": {
+        "x": 2.55,
+        "y": 2.3
+      },
+      "label": "Door 90×210 cm",
+      "roomId": "02_bedroom"
+    },
+    {
+      "id": "door_main_bedroom",
+      "type": "door",
+      "start": {
+        "x": 3.45,
+        "y": 3.5
+      },
+      "end": {
+        "x": 3.45,
+        "y": 4.3
+      },
+      "width": 0.8,
+      "height": 2.1,
+      "hinge": {
+        "x": 3.45,
+        "y": 4.3
+      },
+      "leafTip": {
+        "x": 2.65,
+        "y": 4.3
+      },
+      "label": "Door 80×210 cm",
+      "roomId": "03_main_bedroom"
+    },
+    {
+      "id": "door_bathroom",
+      "type": "door",
+      "start": {
+        "x": 3.9,
+        "y": 4.45
+      },
+      "end": {
+        "x": 4.7,
+        "y": 4.45
+      },
+      "width": 0.8,
+      "height": 2.1,
+      "hinge": {
+        "x": 3.9,
+        "y": 4.45
+      },
+      "leafTip": {
+        "x": 3.9,
+        "y": 5.25
+      },
+      "label": "Door 80×210 cm",
+      "roomId": "04_bathroom"
+    },
+    {
+      "id": "door_living",
+      "type": "door",
+      "start": {
+        "x": 5.6,
+        "y": 3.2
+      },
+      "end": {
+        "x": 5.6,
+        "y": 4.1
+      },
+      "width": 0.9,
+      "height": 2.1,
+      "hinge": {
+        "x": 5.6,
+        "y": 3.2
+      },
+      "leafTip": {
+        "x": 6.5,
+        "y": 3.2
+      },
+      "label": "Door 90×210 cm",
+      "roomId": "06_living"
+    },
+    {
+      "id": "window_bedroom",
+      "type": "window",
+      "start": {
+        "x": -0.15,
+        "y": 1
+      },
+      "end": {
+        "x": -0.15,
+        "y": 2.4
+      },
+      "width": 1.4,
+      "height": 1.5,
+      "sillHeight": 0.9,
+      "label": "Window 140×150 cm",
+      "roomId": "02_bedroom"
+    },
+    {
+      "id": "window_main_bedroom",
+      "type": "window",
+      "start": {
+        "x": -0.15,
+        "y": 4.6
+      },
+      "end": {
+        "x": -0.15,
+        "y": 5.8
+      },
+      "width": 1.2,
+      "height": 1.5,
+      "sillHeight": 0.9,
+      "label": "Window 120×150 cm",
+      "roomId": "03_main_bedroom"
+    },
+    {
+      "id": "balcony_door_bedroom",
+      "type": "window",
+      "start": {
+        "x": 1.2,
+        "y": 7.15
+      },
+      "end": {
+        "x": 2.2,
+        "y": 7.15
+      },
+      "width": 1,
+      "height": 2.25,
+      "sillHeight": 0,
+      "label": "Balcony door 100×225 cm (glazed door)",
+      "roomId": "03_main_bedroom"
+    },
+    {
+      "id": "window_kitchen",
+      "type": "window",
+      "start": {
+        "x": 10.15,
+        "y": 0.8
+      },
+      "end": {
+        "x": 10.15,
+        "y": 2
+      },
+      "width": 1.2,
+      "height": 1.2,
+      "sillHeight": 1.05,
+      "label": "Window 120×120 cm",
+      "roomId": "05_kitchen"
+    },
+    {
+      "id": "window_living",
+      "type": "window",
+      "start": {
+        "x": 10.15,
+        "y": 4
+      },
+      "end": {
+        "x": 10.15,
+        "y": 5.6
+      },
+      "width": 1.6,
+      "height": 1.5,
+      "sillHeight": 0.9,
+      "label": "Window 160×150 cm",
+      "roomId": "06_living"
+    },
+    {
+      "id": "balcony_door_living",
+      "type": "window",
+      "start": {
+        "x": 7,
+        "y": 7.15
+      },
+      "end": {
+        "x": 8.6,
+        "y": 7.15
+      },
+      "width": 1.6,
+      "height": 2.25,
+      "sillHeight": 0,
+      "label": "Balcony door 160×225 cm (glazed door)",
+      "roomId": "06_living"
+    }
+  ],
+  "appliances": [
+    {
+      "id": "worktop_1",
+      "name": "Kitchen worktop",
+      "room": "kitchen",
+      "roomId": "05_kitchen",
+      "type": "counter",
+      "outlineColor": "green",
+      "x": 6,
+      "y": 0,
+      "width": 1.2,
+      "height": 0.6,
+      "rotation": 0,
+      "details": {
+        "notes": "Kitchen worktop, in the sample plan."
+      }
+    },
+    {
+      "id": "sink",
+      "name": "Kitchen sink",
+      "room": "kitchen",
+      "roomId": "05_kitchen",
+      "type": "sink",
+      "outlineColor": "green",
+      "x": 7.2,
+      "y": 0,
+      "width": 0.8,
+      "height": 0.6,
+      "rotation": 0,
+      "details": {
+        "notes": "Kitchen sink, in the sample plan."
+      }
+    },
+    {
+      "id": "worktop_2",
+      "name": "Kitchen worktop",
+      "room": "kitchen",
+      "roomId": "05_kitchen",
+      "type": "counter",
+      "outlineColor": "green",
+      "x": 8,
+      "y": 0,
+      "width": 0.6,
+      "height": 0.6,
+      "rotation": 0,
+      "details": {
+        "notes": "Kitchen worktop, in the sample plan."
+      }
+    },
+    {
+      "id": "hob",
+      "name": "Hob",
+      "room": "kitchen",
+      "roomId": "05_kitchen",
+      "type": "cooktop",
+      "outlineColor": "green",
+      "x": 8.6,
+      "y": 0,
+      "width": 0.6,
+      "height": 0.6,
+      "rotation": 0,
+      "details": {
+        "notes": "Hob, in the sample plan."
+      }
+    },
+    {
+      "id": "worktop_3",
+      "name": "Kitchen worktop",
+      "room": "kitchen",
+      "roomId": "05_kitchen",
+      "type": "counter",
+      "outlineColor": "green",
+      "x": 9.2,
+      "y": 0,
+      "width": 0.8,
+      "height": 0.6,
+      "rotation": 0,
+      "details": {
+        "notes": "Kitchen worktop, in the sample plan."
+      }
+    },
+    {
+      "id": "bathtub",
+      "name": "Bathtub",
+      "room": "bathroom",
+      "roomId": "04_bathroom",
+      "type": "bathtub",
+      "outlineColor": "orange",
+      "x": 3.5,
+      "y": 6.3,
+      "width": 1.7,
+      "height": 0.7,
+      "rotation": 0,
+      "details": {
+        "notes": "Bathtub, in the sample plan."
+      }
+    },
+    {
+      "id": "washbasin",
+      "name": "Washbasin",
+      "room": "bathroom",
+      "roomId": "04_bathroom",
+      "type": "vanity_sink",
+      "outlineColor": "orange",
+      "x": 5.05,
+      "y": 4.95,
+      "width": 0.45,
+      "height": 0.6,
+      "rotation": 0,
+      "details": {
+        "notes": "Washbasin, in the sample plan."
+      }
+    },
+    {
+      "id": "washing_machine",
+      "name": "Washing machine",
+      "room": "bathroom",
+      "roomId": "04_bathroom",
+      "type": "washing_machine",
+      "outlineColor": "orange",
+      "x": 4.9,
+      "y": 5.62,
+      "width": 0.6,
+      "height": 0.6,
+      "rotation": 0,
+      "details": {
+        "notes": "Washing machine, in the sample plan."
+      }
+    },
+    {
+      "id": "wc",
+      "name": "Wall-hung WC",
+      "room": "bathroom",
+      "roomId": "04_bathroom",
+      "type": "toilet",
+      "outlineColor": "orange",
+      "x": 3.5,
+      "y": 5.5,
+      "width": 0.56,
+      "height": 0.35,
+      "rotation": 0,
+      "details": {
+        "notes": "Wall-hung WC, in the sample plan."
+      }
+    },
+    {
+      "id": "towel_radiator",
+      "name": "Towel radiator",
+      "room": "bathroom",
+      "roomId": "04_bathroom",
+      "type": "towel_radiator",
+      "outlineColor": "orange",
+      "x": 3.5,
+      "y": 4.7,
+      "width": 0.09,
+      "height": 0.5,
+      "rotation": 0,
+      "details": {
+        "notes": "Towel radiator, in the sample plan."
+      }
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "dim_00",
+      "p1": {
+        "x": 3.5,
+        "y": 0.35
+      },
+      "p2": {
+        "x": 5.5,
+        "y": 0.35
+      },
+      "offset": 0,
+      "value": 2,
+      "formattedValue": "2,00",
+      "orientation": "horizontal",
+      "roomId": "01_hall",
+      "description": "2,00 on the plan, measured 2.000 m"
+    },
+    {
+      "id": "dim_01",
+      "p1": {
+        "x": 3.85,
+        "y": 0
+      },
+      "p2": {
+        "x": 3.85,
+        "y": 4.4
+      },
+      "offset": 0,
+      "value": 4.4,
+      "formattedValue": "4,40",
+      "orientation": "vertical",
+      "roomId": "01_hall",
+      "description": "4,40 on the plan, measured 4.400 m"
+    },
+    {
+      "id": "dim_02",
+      "p1": {
+        "x": 0,
+        "y": 0.35
+      },
+      "p2": {
+        "x": 3.4,
+        "y": 0.35
+      },
+      "offset": 0,
+      "value": 3.4,
+      "formattedValue": "3,40",
+      "orientation": "horizontal",
+      "roomId": "02_bedroom",
+      "description": "3,40 on the plan, measured 3.400 m"
+    },
+    {
+      "id": "dim_03",
+      "p1": {
+        "x": 0.35,
+        "y": 0
+      },
+      "p2": {
+        "x": 0.35,
+        "y": 3.3
+      },
+      "offset": 0,
+      "value": 3.3,
+      "formattedValue": "3,30",
+      "orientation": "vertical",
+      "roomId": "02_bedroom",
+      "description": "3,30 on the plan, measured 3.300 m"
+    },
+    {
+      "id": "dim_04",
+      "p1": {
+        "x": 0,
+        "y": 3.75
+      },
+      "p2": {
+        "x": 3.4,
+        "y": 3.75
+      },
+      "offset": 0,
+      "value": 3.4,
+      "formattedValue": "3,40",
+      "orientation": "horizontal",
+      "roomId": "03_main_bedroom",
+      "description": "3,40 on the plan, measured 3.400 m"
+    },
+    {
+      "id": "dim_05",
+      "p1": {
+        "x": 0.35,
+        "y": 3.4
+      },
+      "p2": {
+        "x": 0.35,
+        "y": 7
+      },
+      "offset": 0,
+      "value": 3.6,
+      "formattedValue": "3,60",
+      "orientation": "vertical",
+      "roomId": "03_main_bedroom",
+      "description": "3,60 on the plan, measured 3.600 m"
+    },
+    {
+      "id": "dim_06",
+      "p1": {
+        "x": 3.5,
+        "y": 4.85
+      },
+      "p2": {
+        "x": 5.5,
+        "y": 4.85
+      },
+      "offset": 0,
+      "value": 2,
+      "formattedValue": "2,00",
+      "orientation": "horizontal",
+      "roomId": "04_bathroom",
+      "description": "2,00 on the plan, measured 2.000 m"
+    },
+    {
+      "id": "dim_07",
+      "p1": {
+        "x": 5.15,
+        "y": 4.5
+      },
+      "p2": {
+        "x": 5.15,
+        "y": 7
+      },
+      "offset": 0,
+      "value": 2.5,
+      "formattedValue": "2,50",
+      "orientation": "vertical",
+      "roomId": "04_bathroom",
+      "description": "2,50 on the plan, measured 2.500 m"
+    },
+    {
+      "id": "dim_08",
+      "p1": {
+        "x": 5.7,
+        "y": 0.35
+      },
+      "p2": {
+        "x": 10,
+        "y": 0.35
+      },
+      "offset": 0,
+      "value": 4.3,
+      "formattedValue": "4,30",
+      "orientation": "horizontal",
+      "roomId": "05_kitchen",
+      "description": "4,30 on the plan, measured 4.300 m"
+    },
+    {
+      "id": "dim_09",
+      "p1": {
+        "x": 6.05,
+        "y": 0
+      },
+      "p2": {
+        "x": 6.05,
+        "y": 2.9
+      },
+      "offset": 0,
+      "value": 2.9,
+      "formattedValue": "2,90",
+      "orientation": "vertical",
+      "roomId": "05_kitchen",
+      "description": "2,90 on the plan, measured 2.900 m"
+    },
+    {
+      "id": "dim_10",
+      "p1": {
+        "x": 5.7,
+        "y": 3.25
+      },
+      "p2": {
+        "x": 10,
+        "y": 3.25
+      },
+      "offset": 0,
+      "value": 4.3,
+      "formattedValue": "4,30",
+      "orientation": "horizontal",
+      "roomId": "06_living",
+      "description": "4,30 on the plan, measured 4.300 m"
+    },
+    {
+      "id": "dim_11",
+      "p1": {
+        "x": 6.05,
+        "y": 2.9
+      },
+      "p2": {
+        "x": 6.05,
+        "y": 7
+      },
+      "offset": 0,
+      "value": 4.1,
+      "formattedValue": "4,10",
+      "orientation": "vertical",
+      "roomId": "06_living",
+      "description": "4,10 on the plan, measured 4.100 m"
+    },
+    {
+      "id": "dim_12",
+      "p1": {
+        "x": 0.3,
+        "y": 7.65
+      },
+      "p2": {
+        "x": 9.7,
+        "y": 7.65
+      },
+      "offset": 0,
+      "value": 9.4,
+      "formattedValue": "9,40",
+      "orientation": "horizontal",
+      "roomId": "e1_balcony",
+      "description": "9,40 on the plan, measured 9.400 m"
+    },
+    {
+      "id": "dim_13",
+      "p1": {
+        "x": 0.65,
+        "y": 7.3
+      },
+      "p2": {
+        "x": 0.65,
+        "y": 8.8
+      },
+      "offset": 0,
+      "value": 1.5,
+      "formattedValue": "1,50",
+      "orientation": "vertical",
+      "roomId": "e1_balcony",
+      "description": "1,50 on the plan, measured 1.500 m"
+    }
+  ],
+  "boundingBox": {
+    "minX": -0.45,
+    "maxX": 10.45,
+    "minY": -0.45,
+    "maxY": 9.025,
+    "width": 10.9,
+    "height": 9.475
+  },
+  "ceilingHeight": 2.65,
+  "grossArea": 80.56,
+  "netLivingArea": 67.36,
+  "balconyArea": 14.1
+}

@@ -1,0 +1,38 @@
+{
+  "name": "blok-core",
+  "version": "0.1.0",
+  "description": "The shared plan model of BLOK.AI: floor plans, items and projects, as TypeScript source.",
+  "license": "Apache-2.0",
+  "author": "zgyorkei",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zgyorkei/blok-core.git"
+  },
+  "type": "module",
+  "exports": {
+    "./types/*": "./src/types/*.ts",
+    "./data/plans/*": "./src/data/plans/*",
+    "./data/*": "./src/data/*.ts",
+    "./projects/*": "./src/projects/*.ts",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "!src/**/*.test.ts",
+    "scripts",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "test": "vitest run",
+    "sample-plan": "node scripts/make-sample-plan.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.5"
+  }
+}
