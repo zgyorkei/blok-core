@@ -5,8 +5,10 @@ types of a floor plan, the items placed on it and the project that keeps them,
 and the plain functions that work on them (scale, openings, walls closed and
 edited, guides, footprints, fixtures, ceilings, the terrace edge, where things
 are in a view, walking through the flat, rooms' totals, offers, comparing two
-projects). No React, no Three.js, no Electron and no Node APIs: only
-TypeScript, so any app that plans on a floor plan can build on it.
+projects); the item types and how a piece is classified, the sunlight, the
+prompts a render is asked with, and the 3D scene drawn with three.js. No React,
+no Electron and no Node APIs: TypeScript, and three.js for the scene only, so
+any app that plans on a floor plan can build on it.
 
 It ships as TypeScript source, not built JavaScript. A consumer compiles it
 with its own toolchain: Vite, esbuild, Vitest, tsx and TypeScript's `tsc`
@@ -18,7 +20,7 @@ Pin a tagged release's tarball, as a dependency in `package.json`:
 
 ```json
 "dependencies": {
-  "blok-core": "https://github.com/zgyorkei/blok-core/archive/refs/tags/v0.1.0.tar.gz"
+  "blok-core": "https://github.com/zgyorkei/blok-core/archive/refs/tags/v0.2.0.tar.gz"
 }
 ```
 
@@ -28,12 +30,17 @@ and import by path, one module at a time:
 import {FloorPlanModel} from 'blok-core/types/floorplan';
 import {APARTMENT_DATA} from 'blok-core/data/floorplanData';
 import {revivePlan} from 'blok-core/projects/planModel';
+import {buildModelScene} from 'blok-core/three/buildModelScene';
 ```
+
+The 3D scene (`blok-core/three/*`) needs [three](https://threejs.org) 0.186,
+a peer dependency: the app installs it, so there is one copy.
 
 | Path | What is there |
 | --- | --- |
-| `blok-core/types/*` | `floorplan`, `items`, `project`, `planDocuments`, `ceilings`, `flooring`, `guides`, `surroundings`, `terrace`, `vendors` |
-| `blok-core/data/*` | `floorplanData` (the open plan, a live binding), `startingPlan`, `planScale`, `openings`, `closingWalls`, `wallEdits`, `guides`, `footprints`, `fixtures`, `ceilings`, `terrace`, `viewLayout`, `navigation`, `activeProject`, `itemGrouping`, `offers`, `attachments`, `compare`, `promptLayout`, `renderUsage`, `productImage`, `shops`, `aiRoutes` |
+| `blok-core/types/*` | `floorplan`, `items`, `project`, `planDocuments`, `ceilings`, `flooring`, `guides`, `surroundings`, `terrace`, `vendors`, `climate` |
+| `blok-core/data/*` | `floorplanData` (the open plan, a live binding), `startingPlan`, `planScale`, `openings`, `closingWalls`, `wallEdits`, `guides`, `footprints`, `fixtures`, `ceilings`, `terrace`, `viewLayout`, `navigation`, `activeProject`, `itemGrouping`, `offers`, `attachments`, `compare`, `promptLayout`, `renderUsage`, `productImage`, `shops`, `aiRoutes`; items: `itemCategories` (the types and the classifier), `itemForm`, `itemListCsv`, `modelQueue`, `designModel`, `plantLookup`; surroundings and light: `environments`, `sunlight`, `sunExposure`; rendering: `renderPrompt` |
+| `blok-core/three/*` | The 3D scene: `buildApartmentScene`, `buildModelScene`, `buildRoomScene`, `sceneParts`, `itemObject`, `itemShapes`, `modelAnatomy`, `mounting`, `walls`, `ceilings`, `balustrade`, `surroundings`, `sunlight` |
 | `blok-core/data/plans/sample.json` | The plan a new project starts on: a made-up two-bedroom flat |
 | `blok-core/projects/*` | `planModel` (a stored plan checked before it is drawn), `planDocumentRoles`, `planRevision` |
 
@@ -55,6 +62,44 @@ declare module 'blok-core/types/project' {
   }
 }
 ```
+
+### What an app registers
+
+The library knows a home's item types, and draws a plain plan. What an app
+adds of its own it registers once, before anything asks (BLOK.AI does it in
+`src/registrations.ts`, the first import of each entry and of its tests'
+setup):
+
+```ts
+import {registerCatalogue} from 'blok-core/data/itemCategories';
+import {registerForms} from 'blok-core/three/itemShapes';
+import {registerPlants} from 'blok-core/data/plantLookup';
+
+registerCatalogue({
+  mode: 'industrial',
+  categories: WORKPLACE_TYPES,      // CategoryDefinition[]
+  wallMountable: ['boiler'],
+  ceilingMountable: ['highBayLight'],
+  lights: ['highBayLight'],
+});
+registerForms({vehicleLift: 'vehicleLift'}); // a 3D form of its own, rather than its plan symbol's
+registerPlants((id) => myPlantCatalogue.get(id) ?? null);
+```
+
+- `registerCatalogue` adds a list of types: `classifyItem`, `getCategory`,
+  `categoriesFor`, `typeGroups` and the `WALL_MOUNTABLE`, `CEILING_MOUNTABLE`
+  and `LIGHT_CATEGORIES` sets then know them (`ITEM_CATEGORIES` and
+  `INDUSTRIAL_CATEGORIES` are live bindings). Registering a list again
+  replaces its types; a built-in type cannot be replaced.
+- `registerForms` gives registered types a 3D form; without one a type is
+  drawn in its plan symbol's.
+- `registerPlants` says where a planted pot's plant is looked up, for its
+  shape, colours and prompt; without it a plant is a plain one.
+
+What the app draws into a 3D scene that the library does not know (BLOK.AI's
+fitted kitchen and its doors) it passes to the scene builders as `parts`
+(`three/sceneParts`): each part builds its own object, and may name the wall
+openings it fills and the fixtures it stands for.
 
 ### The desktop bridge
 
