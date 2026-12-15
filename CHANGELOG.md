@@ -28,6 +28,17 @@ three as peer dependencies; the app sets Tailwind's `@source` and Vite's
   garden views, the project list and cards (the site cards and the item mode
   switch are its own), the walkthrough and the drawn-piece card.
 
+## 0.2.1
+
+- `itemListCsv`: a text field starting with `=`, `+`, `-`, `@`, a tab or a
+  carriage return gets a single quote in front, so a spreadsheet keeps a
+  scraped name, vendor or link as text instead of running it as a formula
+  (CWE-1236). Amounts stay numbers.
+- Comments: neutral examples for the storey height note and the drawing
+  number (`PlanSource.sheet`).
+- `renderPrompt`: unused imports and a constant removed; the qualifier lists
+  filter with a type guard instead of a cast.
+
 ## 0.2.0
 
 The items core, the sunlight, the render prompts and the 3D scene, moved out of

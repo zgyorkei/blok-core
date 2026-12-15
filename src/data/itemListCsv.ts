@@ -29,9 +29,20 @@ function number(value: number | null | undefined, places = 2): string {
   return String(Math.round(value * 10 ** places) / 10 ** places).replace('.', ',');
 }
 
-/** A field, quoted when it holds a separator, a quote or a line break. */
+/** What a spreadsheet reads as the start of a formula (CWE-1236). */
+const FORMULA_START = /^[=+\-@\t\r]/;
+/** A number as number() and the counts write it: never a formula. */
+const PLAIN_NUMBER = /^-?\d+(,\d+)?$/;
+
+/**
+ * A field. Text a spreadsheet would run as a formula (a scraped name, vendor
+ * or link starting with =, +, -, @, a tab or a CR) gets a single quote in
+ * front, so it stays text; amounts stay numbers. Then it is quoted when it
+ * holds a separator, a quote or a line break.
+ */
 function field(value: string): string {
-  return /[;"\r\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value;
+  const text = FORMULA_START.test(value) && !PLAIN_NUMBER.test(value) ? `'${value}` : value;
+  return /[;"\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 }
 
 const centimetres = (metres: number | undefined) => (metres ? number(metres * 100, 1) : '');

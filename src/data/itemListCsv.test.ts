@@ -9,6 +9,7 @@ import {describe, expect, it} from 'vitest';
 import {APARTMENT_DATA} from './floorplanData';
 import {itemListCsv, itemListFileName} from './itemListCsv';
 import {Item} from '../types/items';
+import {ItemSourcing} from '../types/vendors';
 
 const room = APARTMENT_DATA.rooms[0];
 const item = (id: string, groupId: string, name: string, price: number | null, extra: Partial<Item> = {}): Item => ({
@@ -52,5 +53,51 @@ describe('the item list as CSV', () => {
     expect(itemListFileName('Harbour flat')).toBe('Harbour flat - item list.csv');
     expect(itemListFileName('Bistro: option B/2')).toBe('Bistro option B 2 - item list.csv');
     expect(itemListFileName(undefined)).toBe('Project - item list.csv');
+  });
+});
+
+describe('text a spreadsheet would run as a formula (CWE-1236)', () => {
+  const PRODUCT = 2;
+  const UNIT_PRICE = 5;
+  const TOTAL = 6;
+  const LINK = 11;
+  const VENDOR = 12;
+  const fields = (one: Item) => itemListCsv([one]).split('\r\n')[1].split(';');
+  const sourcing = (vendor: string): ItemSourcing => ({
+    query: 'chair', searchedAt: '2026-10-24T08:00:00.000Z', basis: 'gross', others: [],
+    chosen: {
+      vendorId: 'shop', vendor, url: null, name: 'Chair', brand: null, mpn: null, gtin: null,
+      availability: null, net: null, gross: null, match: 'exact', currency: 'HUF',
+    },
+  });
+
+  it.each([
+    ['=', '=1+1', "'=1+1"],
+    ['+', '+1+1', "'+1+1"],
+    ['-', '-1+1', "'-1+1"],
+    ['@', '@SUM(A1)', "'@SUM(A1)"],
+    ['a tab', '\t=1+1', "'\t=1+1"],
+    ['a CR', '\r=1+1', `"'\r=1+1"`],
+  ])('puts a single quote before a name starting with %s', (_start, name, written) => {
+    expect(fields(item('x', 'x', name, 100))[PRODUCT]).toBe(written);
+  });
+
+  it('does the same for a link and a vendor', () => {
+    const row = fields(item('x', 'x', 'Chair', 100, {url: '=1+1', sourcing: sourcing('@SUM(A1)')}));
+    expect(row[LINK]).toBe("'=1+1");
+    expect(row[VENDOR]).toBe("'@SUM(A1)");
+  });
+
+  it('leaves an ordinary value as it is', () => {
+    const row = fields(item('x', 'x', 'Oak chair - set of 2 = 2+1 @ home', 100, {sourcing: sourcing('Shop Ltd')}));
+    expect(row[PRODUCT]).toBe('Oak chair - set of 2 = 2+1 @ home');
+    expect(row[LINK]).toBe('https://shop.example/x');
+    expect(row[VENDOR]).toBe('Shop Ltd');
+  });
+
+  it('keeps a negative amount a number', () => {
+    const row = fields(item('x', 'x', 'Discount', -500));
+    expect(row[UNIT_PRICE]).toBe('-500');
+    expect(row[TOTAL]).toBe('-500');
   });
 });

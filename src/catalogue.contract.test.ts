@@ -81,7 +81,7 @@ describe('a registered catalogue', () => {
   });
 
   it('cannot replace a built-in type', () => {
-    expect(() => registerCatalogue({mode: 'industrial', categories: [sample('sofa' as CategoryDefinition['id'], 'Sofa', [])]})).toThrow(
+    expect(() => registerCatalogue({mode: 'industrial', categories: [sample('sofa', 'Sofa', [])]})).toThrow(
       /built in/,
     );
   });

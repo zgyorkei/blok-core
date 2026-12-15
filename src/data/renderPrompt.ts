@@ -47,14 +47,13 @@ import {
   RenderFrame,
   verticalFov,
   viewBasis,
-  ViewWall,
   viewWalls,
   WallPlace,
 } from './viewLayout';
 import {describeSurroundings} from './environments';
 import {DEFAULT_SUNLIGHT, directSun, promptLight, sunOnPlan} from './sunlight';
 import {planNorth} from './sunExposure';
-import {balustradeNoun, balustradeTop, describeBalustrade, parapetPhrase} from './terrace';
+import {balustradeNoun, describeBalustrade, parapetPhrase} from './terrace';
 import {mountingHeight} from '../three/mounting';
 import {chooseAnchors, distinctShortNames, Placed, placeAnchor, placeByAnchors, placeInRoom, roughLength, roundMeasures} from './promptLayout';
 import {CeilingHeights} from '../types/ceilings';
@@ -76,8 +75,6 @@ const HEADINGS = [
   {degrees: 315, label: 'north-west'},
 ];
 
-/** Half the field of view. Adjacent headings overlap, which keeps the set coherent. */
-const HALF_FOV = 45;
 /** The camera's eye above the floor, as the 3D views stand it. */
 const EYE_HEIGHT = 1.6;
 
@@ -361,7 +358,7 @@ export function describeAppearance(item: Item, anatomy?: ModelAnatomy | null): s
             : OUTDOOR_PHRASES[item.category] ?? category.label.toLowerCase());
 
   // A word can be both a colour and a material ("terracotta"); say it once.
-  const qualifiers = [...new Set([...forms, colour, ...materials].filter(Boolean) as string[])];
+  const qualifiers = [...new Set([...forms, colour, ...materials].filter((v): v is string => Boolean(v)))];
   return qualifiers.length > 0 ? `${qualifiers.join(' ')} ${noun}` : noun;
 }
 
@@ -381,7 +378,7 @@ export function describeFlooring(flooring: RoomFlooring | null, fallbackFinish: 
   // "oak-effect oak" reads badly; the effect already names the wood.
   const colourWord = effect && colour && effect.startsWith(colour) ? null : colour;
 
-  const qualifiers = [effect, colourWord, ...materials].filter(Boolean) as string[];
+  const qualifiers = [effect, colourWord, ...materials].filter((v): v is string => Boolean(v));
   const noun = plank ? 'plank flooring' : 'floor tiles';
   return qualifiers.length > 0 ? `${qualifiers.join(' ')} ${noun}` : noun;
 }
