@@ -1,5 +1,49 @@
 # Changelog
 
+## 0.3.1
+
+The workspace and the views that waited on seams, moved out of BLOK.AI, with
+a workspace extensions registry and an app identity registry.
+
+- App identity (`app/identity`, React-free so a desktop main process can read
+  it too): `registerAppIdentity({name, appId, dataFolder, icon, title,
+  mcpName, port, tagline?})`, `appIdentity()` (throws when none is
+  registered) and `hasAppIdentity()`. The shell (`ui/App`) takes its title
+  from it and has no `title` prop any more; the workspace and the project
+  list name the window and their header from it.
+- Workspace extensions (`ui/workspace/extensions`,
+  `registerWorkspaceExtension`): an app's own parts of the workspace, each an
+  extension with any of these slots: `stage` (a hook run on each render, in
+  the `plan` phase before the wall edits or the `walls` phase after them,
+  that may change the plan, gives the project parts it saves and provides
+  its value to the views through its `Provider`), `tabs` (views beside the
+  plan and the 3D view), `panels` (side panels), `toolbarButtons`,
+  `dialogs`, `itemCardSections` (on a selected piece's card: `care`,
+  `model`, `afterModel`), `itemsPanelCards`, `inspectorCards` (in a room's
+  inspector), `usePlanFixtures` (how the plan draws the fixtures an app part
+  stands for), `useScene` (the scene parts of the 3D views and fields of a
+  Blender still's input), `useProjectList` (a tile, cards, an overlay and a
+  dialog in the project list) and `rebuildDesign`. Readers flatten each slot
+  across the extensions in the order they were registered; a second
+  registration of an id replaces the first. Register them once, before the
+  first render: the workspace calls the stages' hooks in that order.
+- Moved: the workspace (`ui/Workspace`), the floor plan and the derived plan
+  layers (`ui/plan/FloorPlanSVG`, `ui/plan/DerivedPlanLayers`), the
+  isometric view, the room inspector and the room visualiser
+  (`ui/IsometricView`, `ui/RoomInspector`, `ui/RoomVisualiserModal`), the
+  items panel with its model card (`ui/items/ItemsPanel`,
+  `ui/items/ItemModelCard`), and the project list with its cards, the new
+  project from plan documents, the item mode switch and the publish dialog
+  (`ui/projects/*`). Their tests moved with them.
+- The scene builders take `readonly ScenePart[]`.
+- Stayed in BLOK.AI, registered there as extensions: the fitted kitchen and
+  its picker, the doors, the lamps, the garden with its climate, the
+  designed and drawn pieces, the blueprints, the pot planting and the sites
+  (BLOK.AI's own domain, and the sites until AICP takes them). Also stayed:
+  the walkthrough (a tab) and the drawn-piece card, for good; the day light
+  panel, which belongs to the walkthrough and the lamps; and the mascot
+  greeter, which is BLOK.AI's own character (a project list section).
+
 ## 0.3.0
 
 The views, the project store and the page side of the MCP core, moved out of

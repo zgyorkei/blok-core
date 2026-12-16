@@ -137,8 +137,65 @@ registerProjectKind<ProjectDocument>({
   onOpen: (project) => setActivePlan(project.plan),
 });
 
-<App title="My planner" list={({store, open}) => <MyList store={store} onOpen={(p) => open('home', p)} />} />
+<App list={({store, open}) => <MyList store={store} onOpen={(p) => open('home', p)} />} />
 ```
+
+The shells read who the app is from its identity (`app/identity`), which the
+app registers once at start, before the first render. It holds no React, so
+a desktop main process can read the same one:
+
+```ts
+import {registerAppIdentity} from 'blok-core/app/identity';
+
+registerAppIdentity({
+  name: 'My planner',          // as people read it; the list's header
+  appId: 'com.example.planner',// the installer's and the desktop's id
+  dataFolder: 'my-planner',    // under the user's application data
+  icon: 'icon.svg',            // relative to the page
+  title: 'My planner',         // the window's title while the list shows
+  mcpName: 'my-planner',       // its MCP server's name
+  port: 3000,                  // the page's port while developed
+  tagline: 'Planner',          // optional: a line under the name
+});
+```
+
+The workspace (`ui/Workspace`) draws the plan, the 3D view, the items panel
+and the room inspector of an open project. What an app adds of its own to it
+it registers as a workspace extension (`ui/workspace/extensions`), each with
+any of these slots:
+
+```tsx
+import {registerWorkspaceExtension, workspaceStage} from 'blok-core/ui/workspace/extensions';
+
+registerWorkspaceExtension({
+  id: 'kitchen',
+  // A hook run on each render: 'plan' before the wall edits, 'walls' after them.
+  stage: workspaceStage({
+    phase: 'plan',
+    use: ({project, plan, ceilings}) => {
+      const kitchen = useKitchenState(plan, project.kitchen, ceilings);
+      return {value: kitchen, plan: kitchen.plan, content: {kitchen: kitchen.content}};
+    },
+    Provider: ({value, children}) => <KitchenContext.Provider value={value}>{children}</KitchenContext.Provider>,
+  }),
+  tabs: [{id: 'walkthrough', label: 'Walkthrough', icon: Footprints, Panel: Walkthrough}],
+  panels: [{id: 'garden', label: 'Garden', icon: Sprout, accent: 'bg-green-600 text-white', Panel: Garden}],
+  toolbarButtons: [{id: 'measure', Button: MeasureButton}],
+  dialogs: [{id: 'picker', Dialog: KitchenPicker}],
+  itemCardSections: [{id: 'pot', place: 'care', Section: PotPlanting}],
+  inspectorCards: [{id: 'kitchen', Card: KitchenCard}],
+  useScene: () => useKitchenScene(),        // scene parts and Blender fields
+  usePlanFixtures: () => useFixtureLook(),  // how the plan draws its fixtures
+});
+```
+
+Tabs, panels and toolbar buttons are given the workspace's context
+(`WorkspaceContext`: the project, its items, the plan as changed, the
+surroundings, `openTab`). Each slot is read across the extensions in the
+order they were registered, and a second registration of an id replaces the
+first. Register them before the first render: the workspace calls the
+stages' hooks in that order on each render. `useProjectList` adds a tile,
+cards, an overlay or a dialog to the project list (`ui/projects/ProjectList`).
 
 `useBlender` (`ui/blender/useBlender`) renders a still of a scene the app
 builds: register the builder with `registerBlenderScene`
