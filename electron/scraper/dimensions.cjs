@@ -69,7 +69,7 @@ const AXIS_PREFIX = '(?:\\b[wdhl]\\s*[:=]?\\s*)?';
 
 function normalise(text) {
   return String(text || '')
-    .replace(/ /g, ' ')
+    .replace(/\u00a0/g, ' ')
     .replace(/[×✕✖╳]/g, 'x')
     .replace(/\s+/g, ' ')
     .toLowerCase();

@@ -57,8 +57,8 @@ async function request(url, init = {}) {
       .fromPartition(PARTITION, {cache: false})
       .fetch(url, {...init, cache: 'no-store', signal: controller.signal});
   } catch (error) {
-    if (error.name === 'AbortError') throw new Error('Google did not answer within 30 seconds.');
-    throw new Error(`Could not reach Google: ${error.message}`);
+    if (error.name === 'AbortError') throw new Error('Google did not answer within 30 seconds.', {cause: error});
+    throw new Error(`Could not reach Google: ${error.message}`, {cause: error});
   } finally {
     clearTimeout(timer);
   }

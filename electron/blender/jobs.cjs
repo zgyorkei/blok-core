@@ -184,7 +184,7 @@ function kept(request) {
   }
   const sceneKey = sceneKeyOf(request);
   const near = [];
-  let names = [];
+  let names;
   try {
     names = fs.readdirSync(jobsDir());
   } catch {
@@ -210,7 +210,7 @@ function seen(key) {
 
 /** Only the newest jobs are kept, the one under way among them. */
 function prune(keep) {
-  let entries = [];
+  let entries;
   try {
     entries = fs.readdirSync(jobsDir()).map((name) => ({name, at: fs.statSync(path.join(jobsDir(), name)).mtimeMs}));
   } catch {
@@ -266,7 +266,7 @@ function stillOf(key) {
   } catch {
     // A job from before meta.json: its scene has the camera too.
   }
-  let pieces = [];
+  let pieces;
   try {
     const scene = JSON.parse(fs.readFileSync(path.join(dir, 'scene.json'), 'utf8'));
     camera ??= scene.camera ?? null;
@@ -279,7 +279,7 @@ function stillOf(key) {
 
 /** Every finished flat's still kept here, newest first. */
 function stills() {
-  let names = [];
+  let names;
   try {
     names = fs.readdirSync(jobsDir()).filter((name) => JOB_KEY.test(name));
   } catch {

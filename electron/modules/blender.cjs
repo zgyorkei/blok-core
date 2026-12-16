@@ -123,6 +123,8 @@ module.exports = {
       const blend = path.join(found.dir, 'scene.blend');
       if (!fs.existsSync(blend)) throw new Error('Blender made no .blend of it.');
       const fallback = `${identity.name} scene`;
+      // The control characters are the point: a file name may not hold them.
+      // eslint-disable-next-line no-control-regex
       const stem = String(name ?? fallback).replace(/[<>:"/\\|?*\u0000-\u001f]/g, '_').trim().slice(0, 120) || fallback;
       const chosen = await dialog.showSaveDialog(windowOf(event), {
         title: 'Save the scene for Blender',

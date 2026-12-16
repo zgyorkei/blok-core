@@ -105,7 +105,9 @@ function toolRun(args) {
       else if (event.event === 'log') log('tool', {job, command, event: 'log', step: event.step, text: event.text});
       else if (event.event === 'error') log('tool', {job, command, event: 'error', step: event.step, message: event.message, trace: event.trace});
       else if (event.event === 'done') {
-        const {event: _done, result: _result, ...said} = event;
+        const said = {...event};
+        delete said.event;
+        delete said.result;
         log('tool', {job, command, event: 'done', ...said});
       } else return;
       lines++;
@@ -121,7 +123,7 @@ function lines({jobs = null, most = 2000} = {}) {
   const wanted = jobs ? new Set(jobs.filter(Boolean)) : null;
   const out = [];
   for (const name of [OLD(), FILE()]) {
-    let text = '';
+    let text;
     try {
       text = fs.readFileSync(path.join(logsDir(), name), 'utf8');
     } catch {
@@ -326,6 +328,8 @@ function promptFor(subject, body, local = {}) {
   return lines.join('\n');
 }
 
+// The control characters are the point: a file name may not hold them.
+// eslint-disable-next-line no-control-regex
 const SAFE = /[<>:"/\\|?*\u0000-\u001f]/g;
 
 /** Saves a report where the person chooses, as JSON. */

@@ -199,7 +199,9 @@ function compare(offers, query, basis = 'net') {
     group.mpn = group.mpn || (trustedMpn(offer) ? offer.mpn : null);
   }
   const value = (offer) => (basis === 'gross' ? offer.gross : offer.net);
-  const list = groups.map(({keys, ...group}) => {
+  const list = groups.map((entry) => {
+    const group = {...entry};
+    delete group.keys;
     group.offers.sort((a, b) => (value(a) ?? Infinity) - (value(b) ?? Infinity));
     const priced = group.offers.filter((offer) => value(offer) !== null);
     const currency = priced[0]?.price?.currency ?? null;

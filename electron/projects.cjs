@@ -1111,7 +1111,7 @@ function createWithDocuments(input, files) {
     }
   } catch (error) {
     fs.rmSync(dirFor(document.id), {recursive: true, force: true});
-    throw new Error(`The plan documents could not be stored with the project: ${error.message}`);
+    throw new Error(`The plan documents could not be stored with the project: ${error.message}`, {cause: error});
   }
   return document;
 }
@@ -1276,7 +1276,7 @@ async function importProject(win, {mediaDir}) {
 
   // Its plan documents: each as listed, with exactly the bytes it was listed
   // with. One that does not match is left out, and the list says so no more.
-  let listed = [];
+  let listed;
   try {
     listed = project.documents === undefined ? [] : cleanDocuments(project.documents);
   } catch {

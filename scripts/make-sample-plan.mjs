@@ -154,7 +154,12 @@ function openingsOf(polygon, type) {
     .map((o) => o.id);
 }
 
-const rooms = ROOMS.map(({note, label, depthAt, ...room}) => {
+const rooms = ROOMS.map((entry) => {
+  const {note, label} = entry;
+  const room = {...entry};
+  delete room.note;
+  delete room.label;
+  delete room.depthAt;
   const measured = r2(area(room.polygon));
   const xs = room.polygon.map((q) => q.x);
   const ys = room.polygon.map((q) => q.y);

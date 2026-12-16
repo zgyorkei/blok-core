@@ -59,7 +59,7 @@ function found() {
   const out = [];
   const portable = path.join(process.env.LOCALAPPDATA || '', 'BrickBudgetArt', 'blender');
   for (const root of [portable, path.join(process.env.ProgramFiles || 'C:\\Program Files', 'Blender Foundation')]) {
-    let names = [];
+    let names;
     try {
       names = fs.readdirSync(root);
     } catch {

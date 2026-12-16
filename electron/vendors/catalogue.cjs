@@ -37,7 +37,7 @@ const fold = (text) => String(text ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '
 /** A price as written in a list or a catalogue: "12 990", "12.990", "1 299,50", "1,299.50", "12990 Ft". */
 function priceOf(value) {
   if (typeof value === 'number') return Number.isFinite(value) && value > 0 ? Math.round(value * 100) / 100 : null;
-  let text = String(value ?? '').toLowerCase().replace(/huf|ft\.?|eur|€|usd|\$|,-$/g, '').replace(/[\s  ']/g, '');
+  let text = String(value ?? '').toLowerCase().replace(/huf|ft\.?|eur|€|usd|\$|,-$/g, '').replace(/[\s\u00a0\u202f']/g, '');
   if (!/^\d[\d.,]*$/.test(text)) return null;
   const comma = text.lastIndexOf(',');
   const dot = text.lastIndexOf('.');
@@ -213,7 +213,7 @@ function parseBmecat(xml) {
 /** A token that looks like a part number. */
 const partNumber = /(?:^|\s)((?=[A-Za-z0-9./-]*\d)(?=[A-Za-z0-9./-]*[A-Za-z])[A-Za-z0-9][A-Za-z0-9./-]{2,24})(?=\s|$)/;
 /** A price at the end of a line, or followed by a currency. */
-const linePrice = /(\d{1,3}(?:[ . ]\d{3})+(?:,\d{2})?|\d+[.,]\d{2}|\d{3,7})\s*(Ft\.?\s*\+\s*[ÁA]FA|\+\s*[ÁA]FA|Ft|HUF|EUR|€)?\s*$/i;
+const linePrice = /(\d{1,3}(?:[ .\u00a0]\d{3})+(?:,\d{2})?|\d+[.,]\d{2}|\d{3,7})\s*(Ft\.?\s*\+\s*[ÁA]FA|\+\s*[ÁA]FA|Ft|HUF|EUR|€)?\s*$/i;
 
 /** A PDF catalogue's text lines that carry a part number and a price, each marked to be checked. */
 async function parsePdf(buffer) {
@@ -264,7 +264,7 @@ async function parsePdf(buffer) {
 /** A CSV's text: UTF-8 where it is, else Windows-1250, as Hungarian Excel saves one. */
 function csvText(buffer) {
   try {
-    return new TextDecoder('utf-8', {fatal: true}).decode(buffer).replace(/^﻿/, '');
+    return new TextDecoder('utf-8', {fatal: true}).decode(buffer).replace(/^\ufeff/, '');
   } catch {
     return new TextDecoder('windows-1250').decode(buffer);
   }

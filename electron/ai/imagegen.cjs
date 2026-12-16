@@ -205,8 +205,8 @@ async function generateImage({apiKey, prompt, referencePng, references = [], bas
       });
     } catch (error) {
       clearTimeout(timer);
-      if (error.name === 'AbortError') throw new Error('The image request timed out after two minutes.');
-      throw new Error(`Could not reach the image provider: ${error.message}`);
+      if (error.name === 'AbortError') throw new Error('The image request timed out after two minutes.', {cause: error});
+      throw new Error(`Could not reach the image provider: ${error.message}`, {cause: error});
     }
     clearTimeout(timer);
     const text = await response.text();

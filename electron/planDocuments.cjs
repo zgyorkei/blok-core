@@ -189,7 +189,7 @@ async function addDocuments(files) {
       continue;
     }
     const id = crypto.randomUUID();
-    let bytes = 0;
+    let bytes;
     try {
       bytes = fs.statSync(absolute).size;
     } catch (error) {
@@ -540,6 +540,8 @@ function commit(jobId, {name, plan, ceilings, itemMode, mediaDir}) {
   const used = new Set();
   const files = [...roles.entries()].map(([docId, pages]) => {
     const entry = picked.get(docId);
+    // The control characters are the point: a file name may not hold them.
+    // eslint-disable-next-line no-control-regex
     const stem = path.parse(entry.name).name.replace(/[<>:"/\\|?*\u0000-\u001f]/g, '_').replace(/[. ]+$/, '').trim().slice(0, 140) || 'document';
     const ext = /^\.(pdf|png|jpe?g|tiff?)$/i.test(path.extname(entry.name)) ? path.extname(entry.name).toLowerCase() : '.pdf';
     let file = `${stem}${ext}`;
@@ -604,7 +606,8 @@ const AS_READ = 'as-read.json';
 
 /** A page as inspected, for a report: its size, kind, paths and texts counted, without its picture. */
 function pageFacts(entry, page) {
-  const {thumbnail, ...facts} = entry?.pages?.[page - 1] ?? {};
+  const facts = {...(entry?.pages?.[page - 1] ?? {})};
+  delete facts.thumbnail;
   return facts;
 }
 
@@ -737,7 +740,7 @@ function projectReport(id) {
  * folder at a time.
  */
 function sweep() {
-  let entries = [];
+  let entries;
   try {
     entries = fs.readdirSync(jobsDir(), {withFileTypes: true});
   } catch {
