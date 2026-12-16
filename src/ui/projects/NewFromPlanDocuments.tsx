@@ -525,7 +525,7 @@ const DocumentsStep: React.FC<{
         {adding ? 'Reading the documents…' : 'Add plan documents'}
       </button>
       <p className="text-[11px] text-slate-400 leading-relaxed">
-        PDFs exported from the architect's CAD program, several at once if you like: the floor plan sheet the flat is on, and
+        PDFs exported from the architect&apos;s CAD program, several at once if you like: the floor plan sheet the flat is on, and
         any later revised sheets of it, or its electrical and mechanical sheets. Each page is read for what it is; check what
         each is taken as below. A floor plan sheet the tool cannot read as it is, one printed through another program or a scan
         or photo of one, is prepared by hand first: you say what its lines are, or trace it.
@@ -900,7 +900,7 @@ const ReviewStep: React.FC<{
                         <span className="block font-semibold">
                           The ceiling of {note.room}: {note.height.toFixed(2).replace('.', ',')} m{note.suspended ? ', suspended' : ''}
                         </span>
-                        <span className="block text-slate-400">As noted on the sheet: "{note.text}"</span>
+                        <span className="block text-slate-400">As noted on the sheet: &quot;{note.text}&quot;</span>
                       </span>
                     </label>
                   );

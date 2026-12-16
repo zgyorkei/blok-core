@@ -19,7 +19,7 @@ import { Point, usePinchZoom } from '../hooks/usePinchZoom';
 import { wallFootprint } from '../../data/footprints';
 import { describeBalustrade, parapetSegments, ParapetSegment } from '../../data/terrace';
 import { Balustrade, BalustradeKind } from '../../types/terrace';
-import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight, RotateCcw, ZoomIn, ZoomOut } from 'lucide-react';
+import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight, RotateCcw } from 'lucide-react';
 
 /** The items registry as the plan uses it: a read-only one does for the viewer (src/viewer). */
 export type PlanRegistry = Pick<UseItemsResult, 'items' | 'selectedId' | 'selectedIds' | 'select' | 'move' | 'setRotation' | 'rotate' | 'remove'>;

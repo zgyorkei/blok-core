@@ -65,10 +65,10 @@ function parseAppearance(raw: unknown): ItemAppearance | null {
   const a = raw as Record<string, unknown> | null;
   if (!a || typeof a !== 'object' || typeof a.source !== 'string' || !isFiniteNumber(a.version)) return null;
   if (a.kind !== 'cutout' && a.kind !== 'scene') return null;
-  const colours = (Array.isArray(a.colours) ? a.colours : [])
+  const colours = (Array.isArray(a.colours) ? (a.colours as ({hex?: unknown; share?: unknown} | null)[]) : [])
     .filter(
       (c): c is {hex: string; share: number} =>
-        Boolean(c) && typeof c.hex === 'string' && HEX_COLOUR.test(c.hex) && isFiniteNumber(c.share),
+        c != null && typeof c.hex === 'string' && HEX_COLOUR.test(c.hex) && isFiniteNumber(c.share),
     )
     .slice(0, 8)
     .map((c) => ({hex: c.hex.toLowerCase(), share: Math.max(0, Math.min(1, c.share))}));
@@ -230,9 +230,23 @@ function parseDesign(raw: unknown): {id: string; version: number} | null {
   return {id: d.id, version: d.version};
 }
 
+/** A stored price: the amount is checked as it is read, the currency is kept as it was. */
+type StoredPrice = {amount?: unknown; currency?: string | null} | null;
+
+/** What a stored item may hold: unknown until looked at, apart from the few nested fields read below. */
+type StoredItem = {[K in keyof Item]?: unknown} & {
+  dimensions?: {width?: unknown; depth?: unknown; height?: unknown} | null;
+  placement?: {x?: unknown; y?: unknown; rotation?: unknown} | null;
+  price?: StoredPrice;
+  previousPrice?: StoredPrice;
+  plantOffer?: {shop?: unknown; name?: unknown} | null;
+  dimensionConfidence?: Item['dimensionConfidence'] | null;
+  dimensionEvidence?: Item['dimensionEvidence'] | null;
+};
+
 function reviveItem(raw: unknown): Item | null {
   if (!raw || typeof raw !== 'object') return null;
-  const item = raw as Record<string, any>;
+  const item = raw as StoredItem;
 
   const dimensions = item.dimensions;
   if (!dimensions || !isFiniteNumber(dimensions.width) || !isFiniteNumber(dimensions.depth)) return null;
@@ -394,36 +408,36 @@ export interface UseItemsResult {
   /** The most recent pick, which the detail editor acts on. */
   selectedId: string | null;
   selected: Item | null;
-  select(id: string | null, additive?: boolean): void;
+  select: (id: string | null, additive?: boolean) => void;
   /** Links the current selection so the pieces move and turn together. */
-  groupSelected(): void;
+  groupSelected: () => void;
   /** Breaks up the assembly the given item belongs to. */
-  ungroup(id: string): void;
+  ungroup: (id: string) => void;
   /**
    * Fixes an item to another in the same assembly, which then positions it.
    * The piece keeps where it already stands along the axes the relation
    * leaves free. Refuses a host outside the assembly, or one that would close
    * a loop.
    */
-  attach(id: string, toId: string, relation: AttachmentRelation): void;
+  attach: (id: string, toId: string, relation: AttachmentRelation) => void;
   /** Releases an item from its host; it keeps the position it was left in. */
-  detach(id: string): void;
+  detach: (id: string) => void;
   /**
    * Makes an item the piece its assembly is arranged around: the default host
    * for the others, the point the set turns about, and the only member that
    * carries the whole group when dragged.
    */
-  setAnchor(id: string): void;
+  setAnchor: (id: string) => void;
   /** Drops the choice, so the group travels as one again. */
-  clearAnchor(id: string): void;
-  addFromCollected(collected: CollectedProduct): Item;
-  addManual(input: {name: string; dimensions: ItemDimensions; category?: ItemCategory; url?: string}): Item;
+  clearAnchor: (id: string) => void;
+  addFromCollected: (collected: CollectedProduct) => Item;
+  addManual: (input: {name: string; dimensions: ItemDimensions; category?: ItemCategory; url?: string}) => Item;
   /**
    * Sets a plant in a pot: a new piece inside it, in one assembly with it so
    * the two travel together, in place of whatever plant grew there. Null when
    * the pot is gone.
    */
-  plantIn(potId: string, input: PlantInput): Item | null;
+  plantIn: (potId: string, input: PlantInput) => Item | null;
   /**
    * Puts a new pot, read off its product page, in place of one or two others:
    * at `placement`, with their plants inside it at `plants`' offsets, in the
@@ -431,12 +445,12 @@ export interface UseItemsResult {
    * them; a new saucer, if given, goes under the new pot. Null when none of the
    * old pots is there any more.
    */
-  swapPots(request: SwapRequest): Item | null;
-  remove(id: string): void;
+  swapPots: (request: SwapRequest) => Item | null;
+  remove: (id: string) => void;
   /** Adds one more copy of an item, placed beside it. Returns the new copy. */
-  duplicate(id: string): Item | null;
+  duplicate: (id: string) => Item | null;
   /** Removes the most recently added copy sharing this item's groupId and room. */
-  removeCopy(id: string): void;
+  removeCopy: (id: string) => void;
   /**
    * Applies a re-read price to every item pointing at the same URL.
    * Touches nothing else, so a hand-corrected footprint survives a refresh,
@@ -444,53 +458,53 @@ export interface UseItemsResult {
    *
    * @returns whether the amount actually moved
    */
-  recordPriceCheck(url: string, price: ItemPrice | null, priceSource: string | null): boolean;
+  recordPriceCheck: (url: string, price: ItemPrice | null, priceSource: string | null) => boolean;
   /**
    * Sets the lighting data re-read from a lamp's product page on every light pointing at that URL, and
    * nothing else on them: size, price, place, model and name stay as they were. A value the user
    * has typed in stays, as the page does not get to overrule it. A reading that carries no lighting
    * (an older reader) changes nothing.
    */
-  recordLighting(url: string, collected: CollectedLighting | undefined | null): void;
+  recordLighting: (url: string, collected: CollectedLighting | undefined | null) => void;
   /**
    * Sets a product's price by hand, zero included; null clears it. Copies
    * share one card and one price, so this applies to every item with the
    * same groupId. A price set this way outranks the product page on refresh;
    * clearing it hands the price back to the page.
    */
-  setPrice(id: string, price: ItemPrice | null): void;
-  clear(): void;
-  update(id: string, patch: Partial<Item>): void;
+  setPrice: (id: string, price: ItemPrice | null) => void;
+  clear: () => void;
+  update: (id: string, patch: Partial<Item>) => void;
   /**
    * A change asked for by an assistant through the MCP server
    * (src/mcp/changes.ts), applied as the file would have it applied; the item
    * as it now is, null once removed. Throws for an item that is not here.
    */
-  applyChange(change: ItemChange): Item | null;
+  applyChange: (change: ItemChange) => Item | null;
   /**
    * Sets what was made from a product photo, its reading or its 3D model, on
    * every item showing that photo: copies share them.
    */
-  applyToPhoto(imageFile: string, patch: Pick<Partial<Item>, 'appearance' | 'model'>): void;
+  applyToPhoto: (imageFile: string, patch: Pick<Partial<Item>, 'appearance' | 'model'>) => void;
   /**
    * Renames a product. Copies share one card and one name, so this applies to
    * every item with the same groupId rather than splitting the stack.
    */
-  rename(id: string, name: string): void;
+  rename: (id: string, name: string) => void;
   /**
    * Puts a planter on top of the terrace's outer wall or at its foot, snapped
    * to the nearest stretch of it; null lets it stand freely again. A placed
    * planter slides along the wall when it is dragged.
    */
-  setParapetPlacement(id: string, placement: ParapetPlacement | null): void;
-  move(id: string, position: {x: number; y: number}): void;
+  setParapetPlacement: (id: string, placement: ParapetPlacement | null) => void;
+  move: (id: string, position: {x: number; y: number}) => void;
   /**
    * Turns a piece by `degrees`. A piece in a group turns the whole group, as
    * one, about its main element; `alone` turns just the piece.
    */
-  rotate(id: string, degrees: number, options?: TurnOptions): void;
+  rotate: (id: string, degrees: number, options?: TurnOptions) => void;
   /** Turns a piece to face `degrees`, its group with it unless `alone`. */
-  setRotation(id: string, degrees: number, options?: TurnOptions): void;
+  setRotation: (id: string, degrees: number, options?: TurnOptions) => void;
 }
 
 export interface TurnOptions {

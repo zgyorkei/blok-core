@@ -56,7 +56,7 @@ export function useModelAnatomy(items: Item[], applyToPhoto: UseItemsResult['app
 
     // Each reading stored changes the list, which starts this again with the rest.
     let cancelled = false;
-    (async () => {
+    void (async () => {
       for (const line of lines) {
         if (cancelled) return;
         const item = pending.find((entry) => line.startsWith(`${entry.imageFile}|${entry.model!.file}|`));
@@ -79,7 +79,6 @@ export function useModelAnatomy(items: Item[], applyToPhoto: UseItemsResult['app
     return () => {
       cancelled = true;
     };
-    // The list as its key says it: a new array of the same items is not new work.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // The list as its key says it: a new array of the same items is not new work, so only the key is a dependency.
   }, [key]);
 }

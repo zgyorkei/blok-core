@@ -44,8 +44,6 @@ import {
   PageReading,
   Prepared,
   PreparedPage,
-  PreparedScan,
-  PreparedVector,
   Pt,
   ReaderId,
   ReaderInfo,
@@ -145,8 +143,8 @@ function groupLabel(g: LineGroup): string {
 export const PreparePage: React.FC<Props> = ({documentId, documentName, page, prepared, earlier, onDone, onCancel}) => {
   const bridge = window.desktop?.planDocuments;
   const isVector = prepared.kind === 'vector';
-  const vector = isVector ? (prepared as PreparedVector) : null;
-  const scan = !isVector ? (prepared as PreparedScan) : null;
+  const vector = isVector ? (prepared) : null;
+  const scan = !isVector ? (prepared) : null;
   const pxPerPt = vector?.image.pxPerPt ?? 1;
   const imageWidth = vector ? Math.round(vector.page.width * pxPerPt) : scan!.image.width;
   const imageHeight = vector ? Math.round(vector.page.height * pxPerPt) : scan!.image.height;
@@ -220,7 +218,7 @@ export const PreparePage: React.FC<Props> = ({documentId, documentName, page, pr
       if (role === 'other') continue;
       (parts[role] ??= []).push(`M${(x1 * pxPerPt).toFixed(1)} ${(y1 * pxPerPt).toFixed(1)}L${(x2 * pxPerPt).toFixed(1)} ${(y2 * pxPerPt).toFixed(1)}`);
     }
-    return Object.fromEntries(Object.entries(parts).map(([role, d]) => [role, d!.join('')])) as Record<LineRole, string>;
+    return Object.fromEntries(Object.entries(parts).map(([role, d]) => [role, d.join('')])) as Record<LineRole, string>;
   }, [vector, roles, overrides, pxPerPt]);
   const pathDrawing = (test: (path: number) => boolean) =>
     vector!.segments
@@ -439,7 +437,7 @@ export const PreparePage: React.FC<Props> = ({documentId, documentName, page, pr
       setDirty(false);
       if (!isVector && 'wallsImage' in made) {
         maskEdited.current = false;
-        lastChoices.current = {...made, wallsImage: undefined, walls: 'walls-edited.png'} as ScanChoices;
+        lastChoices.current = {...made, wallsImage: undefined, walls: 'walls-edited.png'};
       } else {
         lastChoices.current = made;
       }

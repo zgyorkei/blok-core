@@ -222,7 +222,7 @@ const StreetViewSection: React.FC<{
         )}
       </div>
       <p className="text-[10px] text-slate-500 leading-relaxed">
-        AI renders use the environment below, never Street View: Google's terms do not allow its imagery to be
+        AI renders use the environment below, never Street View: Google&apos;s terms do not allow its imagery to be
         made into new images. Nothing from Google is saved; the panorama is fetched again each session.
       </p>
     </div>
@@ -425,7 +425,7 @@ export const SurroundingsPicker: React.FC<{
       <p className="text-[10px] text-slate-500 leading-relaxed flex items-start gap-1">
         <Mountain className="w-3 h-3 shrink-0 mt-px" />
         <span>
-          Seen through the windows in the walkthrough and from the terrace, from the floor's real height: the
+          Seen through the windows in the walkthrough and from the terrace, from the floor&apos;s real height: the
           higher the floor, the further below the street and the further the view reaches. Storey height 3.00 m is
           typical of new Budapest flats.
           {chosen

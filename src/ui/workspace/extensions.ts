@@ -40,7 +40,7 @@ export interface WorkspaceStageInput {
   /** Another project's pieces are shown beside these: the plan is looked at, not changed. */
   comparing: boolean;
   /** Opens a view tab by its id. */
-  openTab(id: string): void;
+  openTab: (id: string) => void;
 }
 
 export interface WorkspaceStageResult<V = unknown> {
@@ -57,7 +57,7 @@ export interface WorkspaceStageResult<V = unknown> {
 /** An app part's state in the open project: kept by `use`, passed down by `Provider`. */
 export interface WorkspaceStage<V = unknown> {
   phase: 'plan' | 'walls';
-  use(input: WorkspaceStageInput): WorkspaceStageResult<V>;
+  use: (input: WorkspaceStageInput) => WorkspaceStageResult<V>;
   Provider?: ComponentType<{value: V; children?: ReactNode}>;
 }
 
@@ -79,11 +79,11 @@ export interface WorkspaceContext {
   balustrade: Balustrade;
   ceilings: CeilingHeights;
   surroundings: Surroundings;
-  onSurroundingsChange(next: Surroundings): void;
+  onSurroundingsChange: (next: Surroundings) => void;
   /** The plan with every stage's change and the walls as changed here. */
   plan: FloorPlanModel;
   /** Opens a view tab by its id. */
-  openTab(id: string): void;
+  openTab: (id: string) => void;
 }
 
 /** A view beside the plan and the 3D view, with its button after theirs. */
@@ -92,7 +92,7 @@ export interface WorkspaceTab {
   label: string;
   icon: ComponentType<{className?: string}>;
   /** Whether this project offers it; always when not given. */
-  when?(context: WorkspaceContext): boolean;
+  when?: (context: WorkspaceContext) => boolean;
   /** Offered while comparing, as the 3D view is. */
   whileComparing?: boolean;
   Panel: ComponentType<WorkspaceContext>;
@@ -107,7 +107,7 @@ export interface WorkspacePanel {
   accent: string;
   testId?: string;
   /** Whether this project offers it; always when not given. */
-  when?(context: WorkspaceContext): boolean;
+  when?: (context: WorkspaceContext) => boolean;
   Panel: ComponentType<WorkspaceContext>;
 }
 
@@ -146,7 +146,7 @@ export interface ItemCardSection {
 export interface ItemsPanelCardProps {
   registry: UseItemsResult;
   /** Shows a notice in the panel, in place of any error. */
-  notify(message: string): void;
+  notify: (message: string) => void;
 }
 
 /** A card at the head of the items panel's list, after the item list's own. */
@@ -172,7 +172,7 @@ export interface PlanFixtureLook {
   /** Data attributes on its group. */
   attributes?: Record<`data-${string}`, string>;
   /** What a press on it does, and the title it then shows. */
-  open?: {title: string; run(): void};
+  open?: {title: string; run: () => void};
 }
 
 export type PlanFixtureLookup = (fixture: Appliance) => PlanFixtureLook | null;
@@ -192,12 +192,12 @@ export interface ProjectListContext {
   /** What an action runs on: 'list', a project's id, or null when none runs. */
   busy: string | null;
   /** Runs an action, shows the notice it returns or its error, and reads the list again. */
-  act(target: string, action: () => Promise<string | null | void>): Promise<void>;
+  act: (target: string, action: () => Promise<string | null | void>) => Promise<void>;
   /** Opens a document of a kind (blok-core/projects/kinds) as `load` reads it; on an error the list is read again. */
-  open(target: string, kind: string, load: () => Promise<unknown>): Promise<void>;
+  open: (target: string, kind: string, load: () => Promise<unknown>) => Promise<void>;
   deleteGoesToTrash: boolean;
   /** Shows a report for the developers; absent where none can be made. */
-  report?(request: ReportRequest): void;
+  report?: (request: ReportRequest) => void;
   /** How many projects the list holds; null while it is read. */
   projectCount: number | null;
 }
@@ -209,13 +209,13 @@ export interface ProjectListSection {
   /** Cards after the projects'. */
   cards?: ReactNode;
   /** Drawn over the list; `covered` while a dialog covers it. */
-  overlay?(covered: boolean): ReactNode;
+  overlay?: (covered: boolean) => ReactNode;
   /** Its dialog, when open. */
   dialog?: ReactNode;
   /** Whether that dialog covers the list. */
   covering?: boolean;
   /** Reads its own entries again, with the list. */
-  refresh?(): Promise<void>;
+  refresh?: () => Promise<void>;
 }
 
 export interface WorkspaceExtension {
@@ -229,13 +229,13 @@ export interface WorkspaceExtension {
   itemsPanelCards?: readonly ItemsPanelCard[];
   inspectorCards?: readonly InspectorCard[];
   /** A hook: how the plan draws the fixtures this part stands for. */
-  usePlanFixtures?(): PlanFixtureLookup;
+  usePlanFixtures?: () => PlanFixtureLookup;
   /** A hook: what this part adds to the 3D views; the same object while it is unchanged. */
-  useScene?(): WorkspaceScene;
+  useScene?: () => WorkspaceScene;
   /** A hook: this part's section of the project list, or null where it has none. */
-  useProjectList?(context: ProjectListContext): ProjectListSection | null;
+  useProjectList?: (context: ProjectListContext) => ProjectListSection | null;
   /** Builds a designed piece's model again from its version; null where it cannot be. */
-  rebuildDesign?(): ((id: string, version: number) => Promise<unknown>) | null;
+  rebuildDesign?: () => ((id: string, version: number) => Promise<unknown>) | null;
 }
 
 const extensions = new Map<string, WorkspaceExtension>();

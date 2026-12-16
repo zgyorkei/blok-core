@@ -3,7 +3,6 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React from 'react';
 import {Factory, Home} from 'lucide-react';
 import {ItemMode} from '../../types/items';
 

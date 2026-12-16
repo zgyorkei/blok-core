@@ -77,17 +77,17 @@ export interface ModelQueue {
   elapsed: number | null;
   averageSeconds: number;
   secondsLeft: number | null;
-  enqueue(photos: string[], options?: EnqueueOptions): void;
+  enqueue: (photos: string[], options?: EnqueueOptions) => void;
   /** Takes a waiting product out of the queue. */
-  remove(photo: string): void;
+  remove: (photo: string) => void;
   /** Stops the model under way and goes on with the next. */
-  skip(): void;
+  skip: () => void;
   /** Stops the model under way and empties the queue. */
-  stopAll(): void;
+  stopAll: () => void;
   /** Clears a finished batch. */
-  clear(): void;
+  clear: () => void;
   /** The latest job for a photo in this batch. */
-  jobFor(photo: string): ModelJob | undefined;
+  jobFor: (photo: string) => ModelJob | undefined;
 }
 
 export const ModelQueueContext = createContext<ModelQueue | null>(null);
@@ -165,7 +165,7 @@ export function useModelQueue(items: Item[], applyToPhoto: UseItemsResult['apply
     () => () => {
       if (busy.current) {
         stopping.current = 'all';
-        models?.cancel();
+        void models?.cancel();
       }
     },
     [models],
@@ -267,7 +267,7 @@ export function useModelQueue(items: Item[], applyToPhoto: UseItemsResult['apply
       return {state: 'done', extra: {how: 'photo', seconds: took(), ...(pageFailure ? {message: `Made from its photo: ${pageFailure}`} : {})}};
     };
 
-    (async () => {
+    void (async () => {
       const {state, extra} = await run();
       stopping.current = null;
       busy.current = false;
@@ -322,14 +322,14 @@ export function useModelQueue(items: Item[], applyToPhoto: UseItemsResult['apply
   const skip = useCallback(() => {
     if (!busy.current) return;
     stopping.current = 'skip';
-    models?.cancel();
+    void models?.cancel();
   }, [models]);
 
   const stopAll = useCallback(() => {
     setJobs((list) => list.map((job) => (job.state === 'waiting' ? {...job, state: 'stopped'} : job)));
     if (busy.current) {
       stopping.current = 'all';
-      models?.cancel();
+      void models?.cancel();
     }
   }, [models]);
 

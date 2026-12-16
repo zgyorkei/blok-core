@@ -22,7 +22,7 @@ export interface UseStreetViewResult {
   available: boolean;
   state: StreetViewState;
   /** Tries again after a failure. */
-  retry(): void;
+  retry: () => void;
 }
 
 const message = (error: unknown) =>

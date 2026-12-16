@@ -7,7 +7,7 @@ import React, { useState } from 'react';
 import { APARTMENT_DATA } from '../data/floorplanData';
 import { ceilingFor, describeCeilings } from '../data/ceilings';
 import { CeilingHeights } from '../types/ceilings';
-import { Download, Table, Check, ExternalLink, ShieldCheck, AlertTriangle } from 'lucide-react';
+import { Check, ShieldCheck, AlertTriangle } from 'lucide-react';
 
 /** How far a drawn dimension line may differ from its figure and still agree. */
 const DIMENSION_TOLERANCE = 0.005;

@@ -46,7 +46,7 @@ export const AssistantSetup: React.FC<{onClose: () => void}> = ({onClose}) => {
     <div className="space-y-1">
       <div className="flex items-center justify-between text-[11px] text-slate-400">
         <span>{label}</span>
-        <button onClick={() => copy(label, value)} className="flex items-center gap-1 px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200" data-testid={`${testId}-copy`}>
+        <button onClick={() => { void copy(label, value); }} className="flex items-center gap-1 px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200" data-testid={`${testId}-copy`}>
           {copied === label ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
           {copied === label ? 'Copied' : 'Copy'}
         </button>
@@ -82,17 +82,17 @@ export const AssistantSetup: React.FC<{onClose: () => void}> = ({onClose}) => {
             <>
               {block('Claude Desktop: add to claude_desktop_config.json (Settings, Developer, Edit Config), then restart it', desktopConfig, 'assistant-desktop-config')}
               {block('Claude Code: run once in a terminal', codeCommand, 'assistant-code-command')}
-              {!setup.packaged && <p className="text-[11px] text-amber-200">This is a development copy: the paths are the repository's, and `npm run build` has to have been run.</p>}
+              {!setup.packaged && <p className="text-[11px] text-amber-200">This is a development copy: the paths are the repository&apos;s, and `npm run build` has to have been run.</p>}
               <div className="space-y-1 text-[11px] text-slate-400">
                 <p>
-                  <span className="text-slate-200">What it can do.</span> Read a project's rooms, items and costs; add, change and remove items, from a product page,
-                  an offer or by hand. Read architect's PDFs and derive a plan into a new project. Look for an exact model at your vendors and compare their prices,
-                  net and gross; add vendors and import their catalogues. Read a product page, fetch its 3D model, write a room's render prompts and render it with
+                  <span className="text-slate-200">What it can do.</span> Read a project&apos;s rooms, items and costs; add, change and remove items, from a product page,
+                  an offer or by hand. Read architect&apos;s PDFs and derive a plan into a new project. Look for an exact model at your vendors and compare their prices,
+                  net and gross; add vendors and import their catalogues. Read a product page, fetch its 3D model, write a room&apos;s render prompts and render it with
                   the image key set here.
                 </p>
                 <p>
                   <span className="text-slate-200">While this window is open,</span> its changes to an open project are made here, so you see them and they are saved
-                  with the rest; with the app closed, they go to the project's file. Everything stays in the app's data folder ({setup.dataFolder}). A render is
+                  with the rest; with the app closed, they go to the project&apos;s file. Everything stays in the app&apos;s data folder ({setup.dataFolder}). A render is
                   billed to the image key set in the app.
                 </p>
               </div>

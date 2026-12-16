@@ -14,7 +14,7 @@ import { Item } from '../types/items';
 import { RoomFlooring } from '../types/flooring';
 import { Surroundings } from '../types/surroundings';
 import { Balustrade } from '../types/terrace';
-import { Download, Copy, Check, X, Code, FileCode } from 'lucide-react';
+import { Download, Copy, Check, X, FileCode } from 'lucide-react';
 
 interface ExportModalProps {
   isOpen: boolean;
@@ -167,7 +167,7 @@ GRAND TOTAL: ${formatTotals(sumPrices(items).totals) ?? 'no priced items'}${
   const currentContent = exportFormat === 'json' ? jsonString : textSummary;
 
   const handleCopy = () => {
-    navigator.clipboard.writeText(currentContent);
+    void navigator.clipboard.writeText(currentContent);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };

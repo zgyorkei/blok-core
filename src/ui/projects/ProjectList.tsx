@@ -196,12 +196,12 @@ export const ProjectList: React.FC<ProjectListProps> = ({store, open: openDocume
             </button>
           )}
           <button
-            onClick={() =>
-              act('list', async () => {
+            onClick={() => {
+              void act('list', async () => {
                 const imported = await store.importFromFile();
                 return imported ? `Imported "${imported.name}".` : null;
-              })
-            }
+              });
+            }}
             disabled={busy !== null}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-slate-100 text-xs font-semibold border border-slate-700 transition-colors"
           >
@@ -257,7 +257,7 @@ export const ProjectList: React.FC<ProjectListProps> = ({store, open: openDocume
                 <FilePlus2 className="w-8 h-8 mb-2 text-rose-400" />
                 <div className="text-sm font-semibold text-slate-100">New project from plan documents</div>
                 <div className="mt-1 text-[11px] leading-relaxed max-w-[16rem] text-slate-400">
-                  Add the architect's PDFs, the floor plan sheet and any revised, electrical or mechanical sheets, and the flat's
+                  Add the architect&apos;s PDFs, the floor plan sheet and any revised, electrical or mechanical sheets, and the flat&apos;s
                   rooms, walls, doors, fittings and dimensions are worked out from them.
                 </div>
               </button>
@@ -270,7 +270,7 @@ export const ProjectList: React.FC<ProjectListProps> = ({store, open: openDocume
                 <FilePlus2 className="w-8 h-8 mb-2" />
                 <div className="text-sm font-semibold text-slate-400">New project from plan documents</div>
                 <div className="mt-1 text-[11px] leading-relaxed max-w-[15rem]">
-                  Derive a flat's plan from the architect's PDFs. The tool that reads them runs in the desktop app.
+                  Derive a flat&apos;s plan from the architect&apos;s PDFs. The tool that reads them runs in the desktop app.
                 </div>
                 <span className="mt-3 text-[9px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-900 border border-slate-800">
                   Desktop app only
@@ -307,7 +307,7 @@ export const ProjectList: React.FC<ProjectListProps> = ({store, open: openDocume
                   <ItemModeSwitch value={newMode} onChange={setNewMode} label="Type of the new project" />
                 </div>
                 <button
-                  onClick={startOnShippedPlan}
+                  onClick={() => { void startOnShippedPlan(); }}
                   disabled={busy !== null}
                   className="mt-3 flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 disabled:opacity-50 text-white text-xs font-semibold transition-colors"
                 >

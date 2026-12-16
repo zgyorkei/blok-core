@@ -12,7 +12,7 @@
  * puts the shortest first, where a misread usually is.
  */
 
-import React, {useEffect, useState} from 'react';
+import {useEffect, useState} from 'react';
 import {PenLine, Redo2, RotateCcw, Trash2, Undo2} from 'lucide-react';
 import {changeWall, MAX_THICKNESS, MIN_THICKNESS, retypeWall, WALL_KINDS, wallChanges, wallLength, WallType} from '../../data/wallEdits';
 import {UseWallEditsResult} from '../hooks/useWallEdits';
@@ -61,7 +61,7 @@ export function WallsPanel({edits, original, editing, onEditing, canEdit, select
         </div>
         <p className="text-[11px] text-slate-400 leading-snug">
           Change the walls when something the drawing got wrong comes to light. Click a wall on the plan to pick it, drag it to move it or its ends to stretch it:
-          they land on another wall's end or line nearby. Delete takes it out. The walls as read from the drawing are kept, so they can be had back.
+          they land on another wall&apos;s end or line nearby. Delete takes it out. The walls as read from the drawing are kept, so they can be had back.
         </p>
         <button
           onClick={() => onEditing(!editing)}
@@ -110,7 +110,7 @@ export function WallsPanel({edits, original, editing, onEditing, canEdit, select
           </span>
           {edits.edited && (
             <button onClick={edits.reset} className="flex items-center gap-1 text-[10px] text-slate-400 hover:text-white" title="Every change undone at once; this too can be undone" data-testid="walls-reset">
-              <RotateCcw className="w-3 h-3" /> Back to the drawing's
+              <RotateCcw className="w-3 h-3" /> Back to the drawing&apos;s
             </button>
           )}
         </div>

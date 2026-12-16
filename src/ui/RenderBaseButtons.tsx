@@ -12,7 +12,7 @@
  * each piece in it cut out and numbered as the prompt numbers it.
  */
 
-import React, {useState} from 'react';
+import {useState} from 'react';
 import {Check, Copy, ImageDown, Loader2} from 'lucide-react';
 
 interface Props {
@@ -78,11 +78,11 @@ export function RenderBaseButtons({capture, fileName, what = '3D picture'}: Prop
 
   return (
     <>
-      <button onClick={save} disabled={busy} className={button} title={`The ${what} of this view, to upload with the prompt as its base`} data-testid="render-base-save">
+      <button onClick={() => { void save(); }} disabled={busy} className={button} title={`The ${what} of this view, to upload with the prompt as its base`} data-testid="render-base-save">
         {busy ? <Loader2 className="w-3 h-3 animate-spin" /> : <ImageDown className="w-3 h-3" />}
         Save {what}
       </button>
-      <button onClick={copy} disabled={busy} className={button} title={`The ${what} of this view, to paste with the prompt as its base`} data-testid="render-base-copy">
+      <button onClick={() => { void copy(); }} disabled={busy} className={button} title={`The ${what} of this view, to paste with the prompt as its base`} data-testid="render-base-copy">
         {copied ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
         {failed ? 'Could not copy it' : `Copy ${what}`}
       </button>

@@ -125,7 +125,7 @@ export const VendorsDialog: React.FC<VendorsDialogProps> = ({mode, choice, onCho
 
         <div className="flex-1 min-h-0 overflow-y-auto p-4 space-y-3">
           {!bridge ? (
-            <p className="text-[12px] text-slate-400">Vendors are searched through the desktop app's browser, so they are kept in the desktop app only.</p>
+            <p className="text-[12px] text-slate-400">Vendors are searched through the desktop app&apos;s browser, so they are kept in the desktop app only.</p>
           ) : (
             <>
               <div className="flex items-center gap-2 text-[11px] text-slate-400">
@@ -177,7 +177,7 @@ export const VendorsDialog: React.FC<VendorsDialogProps> = ({mode, choice, onCho
                         <div className="flex items-center gap-1 shrink-0">
                           {vendor.kind === 'catalogue' && (
                             <button
-                              onClick={() => importInto(vendor)}
+                              onClick={() => { void importInto(vendor); }}
                               disabled={busy !== null}
                               className="flex items-center gap-1 px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-200 disabled:opacity-50"
                               title="Read a CSV or Excel price list, BMEcat XML or a PDF catalogue"
@@ -190,7 +190,7 @@ export const VendorsDialog: React.FC<VendorsDialogProps> = ({mode, choice, onCho
                           <button onClick={() => setDraft({...vendor})} disabled={busy !== null} className="p-1 rounded text-slate-400 hover:text-white" title="Change">
                             <Pencil className="w-3.5 h-3.5" />
                           </button>
-                          <button onClick={() => remove(vendor)} disabled={busy !== null} className="p-1 rounded text-slate-400 hover:text-rose-300" title="Remove">
+                          <button onClick={() => { void remove(vendor); }} disabled={busy !== null} className="p-1 rounded text-slate-400 hover:text-rose-300" title="Remove">
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
                         </div>
@@ -274,7 +274,7 @@ export const VendorsDialog: React.FC<VendorsDialogProps> = ({mode, choice, onCho
                     <p className="text-[11px] text-slate-400">Its search box is found on its home page on the first search, and where its results and product pages are is kept for the next.</p>
                   )}
                   <div className="flex gap-2">
-                    <button onClick={save} disabled={busy !== null || !draft.name?.trim()} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 disabled:bg-slate-800 text-white text-xs font-semibold" data-testid="vendor-save">
+                    <button onClick={() => { void save(); }} disabled={busy !== null || !draft.name?.trim()} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 disabled:bg-slate-800 text-white text-xs font-semibold" data-testid="vendor-save">
                       {busy === 'save' ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Check className="w-3.5 h-3.5" />}
                       Save
                     </button>

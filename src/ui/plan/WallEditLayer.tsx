@@ -217,7 +217,7 @@ export const WallEditLayer: React.FC<Props> = (props) => {
             <rect key={grip} x={toSvgX(picked[grip].x) - 5 * px} y={toSvgY(picked[grip].y) - 5 * px} width={10 * px} height={10 * px} rx={2 * px}
               fill={PICKED} stroke="#0f172a" strokeWidth={1.5 * px} style={{cursor: 'crosshair'}} data-grip={grip}
               onPointerDown={(event) => grab(event, picked, grip)} onMouseDown={(event) => event.stopPropagation()}>
-              <title>Drag to stretch or swing it: it lands on another wall's end or line nearby; Shift keeps it to 15° steps, Alt to the millimetre</title>
+              <title>Drag to stretch or swing it: it lands on another wall&apos;s end or line nearby; Shift keeps it to 15° steps, Alt to the millimetre</title>
             </rect>
           ))}
           <Chip at={{x: (picked.start.x + picked.end.x) / 2, y: (picked.start.y + picked.end.y) / 2}} text={metres(wallLength(picked))} colour={PICKED} toSvgX={toSvgX} toSvgY={toSvgY} px={px} />

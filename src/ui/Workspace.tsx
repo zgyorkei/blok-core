@@ -186,7 +186,7 @@ export function Workspace({ project, store, onExit }: WorkspaceProps) {
   // The stages' own fields, in registration order, after the rest.
   const stageContent = stageRuns.map((run) => run.result.content ?? {});
   const content = useMemo<ProjectContent>(
-    () => Object.assign({ items: registry.items, itemMode, flooring: flooring.byRoom, balustrade, surroundings, ceilings, guides, editedWalls: wallEdits.edited, vendorChoice }, ...stageContent),
+    () => Object.assign({ items: registry.items, itemMode, flooring: flooring.byRoom, balustrade, surroundings, ceilings, guides, editedWalls: wallEdits.edited, vendorChoice }, ...stageContent) as ProjectContent,
     [registry.items, itemMode, flooring.byRoom, balustrade, surroundings, ceilings, guides, wallEdits.edited, vendorChoice, ...stageContent.flatMap((fields) => Object.values(fields))]
   );
   // A guide and a piece are never picked at once: the arrow keys move whichever is.
@@ -540,7 +540,7 @@ export function Workspace({ project, store, onExit }: WorkspaceProps) {
         {/* Brand & Project Identity */}
         <div className="flex items-center gap-3 min-w-0">
           <button
-            onClick={leave}
+            onClick={() => { void leave(); }}
             disabled={leaving}
             title="Save and go back to the project list"
             className="flex items-center gap-1 pl-1.5 pr-2.5 h-8 rounded-lg bg-gradient-to-br from-rose-500 to-pink-600 hover:from-rose-400 hover:to-pink-500 disabled:opacity-60 text-white text-xs font-semibold shadow-md shadow-rose-950 transition-colors shrink-0"
@@ -807,7 +807,7 @@ export function Workspace({ project, store, onExit }: WorkspaceProps) {
               balustrade={balustrade}
               ceilings={ceilings}
               plan={plan}
-              onRenderDollhouse={renderDollhouse}
+              onRenderDollhouse={(reference, azimuth, elevation, cut) => { void renderDollhouse(reference, azimuth, elevation, cut); }}
               rendering={dollhouse.busy}
               selectedItemId={comparing ? compareHighlight : registry.selectedId}
               onSelectItem={comparing ? setCompareHighlight : registry.select}
@@ -1030,8 +1030,8 @@ export function Workspace({ project, store, onExit }: WorkspaceProps) {
         usage={dollhouse.usage}
         blender={dollhouseBlender}
         still={dollhouse.still}
-        onRenderStill={renderDollhouseStill}
-        onGenerate={() => generateDollhouse(dollhouse.prompt, dollhouse.reference, dollhouse.references, dollhouse.still)}
+        onRenderStill={() => { void renderDollhouseStill(); }}
+        onGenerate={() => { void generateDollhouse(dollhouse.prompt, dollhouse.reference, dollhouse.references, dollhouse.still); }}
       />
 
       {/* The app parts' own dialogs, each opened from its own context */}

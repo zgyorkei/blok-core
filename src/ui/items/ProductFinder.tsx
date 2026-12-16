@@ -144,7 +144,7 @@ export const ProductFinder: React.FC<ProductFinderProps> = ({mode, registry, cho
             </a>
           )}
           <button
-            onClick={() => add(offer)}
+            onClick={() => { void add(offer); }}
             disabled={adding !== null}
             className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-rose-700 hover:bg-rose-600 disabled:bg-slate-800 text-white text-[11px] font-semibold"
             data-testid="offer-add"
@@ -183,7 +183,7 @@ export const ProductFinder: React.FC<ProductFinderProps> = ({mode, registry, cho
               <Search className="w-4 h-4 text-rose-300" /> Find a product at your vendors
             </h3>
             <p className="text-[11px] text-slate-400">
-              Type the exact model, the maker's part number best. Each vendor is searched and its listings read; they are matched on the brand and part number,
+              Type the exact model, the maker&apos;s part number best. Each vendor is searched and its listings read; they are matched on the brand and part number,
               then compared {basis === 'net' ? 'net' : 'gross'} of VAT. Nothing is bought.
             </p>
           </div>
@@ -206,11 +206,11 @@ export const ProductFinder: React.FC<ProductFinderProps> = ({mode, registry, cho
               data-testid="finder-query"
             />
             {searching ? (
-              <button onClick={() => products?.stop()} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs" title="Stop reading further pages; what was found stays">
+              <button onClick={() => { void products?.stop(); }} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs" title="Stop reading further pages; what was found stays">
                 <Square className="w-3 h-3" /> Stop
               </button>
             ) : (
-              <button onClick={search} disabled={!query.trim() || ticked.length === 0} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 disabled:bg-slate-800 disabled:text-slate-500 text-white text-xs font-semibold" data-testid="finder-search">
+              <button onClick={() => { void search(); }} disabled={!query.trim() || ticked.length === 0} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 disabled:bg-slate-800 disabled:text-slate-500 text-white text-xs font-semibold" data-testid="finder-search">
                 <Search className="w-3.5 h-3.5" /> {result ? 'Search again' : 'Search'}
               </button>
             )}
@@ -247,7 +247,7 @@ export const ProductFinder: React.FC<ProductFinderProps> = ({mode, registry, cho
                     {p.vendor}: {p.message}
                   </div>
                 ))}
-              {Object.keys(progress).length === 0 && <div>Opening the vendors' searches. A website takes 20–60 seconds: its results, then its best listings, are read.</div>}
+              {Object.keys(progress).length === 0 && <div>Opening the vendors&apos; searches. A website takes 20–60 seconds: its results, then its best listings, are read.</div>}
             </div>
           )}
           {error && (
@@ -289,7 +289,7 @@ export const ProductFinder: React.FC<ProductFinderProps> = ({mode, registry, cho
 
             {view === 'compare' ? (
               ranked.length === 0 ? (
-                <p className="text-[12px] text-slate-400">None of the vendors lists anything like it. Try the maker's part number alone, or another vendor.</p>
+                <p className="text-[12px] text-slate-400">None of the vendors lists anything like it. Try the maker&apos;s part number alone, or another vendor.</p>
               ) : (
                 ranked.map((product) => (
                   <div key={product.key} className="rounded-lg border border-slate-800 bg-slate-950/50 p-3 space-y-1.5" data-testid="compared-product" data-match={product.match}>

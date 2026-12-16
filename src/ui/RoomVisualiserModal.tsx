@@ -159,7 +159,7 @@ export const RoomVisualiserModal: React.FC<RoomVisualiserModalProps> = ({
     let live = true;
     const first = shown ?? now.views.reduce((best, entry) => ((entry.wallAhead ?? 0) > (now.views[best].wallAhead ?? 0) ? entry.index : best), 0);
     const order = [first, ...now.views.map((entry) => entry.index).filter((index) => index !== first)];
-    (async () => {
+    void (async () => {
       for (const index of order) {
         if (!live) return;
         const input = latest.current.stillInput(index);
@@ -216,7 +216,7 @@ export const RoomVisualiserModal: React.FC<RoomVisualiserModalProps> = ({
     .join('\n\n\n');
 
   const copy = (text: string, key: string) => {
-    navigator.clipboard.writeText(text);
+    void navigator.clipboard.writeText(text);
     setCopied(key);
     setTimeout(() => setCopied(null), 1800);
   };
@@ -405,7 +405,7 @@ export const RoomVisualiserModal: React.FC<RoomVisualiserModalProps> = ({
                 blender={blender}
                 picture={still ? blenderPicture(still.key, 'full.png') : null}
                 alt={`Blender still looking ${view.headingLabel}`}
-                onRender={renderStill}
+                onRender={() => { void renderStill(); }}
               />
             </div>
           )}
@@ -539,7 +539,7 @@ export const RoomVisualiserModal: React.FC<RoomVisualiserModalProps> = ({
                 </button>
               )}
               <button
-                onClick={generate}
+                onClick={() => { void generate(); }}
                 disabled={!canGenerate || generating}
                 title={canGenerate ? 'Render this view from the 3D blockout' : `An API key is required: set ${aiConfig?.keyVariable ?? 'GEMINI_API_KEY'} and restart the app`}
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-violet-700 hover:bg-violet-600 disabled:bg-slate-800 disabled:text-slate-500 text-white text-xs font-bold transition-colors"
@@ -560,7 +560,7 @@ export const RoomVisualiserModal: React.FC<RoomVisualiserModalProps> = ({
                   className="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-200 placeholder:text-slate-600 focus:outline-none focus:border-violet-700"
                 />
                 <button
-                  onClick={saveModel}
+                  onClick={() => { void saveModel(); }}
                   className="px-3 py-1.5 rounded-lg bg-violet-700 hover:bg-violet-600 text-white text-xs font-semibold transition-colors shrink-0"
                 >
                   Save

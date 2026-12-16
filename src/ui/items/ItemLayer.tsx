@@ -15,7 +15,6 @@
 import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {Item} from '../../types/items';
 import {Guide} from '../../types/guides';
-import {getCategory} from '../../data/itemCategories';
 import {snapToGuides} from '../../data/guides';
 import {METERS_TO_SVG} from '../../data/planScale';
 import {rotationPivot, TurnOptions} from '../hooks/useItems';

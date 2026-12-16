@@ -218,6 +218,23 @@ export const MarksOverlay: React.FC<{
 
 const field = 'px-2 py-1 rounded bg-slate-950 border border-slate-800 text-[11px] text-slate-100 focus:outline-none focus:border-rose-700';
 
+/** The fields of a mark that the form reads; which of them are there depends on the mark's kind (see Marks). */
+interface MarkFields {
+  code?: string;
+  name?: string;
+  finish?: string;
+  area?: number | null;
+  hinge?: Pt;
+  jamb?: Pt;
+  side?: number;
+  a?: Pt;
+  b?: Pt;
+  kind?: string;
+  height?: number;
+  sill?: number;
+  type?: string;
+}
+
 /** The selected mark's own fields, and the way to remove it. `metresPerUnit` sizes doors and windows in words. */
 export const MarkForm: React.FC<{
   marks: Marks;
@@ -228,7 +245,7 @@ export const MarkForm: React.FC<{
 }> = ({marks, selected, setMarks, select, metresPerUnit}) => {
   if (!selected) return null;
   const list = marks[selected.kind] as unknown[];
-  const mark = list[selected.index] as Record<string, unknown> | undefined;
+  const mark = list[selected.index] as MarkFields | undefined;
   if (!mark) return null;
   const change = (patch: Record<string, unknown>) =>
     setMarks((m) => ({...m, [selected.kind]: (m[selected.kind] as unknown[]).map((x, i) => (i === selected.index ? {...(x as object), ...patch} : x))}));

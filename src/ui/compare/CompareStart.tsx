@@ -61,7 +61,7 @@ export const CompareStart: React.FC<CompareStartProps> = ({store, project, onPic
               <ArrowLeftRight className="w-4 h-4 text-sky-300" /> Switch &amp; check
             </h3>
             <p className="text-[11px] text-slate-400">
-              See {project.name} in 3D or walking through, and switch its pieces, one by one or all at once, for another project's on the same floor plan.
+              See {project.name} in 3D or walking through, and switch its pieces, one by one or all at once, for another project&apos;s on the same floor plan.
             </p>
           </div>
           <button onClick={onClose} className="p-1 rounded text-slate-500 hover:text-white" title="Close">
@@ -83,7 +83,7 @@ export const CompareStart: React.FC<CompareStartProps> = ({store, project, onPic
           {candidates?.map((summary) => (
             <button
               key={summary.id}
-              onClick={() => pick(summary.id)}
+              onClick={() => { void pick(summary.id); }}
               disabled={busy !== null}
               className="w-full text-left rounded-lg border border-slate-700 hover:border-sky-600 hover:bg-sky-950/30 p-3 disabled:opacity-60"
               data-testid="compare-candidate"

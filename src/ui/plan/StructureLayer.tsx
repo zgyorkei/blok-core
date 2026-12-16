@@ -11,7 +11,6 @@
  * its layer named on a hover.
  */
 
-import React from 'react';
 import {APARTMENT_DATA} from '../../data/floorplanData';
 import {LayerFeature, LayerFeatureRole} from '../../types/floorplan';
 

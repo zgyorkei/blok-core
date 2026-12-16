@@ -9,7 +9,7 @@
  * full frame on a click.
  */
 
-import React, {useEffect, useState} from 'react';
+import {useEffect, useState} from 'react';
 import {createPortal} from 'react-dom';
 import {AlertTriangle, Download, FolderOpen, Loader2, Maximize2, Square, Sun, X} from 'lucide-react';
 import {BlenderControls} from './blender/useBlender';
@@ -141,7 +141,7 @@ export function BlenderStillPanel({blender, picture, alt, onRender}: Props) {
           <>
             <p className="text-[11px] text-slate-500 mt-2">A still takes a few minutes on this computer.</p>
             <button
-              onClick={() => blender.stop()}
+              onClick={() => { void blender.stop(); }}
               className="mt-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-semibold"
             >
               <Square className="w-3 h-3" />
@@ -179,12 +179,12 @@ export function BlenderStillPanel({blender, picture, alt, onRender}: Props) {
         <Sun className="w-7 h-7 mx-auto mb-3 text-amber-400" />
         <div className="text-sm font-semibold text-slate-200">Stills are rendered in Blender</div>
         <p className="text-[11px] mt-2 leading-relaxed">
-          Blender, the free 3D program, renders this view with the pieces' own models, the materials and the daylight. The app gets Blender{' '}
+          Blender, the free 3D program, renders this view with the pieces&apos; own models, the materials and the daylight. The app gets Blender{' '}
           {status.fetches} from blender.org once ({megabytes(status.download)}), checks it, and keeps it on this computer for every project.
         </p>
         <div className="mt-4 flex items-center justify-center gap-2">
           <button
-            onClick={() => blender.install()}
+            onClick={() => { void blender.install(); }}
             data-testid="blender-install"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold"
           >
@@ -192,7 +192,7 @@ export function BlenderStillPanel({blender, picture, alt, onRender}: Props) {
             Set up Blender
           </button>
           <button
-            onClick={() => blender.choose()}
+            onClick={() => { void blender.choose(); }}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold"
           >
             <FolderOpen className="w-3.5 h-3.5" />
@@ -209,7 +209,7 @@ export function BlenderStillPanel({blender, picture, alt, onRender}: Props) {
       <Sun className="w-7 h-7 mx-auto mb-3 text-amber-400" />
       <div className="text-sm font-semibold text-slate-200">No Blender still of this heading yet</div>
       <p className="text-[11px] mt-2 leading-relaxed">
-        Rendered in Blender {status.version}, with the pieces' own models, your flooring and daylight through the windows. The still is the base of
+        Rendered in Blender {status.version}, with the pieces&apos; own models, your flooring and daylight through the windows. The still is the base of
         an AI render, and its reference sheet numbers every piece in it.
       </p>
       <button

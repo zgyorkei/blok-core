@@ -193,7 +193,7 @@ export const RoomFlooringCard: React.FC<RoomFlooringCardProps> = ({room, floorin
                 </code>
                 <button
                   onClick={() => {
-                    navigator.clipboard.writeText(current.imageUrl!);
+                    void navigator.clipboard.writeText(current.imageUrl!);
                     setCopied(true);
                     setTimeout(() => setCopied(false), 1500);
                   }}
@@ -223,14 +223,14 @@ export const RoomFlooringCard: React.FC<RoomFlooringCardProps> = ({room, floorin
               value={url}
               onChange={(event) => setUrl(event.target.value)}
               onKeyDown={(event) => {
-                if (event.key === 'Enter') collect();
+                if (event.key === 'Enter') void collect();
               }}
               placeholder={canCollect ? 'Link to the floor tile product page' : 'Desktop app required'}
               disabled={!canCollect || busy}
               className="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-xs text-slate-200 placeholder:text-slate-600 focus:outline-none focus:border-sky-700 disabled:opacity-50"
             />
             <button
-              onClick={collect}
+              onClick={() => { void collect(); }}
               disabled={!canCollect || busy || !url.trim()}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-700 hover:bg-sky-600 disabled:bg-slate-800 disabled:text-slate-500 text-white text-xs font-semibold transition-colors shrink-0"
             >

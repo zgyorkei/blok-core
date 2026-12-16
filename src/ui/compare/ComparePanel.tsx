@@ -113,7 +113,7 @@ export const ComparePanel: React.FC<ComparePanelProps> = ({nameA, nameB, compari
 
         <section className="space-y-1.5">
           <div className="text-[11px] font-mono uppercase tracking-wide text-slate-400">To switch · {switchable.length}</div>
-          {switchable.length === 0 && <p className="text-[11px] text-slate-500">No piece stands in the other's place.</p>}
+          {switchable.length === 0 && <p className="text-[11px] text-slate-500">No piece stands in the other&apos;s place.</p>}
           {switchable.map((pair) => {
             const side = choice.sides[pair.key] ?? 'a';
             const item = side === 'a' ? pair.a : pair.b;
@@ -221,7 +221,7 @@ export const ComparePanel: React.FC<ComparePanelProps> = ({nameA, nameB, compari
           </section>
         )}
         <p className="text-[10px] text-slate-500 leading-snug">
-          Pieces are paired where they are the same kind of thing in much the same place. The rooms, floors and walls are {nameA}'s. Nothing changes in
+          Pieces are paired where they are the same kind of thing in much the same place. The rooms, floors and walls are {nameA}&apos;s. Nothing changes in
           either project until a piece is used here.
         </p>
       </div>

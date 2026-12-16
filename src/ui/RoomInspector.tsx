@@ -22,14 +22,9 @@ import { RoomFlooringCard } from './RoomFlooringCard';
 import { inspectorCards } from './workspace/extensions';
 import { RoomVisualiserModal } from './RoomVisualiserModal';
 import {
-  Maximize2,
-  Minimize2,
   DoorOpen,
   Sparkles,
-  Layers,
   CheckCircle2,
-  Box,
-  Compass,
   Sofa,
 } from 'lucide-react';
 
@@ -427,7 +422,7 @@ export const RoomInspector: React.FC<RoomInspectorProps> = ({
                   onClick={() => onCeilingsChange(withRoomHeight(ceilings, selectedRoom.id, null))}
                   className="text-rose-300 hover:text-rose-200"
                 >
-                  Own height · back to the flat's {ceilings.height.toFixed(2)} m
+                  Own height · back to the flat&apos;s {ceilings.height.toFixed(2)} m
                 </button>
               ) : (
                 'Same as the flat'

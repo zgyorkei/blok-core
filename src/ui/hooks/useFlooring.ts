@@ -18,7 +18,7 @@ import {RoomFlooring} from '../../types/flooring';
 
 function reviveEntry(roomId: string, raw: unknown): RoomFlooring | null {
   if (!raw || typeof raw !== 'object') return null;
-  const entry = raw as Record<string, any>;
+  const entry = raw as {[K in keyof RoomFlooring]?: unknown} & {price?: {amount?: unknown; currency?: string | null} | null};
   const name = typeof entry.name === 'string' && entry.name.trim() ? entry.name : null;
   const url = typeof entry.url === 'string' ? entry.url : '';
   const imageUrl = typeof entry.imageUrl === 'string' ? entry.imageUrl : null;

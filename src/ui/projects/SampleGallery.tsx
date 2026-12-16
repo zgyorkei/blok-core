@@ -27,7 +27,7 @@ export const SampleGallery: React.FC<SampleGalleryProps> = ({onCreate, onClose})
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
-    listSamples().then(({samples: list, collectedAt: when}) => {
+    void listSamples().then(({samples: list, collectedAt: when}) => {
       setSamples(list);
       setCollectedAt(when);
     });
@@ -79,7 +79,7 @@ export const SampleGallery: React.FC<SampleGalleryProps> = ({onCreate, onClose})
                   {group(kind).map((sample) => (
                     <button
                       key={sample.id}
-                      onClick={() => start(sample.id)}
+                      onClick={() => { void start(sample.id); }}
                       disabled={busy !== null}
                       className="text-left rounded-xl border border-slate-700 hover:border-rose-600 bg-slate-950/60 overflow-hidden disabled:opacity-60 flex flex-col"
                       data-testid="sample-card"

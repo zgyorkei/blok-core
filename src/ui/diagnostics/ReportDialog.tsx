@@ -29,10 +29,23 @@ interface Shown {
   failed?: string;
 }
 
+/** What of a report's text is read for the glance (electron/diagnostics.cjs writes the rest). */
+interface ReportBody {
+  warnings?: string[];
+}
+interface ReportText {
+  reading?: ReportBody;
+  result?: ReportBody;
+  asRead?: {result?: ReportBody};
+  corrections?: {summary?: string[]};
+  log?: unknown;
+  failed?: {error: string};
+}
+
 /** The parts of a report worth seeing at a glance. */
 function glance(text: string): Shown {
-  const report = JSON.parse(text);
-  const body = report.reading ?? report.result ?? report.asRead?.result ?? {};
+  const report = JSON.parse(text) as ReportText;
+  const body: ReportBody = report.reading ?? report.result ?? report.asRead?.result ?? {};
   return {
     summary: report.corrections?.summary ?? [],
     warnings: body.warnings ?? [],
@@ -101,8 +114,8 @@ export const ReportDialog: React.FC<Props> = ({request, onClose}) => {
         <div className="flex-1 min-h-0 overflow-y-auto p-5 space-y-3 text-xs text-slate-300">
           <p className="leading-relaxed">
             It says what the drawing is made of (its layers, what each was read as, how many lines, fills, blocks and texts each holds), what the
-            reading found and warned of, what you changed of it by hand since, the app's log about it, and a prompt for a coding agent. It holds no
-            coordinates of the drawing, none of its texts beyond its labels and its layers' and rooms' names, and not the drawing itself. Nothing is
+            reading found and warned of, what you changed of it by hand since, the app&apos;s log about it, and a prompt for a coding agent. It holds no
+            coordinates of the drawing, none of its texts beyond its labels and its layers&apos; and rooms&apos; names, and not the drawing itself. Nothing is
             sent: save it, look it over, and pass it on.
           </p>
           {error && (
@@ -140,7 +153,7 @@ export const ReportDialog: React.FC<Props> = ({request, onClose}) => {
                   </ul>
                 </div>
               )}
-              <div className="text-slate-400">{shown.logLines} lines of the app's log about it.</div>
+              <div className="text-slate-400">{shown.logLines} lines of the app&apos;s log about it.</div>
             </section>
           )}
           {report && (
@@ -149,9 +162,9 @@ export const ReportDialog: React.FC<Props> = ({request, onClose}) => {
                 <Bot className="w-3.5 h-3.5 text-violet-300" />A prompt for a coding agent
               </div>
               <p className="leading-relaxed text-slate-400">
-                For an agent working in a copy of {appIdentity().name}'s code, on this computer or a developer's: it says what happened, what the drawing is made
+                For an agent working in a copy of {appIdentity().name}&apos;s code, on this computer or a developer&apos;s: it says what happened, what the drawing is made
                 of and what you changed, where in the code to look, and how to check a change against the regression set without breaking how other
-                drawings are read. Copied here, it names the drawing's files on this computer; the saved report's names them with your user folder as
+                drawings are read. Copied here, it names the drawing&apos;s files on this computer; the saved report&apos;s names them with your user folder as
                 ~.
               </p>
               <div className="flex items-center gap-2">

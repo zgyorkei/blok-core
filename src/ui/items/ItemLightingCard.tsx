@@ -95,7 +95,7 @@ export const ItemLightingCard: React.FC<{item: Item; recordLighting: UseItemsRes
       {item.lighting !== undefined && hasLightingValues(item.lighting) && readOn && <p className="text-slate-600">Read from the page on {readOn}.</p>}
       {bridge && hasPage && (
         <button
-          onClick={readAgain}
+          onClick={() => { void readAgain(); }}
           disabled={busy}
           className="flex items-center gap-1 px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 disabled:opacity-60"
           title="Reads the product page again for these values; nothing else on the lamp changes"

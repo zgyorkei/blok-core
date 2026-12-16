@@ -496,7 +496,7 @@ export const IsometricView: React.FC<IsometricViewProps> = ({
         return;
       }
       try {
-        (event.currentTarget as Element).setPointerCapture(event.pointerId);
+        (event.currentTarget).setPointerCapture(event.pointerId);
       } catch {
         /* not essential */
       }
@@ -514,7 +514,7 @@ export const IsometricView: React.FC<IsometricViewProps> = ({
     // to a pinch. The drag still works from this element's own handlers, so
     // it is not worth throwing over.
     try {
-      (event.currentTarget as Element).setPointerCapture(event.pointerId);
+      (event.currentTarget).setPointerCapture(event.pointerId);
     } catch {
       /* not essential */
     }
@@ -553,7 +553,7 @@ export const IsometricView: React.FC<IsometricViewProps> = ({
     } else {
       // Pan is held as a share of the visible box, so the same drag moves the
       // same distance on screen whatever the zoom.
-      const rect = (event.currentTarget as Element).getBoundingClientRect();
+      const rect = (event.currentTarget).getBoundingClientRect();
       setCamera((current) => ({
         ...current,
         pan: {
@@ -567,7 +567,7 @@ export const IsometricView: React.FC<IsometricViewProps> = ({
   const onPointerUp = (event: React.PointerEvent) => {
     const drag = dragRef.current;
     dragRef.current = null;
-    const element = event.currentTarget as Element;
+    const element = event.currentTarget;
     if (element.hasPointerCapture(event.pointerId)) element.releasePointerCapture(event.pointerId);
     if (drag?.mode === 'item') {
       // A drag that hardly moved only chose the piece; a cancelled one puts it back.

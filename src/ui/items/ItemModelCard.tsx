@@ -117,7 +117,7 @@ export const ItemModelCard: React.FC<{item: Item; applyToPhoto: UseItemsResult['
             <RotateCw className="w-3 h-3" /> Turn 90°
           </button>
           <button
-            onClick={rebuild}
+            onClick={() => { void rebuild(); }}
             className="flex items-center gap-1 px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200"
             title="Built again in Blender from this version of the design, not from a photo"
           >
@@ -150,7 +150,7 @@ export const ItemModelCard: React.FC<{item: Item; applyToPhoto: UseItemsResult['
             <Box className="w-3.5 h-3.5" /> Use the design model
           </button>
           <button
-            onClick={rebuild}
+            onClick={() => { void rebuild(); }}
             className="flex items-center gap-1 px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200"
             title="Built again in Blender from this version of the design, for a model file that has gone"
           >

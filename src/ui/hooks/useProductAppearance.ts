@@ -90,7 +90,7 @@ async function cutoutPng(pixels: ImageData, found: PhotoAnalysis): Promise<Uint8
 /** Reads one photo from the media folder and saves its cut-out beside it. */
 export async function readPhoto(
   file: string,
-  bridge: {mediaUrl(file: string): string; saveMedia(file: string, data: Uint8Array): Promise<{file: string}>},
+  bridge: {mediaUrl: (file: string) => string; saveMedia: (file: string, data: Uint8Array) => Promise<{file: string}>},
 ): Promise<ItemAppearance> {
   const image = await loadImage(bridge.mediaUrl(file));
   const scale = Math.min(1, MAX_SIDE / Math.max(image.naturalWidth, image.naturalHeight));
@@ -140,7 +140,7 @@ export function useProductAppearance(items: Item[], applyToPhoto: UseItemsResult
     // Each reading applied changes the list, which starts this again with
     // the rest; a run cut short leaves its photo to the next.
     let cancelled = false;
-    (async () => {
+    void (async () => {
       for (const file of files) {
         if (cancelled) return;
         try {

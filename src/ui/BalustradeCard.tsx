@@ -105,7 +105,7 @@ export const BalustradeCard: React.FC<{
       </div>
 
       <p className="mt-2 text-[10px] text-slate-500 leading-relaxed">
-        Planters can go on top of it or at its foot: set that in the planter's editor under Items.
+        Planters can go on top of it or at its foot: set that in the planter&apos;s editor under Items.
         {hasHandrail(balustrade)
           ? ' On top, a planter straddles the handrail like a two-way rail planter.'
           : ' On top, a planter stands on the flat top of the wall.'}

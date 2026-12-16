@@ -328,7 +328,7 @@ export const ModelsDialog: React.FC<{queue: ModelQueue; items: Item[]; open: boo
             <div>
               <h3 className="font-bold text-white text-base">3D models</h3>
               <p className="text-[11px] text-slate-400">
-                The maker's own, from each product's page where it publishes one; else made from its photo on this computer. One after another.
+                The maker&apos;s own, from each product&apos;s page where it publishes one; else made from its photo on this computer. One after another.
               </p>
             </div>
           </div>

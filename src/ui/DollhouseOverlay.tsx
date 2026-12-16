@@ -85,7 +85,7 @@ export const DollhouseOverlay: React.FC<DollhouseOverlayProps> = ({
             </button>
             <button
               onClick={() => {
-                navigator.clipboard.writeText(prompt);
+                void navigator.clipboard.writeText(prompt);
                 setCopied(true);
                 setTimeout(() => setCopied(false), 1600);
               }}

@@ -28,17 +28,17 @@ export interface UseWallEditsResult {
   /** The plan with them, the one every view draws. */
   plan: FloorPlanModel;
   /** Applies a change as one step of the history. */
-  change(next: (walls: WallSegment[]) => WallSegment[]): void;
+  change: (next: (walls: WallSegment[]) => WallSegment[]) => void;
   /** A drag: begun once, moved as often as it likes, ended once, a single step to undo. */
-  begin(): void;
-  preview(next: (walls: WallSegment[]) => WallSegment[]): void;
-  end(): void;
-  undo(): void;
-  redo(): void;
+  begin: () => void;
+  preview: (next: (walls: WallSegment[]) => WallSegment[]) => void;
+  end: () => void;
+  undo: () => void;
+  redo: () => void;
   canUndo: boolean;
   canRedo: boolean;
   /** Back to the walls as read from the drawing, as a step that can be undone. */
-  reset(): void;
+  reset: () => void;
 }
 
 export function useWallEdits(base: FloorPlanModel, initial: Walls): UseWallEditsResult {

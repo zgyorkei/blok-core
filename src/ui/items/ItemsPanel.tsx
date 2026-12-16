@@ -647,7 +647,7 @@ export const ItemsPanel: React.FC<ItemsPanelProps> = ({
           Find
         </button>
       </div>
-      <p className="text-[11px] text-slate-500">Each vendor's listings are read and compared, net and gross. Websites or catalogues: set them under Find, Vendors.</p>
+      <p className="text-[11px] text-slate-500">Each vendor&apos;s listings are read and compared, net and gross. Websites or catalogues: set them under Find, Vendors.</p>
     </div>
   );
 
@@ -680,7 +680,7 @@ export const ItemsPanel: React.FC<ItemsPanelProps> = ({
           <div className="flex items-center gap-2 shrink-0">
             {refreshableUrls.length > 0 && canCollect && (
               <button
-                onClick={refresh ? () => (cancelRefresh.current = true) : refreshPrices}
+                onClick={refresh ? () => (cancelRefresh.current = true) : () => { void refreshPrices(); }}
                 disabled={busy}
                 title={
                   refresh
@@ -729,14 +729,14 @@ export const ItemsPanel: React.FC<ItemsPanelProps> = ({
               value={url}
               onChange={(event) => setUrl(event.target.value)}
               onKeyDown={(event) => {
-                if (event.key === 'Enter') collect();
+                if (event.key === 'Enter') void collect();
               }}
               placeholder={canCollect ? (mode === 'industrial' ? 'https://… a supplier’s product page' : 'https://www.ikea.com/hu/hu/p/...') : 'Desktop app required'}
               disabled={!canCollect || busy}
               className="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-xs text-slate-200 placeholder:text-slate-600 focus:outline-none focus:border-rose-700 disabled:opacity-50"
             />
             <button
-              onClick={collect}
+              onClick={() => { void collect(); }}
               disabled={!canCollect || busy || !url.trim()}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 disabled:bg-slate-800 disabled:text-slate-500 text-white text-xs font-semibold transition-colors shrink-0"
             >
@@ -858,7 +858,7 @@ export const ItemsPanel: React.FC<ItemsPanelProps> = ({
                     {sourcing.chosen.mpn ? ` · ${sourcing.chosen.mpn}` : ''}
                   </div>
                   <div>
-                    {sourcing.others.length} other offer{sourcing.others.length === 1 ? '' : 's'} when "{sourcing.query}" was looked for on {new Date(sourcing.searchedAt).toLocaleDateString()}
+                    {sourcing.others.length} other offer{sourcing.others.length === 1 ? '' : 's'} when &quot;{sourcing.query}&quot; was looked for on {new Date(sourcing.searchedAt).toLocaleDateString()}
                     {cheaper ? (
                       <span className="text-amber-200">
                         ; {cheaper.vendor} had it for {money(on(cheaper), cheaper.currency)} {sourcing.basis}

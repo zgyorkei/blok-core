@@ -9,7 +9,7 @@
  * the view it opens in). The app gives its own list, which opens a document
  * with `open(kind, document)`.
  */
-import React, { ComponentType, useEffect, useState } from 'react';
+import { ComponentType, useEffect, useState } from 'react';
 import { AlertTriangle, Loader2, RotateCcw } from 'lucide-react';
 import { projectStore } from '../projects/index';
 import { bootstrapProjects } from '../projects/bootstrap';

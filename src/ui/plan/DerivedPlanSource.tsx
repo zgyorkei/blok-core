@@ -89,7 +89,7 @@ const Stages: React.FC<{stages: PlanStage[]}> = ({stages}) => {
         </div>
         <p className="text-xs text-slate-400 mt-1 leading-relaxed">
           Each step the tool took, in order, as it recorded it: a picture of the step drawn over the drawing, what the picture
-          shows, and what was derived at that step and how. The figures are that run's own.
+          shows, and what was derived at that step and how. The figures are that run&apos;s own.
         </p>
         <div className="flex flex-wrap gap-1.5 mt-2">
           {stages.map((stage) => (
@@ -175,7 +175,7 @@ const PlanDocuments: React.FC<{projectId: string; documents: PlanDocumentRef[]}>
             </span>
             {openDocument && (
               <button
-                onClick={() => openDocument(projectId, doc.file).catch((error: unknown) => setFailure(error instanceof Error ? error.message : String(error)))}
+                onClick={() => { void openDocument(projectId, doc.file).catch((error: unknown) => setFailure(error instanceof Error ? error.message : String(error))); }}
                 className="ml-auto shrink-0 px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-200"
               >
                 Open
@@ -210,7 +210,7 @@ const NoDrawing: React.FC = () => {
           </div>
           {sample ? (
             <p>
-              The app ships this flat so there is something to try every view on. No architect's drawing stands
+              The app ships this flat so there is something to try every view on. No architect&apos;s drawing stands
               behind it, so there is nothing here to interpret: its rooms, walls, doors and windows were laid out by
               hand, and its areas are measured from its outlines.
             </p>
@@ -219,7 +219,7 @@ const NoDrawing: React.FC = () => {
           )}
           <p>
             For a plan of your own flat, go back to the projects and choose <strong className="text-slate-200">New
-            project from plan documents</strong>: add the architect's PDFs, and the plan is derived from them on this
+            project from plan documents</strong>: add the architect&apos;s PDFs, and the plan is derived from them on this
             computer. The drawing, what was read off it and what was inferred then show here.
           </p>
         </div>
@@ -357,7 +357,7 @@ export const DerivedPlanSource: React.FC<{projectId?: string; documents?: PlanDo
             <li>Rooms that share one open space, with no line between them on the drawing, are split so each gets the area its label prints.</li>
             <li>The terrace is the balcony slab beside the flat, closed off at the dividers to the neighbours; its balustrade is every side not along the building.</li>
             <li>Ceiling heights are not on a floor plan; {plan.ceilingHeight.toFixed(2)} m is assumed until set.</li>
-            <li>Hatch patterns are not read: the geometry is the drawing's own outlines, to the centimetre.</li>
+            <li>Hatch patterns are not read: the geometry is the drawing&apos;s own outlines, to the centimetre.</li>
           </ul>
         </div>
 

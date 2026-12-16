@@ -12,7 +12,7 @@
  * built to true dimensions.
  */
 
-import React, {forwardRef, useEffect, useImperativeHandle, useRef} from 'react';
+import {forwardRef, useEffect, useImperativeHandle, useRef} from 'react';
 import * as THREE from 'three';
 import {ceilingFor} from '../data/ceilings';
 import {CeilingHeights} from '../types/ceilings';

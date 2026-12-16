@@ -15,7 +15,7 @@
  * this computer.
  */
 
-import React, {useEffect, useState} from 'react';
+import {useEffect, useState} from 'react';
 import {Check, ChevronDown, ChevronRight, Copy, FileSpreadsheet, Link2, List, Loader2, RotateCcw, X} from 'lucide-react';
 import {itemListFile, itemListFileName} from '../../data/itemListCsv';
 import {Item, WishlistFeedState} from '../../types/items';
@@ -131,16 +131,16 @@ export function ItemListCard({projectId, projectName, items}: Props) {
                 </span>
                 {state?.shared ? (
                   <div className="flex items-center gap-1">
-                    <button onClick={() => run(bridge!.renew)} disabled={busy} title="A new link; the old one stops working" className="flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] text-slate-400 hover:text-white">
+                    <button onClick={() => { void run(bridge!.renew); }} disabled={busy} title="A new link; the old one stops working" className="flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] text-slate-400 hover:text-white">
                       <RotateCcw className="w-3 h-3" /> New link
                     </button>
-                    <button onClick={() => run(bridge!.unshare)} disabled={busy} title="Stop sharing; the link stops working" className="flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] text-rose-300 hover:text-rose-100" data-testid="wishlist-feed-stop">
+                    <button onClick={() => { void run(bridge!.unshare); }} disabled={busy} title="Stop sharing; the link stops working" className="flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] text-rose-300 hover:text-rose-100" data-testid="wishlist-feed-stop">
                       <X className="w-3 h-3" /> Stop
                     </button>
                   </div>
                 ) : (
                   <button
-                    onClick={() => run(bridge!.share)}
+                    onClick={() => { void run(bridge!.share); }}
                     disabled={busy || !state}
                     className="flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[10px] font-semibold disabled:opacity-40"
                     data-testid="wishlist-feed-share"
@@ -152,7 +152,7 @@ export function ItemListCard({projectId, projectName, items}: Props) {
               {state?.shared && state.url && (
                 <div className="flex items-center gap-1.5">
                   <input readOnly value={state.url} onFocus={(event) => event.target.select()} className="flex-1 min-w-0 px-2 py-1 rounded bg-slate-950 border border-slate-800 text-[10px] font-mono text-slate-300" data-testid="wishlist-feed-url" />
-                  <button onClick={copy} title="Copy the link" className="p-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200">
+                  <button onClick={() => { void copy(); }} title="Copy the link" className="p-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200">
                     {copied ? <Check className="w-3.5 h-3.5 text-emerald-300" /> : <Copy className="w-3.5 h-3.5" />}
                   </button>
                 </div>
