@@ -41,11 +41,15 @@ export function projectParts(): ProjectPart[] {
   return [...parts.values()];
 }
 
+// The casts to ProjectParts below look needless here, where ProjectParts is
+// empty, but an app that augments it with parts of its own (blok.ai's kitchen,
+// doors and lamps) needs them: without them its type check fails on these lines.
+
 /** Each registered part of a stored document, revived. */
 export function reviveParts(doc: Record<string, unknown>): ProjectParts {
   const out: Record<string, unknown> = {};
   for (const part of parts.values()) out[part.key] = part.revive(doc[part.key]);
-  return out;
+  return out as unknown as ProjectParts;
 }
 
 /** Each registered part of a new project: the one given, or the part's empty one. */
@@ -53,7 +57,7 @@ export function newParts(content?: Partial<ProjectParts>): ProjectParts {
   const given = (content ?? {}) as Record<string, unknown>;
   const out: Record<string, unknown> = {};
   for (const part of parts.values()) out[part.key] = given[part.key] ?? part.empty();
-  return out;
+  return out as unknown as ProjectParts;
 }
 
 /** Each registered part of a source, as it is (absent ones left out). */

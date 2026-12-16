@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.2
+
+0.4.1 broke the type check of an app that fills in `ProjectParts`
+(AICP.SPLIT.LIB4.FIX1); use 0.4.2 in its place.
+
+- `projects/parts`: `reviveParts` and `newParts` cast their result to
+  `ProjectParts` again. The 0.4.1 clean-up dropped the casts as needless,
+  which they are while `ProjectParts` is empty, but in BLOK.AI, which adds its
+  kitchen, doors and lamps to it, `tsc` failed on both lines.
+
 ## 0.4.1
 
 The floor plan tool's regression set has a case of its own again, and the
