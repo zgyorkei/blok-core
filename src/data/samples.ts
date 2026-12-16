@@ -49,7 +49,7 @@ export async function listSamples(): Promise<{collectedAt: string; samples: Samp
   try {
     const response = await fetch('samples/index.json');
     if (!response.ok) return {collectedAt: '', samples: []};
-    return await response.json();
+    return (await response.json()) as {collectedAt: string; samples: SampleEntry[]};
   } catch {
     return {collectedAt: '', samples: []};
   }
@@ -59,7 +59,7 @@ export async function loadSample(id: string): Promise<Sample> {
   if (!/^[a-z0-9-]{1,40}$/.test(id)) throw new Error('That is not a sample.');
   const response = await fetch(`samples/${id}.json`);
   if (!response.ok) throw new Error(`The sample ${id} could not be read.`);
-  return response.json();
+  return response.json() as Promise<Sample>;
 }
 
 const newId = () => globalThis.crypto?.randomUUID?.() ?? `s_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;

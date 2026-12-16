@@ -110,7 +110,7 @@ const domesIn = (group: THREE.Object3D) =>
  * heading be dragged live. Does nothing until the image has loaded.
  */
 export function turnSurroundings(group: THREE.Object3D, heading: number): void {
-  for (const dome of domesIn(group)) dome.rotation.y = (dome.userData.baseTurn ?? 0) + turn(heading);
+  for (const dome of domesIn(group)) dome.rotation.y = ((dome.userData.baseTurn as number | undefined) ?? 0) + turn(heading);
 }
 
 /**

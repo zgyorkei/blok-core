@@ -55,10 +55,6 @@ export interface RoomSceneResult {
   dispose(): void;
 }
 
-function planToWorld(point: Point2D): THREE.Vector2 {
-  return new THREE.Vector2(point.x, point.y);
-}
-
 function openingsFor(room: RoomData): Opening[] {
   return APARTMENT_DATA.openings.filter(
     (opening) =>

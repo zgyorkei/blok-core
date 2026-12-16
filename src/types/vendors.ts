@@ -151,15 +151,15 @@ export interface ItemSourcing {
 export type OfferSummary = Pick<Offer, 'vendorId' | 'vendor' | 'url' | 'name' | 'brand' | 'mpn' | 'gtin' | 'availability' | 'net' | 'gross' | 'match'> & {currency: string | null};
 
 export interface VendorsBridge {
-  list(mode?: ItemMode): Promise<Vendor[]>;
-  save(input: VendorInput): Promise<Vendor>;
-  remove(id: string): Promise<void>;
-  importCatalogue(id: string): Promise<{vendor: Vendor; rows: number; warnings: string[]; sample: CatalogueRow[]} | null>;
-  catalogueSample(id: string): Promise<CatalogueRow[]>;
+  list: (mode?: ItemMode) => Promise<Vendor[]>;
+  save: (input: VendorInput) => Promise<Vendor>;
+  remove: (id: string) => Promise<void>;
+  importCatalogue: (id: string) => Promise<{vendor: Vendor; rows: number; warnings: string[]; sample: CatalogueRow[]} | null>;
+  catalogueSample: (id: string) => Promise<CatalogueRow[]>;
 }
 
 export interface ProductsBridge {
-  find(request: {query: string; mode: ItemMode; vendorIds: string[] | null; basis: PriceBasis}): Promise<FindResult>;
-  stop(): Promise<void>;
-  onProgress(listener: (progress: FindProgress) => void): () => void;
+  find: (request: {query: string; mode: ItemMode; vendorIds: string[] | null; basis: PriceBasis}) => Promise<FindResult>;
+  stop: () => Promise<void>;
+  onProgress: (listener: (progress: FindProgress) => void) => () => void;
 }

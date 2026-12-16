@@ -155,9 +155,9 @@ export function placeByAnchors(t: Placed, anchors: Placed[]): string {
     if (Math.min(gapBefore, gapAfter) <= 1.5) {
       if (gapBefore <= gapAfter) {
         // After the anchor: to its right on the far wall, beyond it on a side wall.
-        return ahead ? `${closeness(gapBefore)}to the right of the ${before!.short}` : `${closeness(gapBefore)}beyond the ${before!.short}, further along ${sideWall(t.surface)}`;
+        return ahead ? `${closeness(gapBefore)}to the right of the ${before.short}` : `${closeness(gapBefore)}beyond the ${before.short}, further along ${sideWall(t.surface)}`;
       }
-      return ahead ? `${closeness(gapAfter)}to the left of the ${after!.short}` : `${closeness(gapAfter)}this side of the ${after!.short}, nearer to you along ${sideWall(t.surface)}`;
+      return ahead ? `${closeness(gapAfter)}to the left of the ${after.short}` : `${closeness(gapAfter)}this side of the ${after.short}, nearer to you along ${sideWall(t.surface)}`;
     }
     // In a corner, by one on the next wall.
     const cornerSide: Surface | null =
@@ -226,9 +226,9 @@ export function roundMeasures(text: string): string {
   const sized = (article: string | undefined, rough: string) =>
     article ? `${/^(8|11 |18 )/.test(rough) ? (article[0] === 'A' ? 'An' : 'an') : article[0] === 'A' ? 'A' : 'a'} ${rough}` : `about ${rough}`;
   return text
-    .replace(/\b(?:(an?|An?) )?(?:about |around |some )?(\d+\.\d+)\s*[–-]\s*(\d+\.\d+)\s*m(?![²m\w])/g, (_, article, a, b) => sized(article, `${roughLength(Number(a))} to ${roughLength(Number(b))}`))
+    .replace(/\b(?:(an?|An?) )?(?:about |around |some )?(\d+\.\d+)\s*[–-]\s*(\d+\.\d+)\s*m(?![²m\w])/g, (_: string, article: string | undefined, a: string, b: string) => sized(article, `${roughLength(Number(a))} to ${roughLength(Number(b))}`))
     // A size already rounded, "4.5 m", is left as it is written.
-    .replace(/\b(?:(an?|An?) )?(?:about |around |some )?(\d+\.\d+)\s*m(?![²m\w])/g, (match, article, value) =>
+    .replace(/\b(?:(an?|An?) )?(?:about |around |some )?(\d+\.\d+)\s*m(?![²m\w])/g, (match: string, article: string | undefined, value: string) =>
       roughLength(Number(value)) === `${value} m` ? match : sized(article, roughLength(Number(value))))
-    .replace(/\b(?:(an?|An?) )?(\d+\.\d+)\s*m²/g, (_, article, value) => sized(article, `${Math.round(Number(value))} m²`));
+    .replace(/\b(?:(an?|An?) )?(\d+\.\d+)\s*m²/g, (_: string, article: string | undefined, value: string) => sized(article, `${Math.round(Number(value))} m²`));
 }

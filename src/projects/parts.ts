@@ -33,7 +33,7 @@ const parts = new Map<string, ProjectPart>();
 
 /** Registers a part; a second registration of a key replaces the first. */
 export function registerProjectPart<T>(part: ProjectPart<T>): void {
-  parts.set(part.key, part as ProjectPart);
+  parts.set(part.key, part);
 }
 
 /** The parts registered, in the order they were registered. */
@@ -45,7 +45,7 @@ export function projectParts(): ProjectPart[] {
 export function reviveParts(doc: Record<string, unknown>): ProjectParts {
   const out: Record<string, unknown> = {};
   for (const part of parts.values()) out[part.key] = part.revive(doc[part.key]);
-  return out as unknown as ProjectParts;
+  return out;
 }
 
 /** Each registered part of a new project: the one given, or the part's empty one. */
@@ -53,7 +53,7 @@ export function newParts(content?: Partial<ProjectParts>): ProjectParts {
   const given = (content ?? {}) as Record<string, unknown>;
   const out: Record<string, unknown> = {};
   for (const part of parts.values()) out[part.key] = given[part.key] ?? part.empty();
-  return out as unknown as ProjectParts;
+  return out;
 }
 
 /** Each registered part of a source, as it is (absent ones left out). */
@@ -61,7 +61,7 @@ export function pickParts(source: Partial<ProjectParts> | undefined): Partial<Pr
   const given = (source ?? {}) as Record<string, unknown>;
   const out: Record<string, unknown> = {};
   for (const part of parts.values()) if (given[part.key] !== undefined) out[part.key] = given[part.key];
-  return out as unknown as Partial<ProjectParts>;
+  return out;
 }
 
 /** What a desktop store sends of the parts: on create, or on a save. */

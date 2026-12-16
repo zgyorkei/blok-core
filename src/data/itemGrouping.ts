@@ -165,7 +165,7 @@ export function parsePrice(text: string): number | null | undefined {
     .toLowerCase()
     .replace(/huf|forint|ft\.?|eur(o)?|€|usd|\$|gbp|£/g, '')
     .replace(/[,.]-$/, '')
-    .replace(/[\s  ']/g, '');
+    .replace(/[\s\u00a0\u202f']/g, '');
   // Empty is no price; a currency with no figure is no price at all.
   if (clean === '') return text.trim() === '' ? null : undefined;
   if (!/^\d[\d.,]*$/.test(clean)) return undefined;

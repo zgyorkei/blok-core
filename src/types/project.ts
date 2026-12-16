@@ -68,6 +68,8 @@ export type FloorplanRef = {source: 'generated'; id: string; label: string};
  * fitted kitchen, its doors and lamps): empty here, filled in by each app with
  * a module augmentation of this module, `interface ProjectParts {...}`.
  */
+// An empty interface on purpose: only an interface can be merged into by a module augmentation.
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface ProjectParts {}
 
 /** What the workspace edits and the autosave writes back. */

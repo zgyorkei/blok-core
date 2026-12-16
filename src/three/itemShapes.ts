@@ -195,7 +195,7 @@ const SYMBOL_FORMS: Record<string, Form> = {
 export function formOf(category: ItemCategory): Form {
   const definition = getCategory(category);
   if (definition.mode === 'industrial') {
-    if (INDUSTRIAL_FORMS[category]) return INDUSTRIAL_FORMS[category]!;
+    if (INDUSTRIAL_FORMS[category]) return INDUSTRIAL_FORMS[category];
     return definition.symbol ? (SYMBOL_FORMS[definition.symbol] ?? DOMESTIC_FORMS[definition.symbol as ItemCategory] ?? 'box') : 'box';
   }
   return DOMESTIC_FORMS[category] ?? 'box';

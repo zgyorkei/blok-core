@@ -88,7 +88,7 @@ function newId(): string {
 function readRaw(id: string): Record<string, unknown> {
   const stored = window.localStorage.getItem(PREFIX + id);
   if (stored === null) throw new Error('That project no longer exists.');
-  return JSON.parse(stored);
+  return JSON.parse(stored) as Record<string, unknown>;
 }
 
 function write(document: {id: string}): void {
@@ -96,7 +96,7 @@ function write(document: {id: string}): void {
     window.localStorage.setItem(PREFIX + document.id, JSON.stringify(document));
   } catch (error) {
     if (error instanceof DOMException && error.name === 'QuotaExceededError') {
-      throw new Error("The browser's storage for this site is full. Export or delete a project to make room.");
+      throw new Error("The browser's storage for this site is full. Export or delete a project to make room.", {cause: error});
     }
     throw error;
   }
@@ -176,6 +176,10 @@ function pickFile(): Promise<string | null> {
   });
 }
 
+// ProjectStore is asynchronous so the desktop store can reach the disk. These
+// methods work on localStorage and have nothing to await; they stay `async` so
+// that a failure is a rejected promise, as the interface promises, not a throw.
+/* eslint-disable @typescript-eslint/require-await */
 export const browserStore: ProjectStore = {
   kind: 'browser',
 
@@ -227,7 +231,8 @@ export const browserStore: ProjectStore = {
     const current = readRaw(id);
     assertWritable(current);
     const now = new Date().toISOString();
-    const {migratedFrom: _origin, ...rest} = current;
+    const rest = {...current};
+    delete rest.migratedFrom;
     const copy = {
       ...upgrade(rest),
       version: PROJECT_VERSION,
@@ -281,3 +286,4 @@ export const browserStore: ProjectStore = {
     return create({name, content: {items, itemMode, flooring, balustrade, surroundings, ceilings, guides, ...pickParts(parsed.document)}, floorplan, plan});
   },
 };
+/* eslint-enable @typescript-eslint/require-await */

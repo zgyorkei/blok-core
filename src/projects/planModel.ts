@@ -135,7 +135,7 @@ function appliance(raw: unknown): Appliance | null {
     width: a.width as number,
     height: a.height as number,
     rotation: isNumber(a.rotation) ? a.rotation : 0,
-    details: a.details && typeof a.details === 'object' ? (a.details as Appliance['details']) : undefined,
+    details: a.details && typeof a.details === 'object' ? (a.details) : undefined,
   };
 }
 

@@ -254,7 +254,7 @@ export function sunExposure(point: Point2D, options: ExposureOptions): Exposure 
       return cloud === null || cloud === undefined ? null : Math.max(0, Math.min(1, 1 - cloud / 100));
     });
     if (shares.every((share) => share !== null)) {
-      likely = months.reduce((sum, m, i) => sum + m.lit * (shares[i] as number), 0) / months.length;
+      likely = months.reduce((sum, m, i) => sum + m.lit * (shares[i]), 0) / months.length;
     }
   }
 

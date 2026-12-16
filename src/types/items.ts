@@ -610,14 +610,14 @@ export interface ViewerPublishStatus {
 }
 
 export interface ViewerPublishBridge {
-  status(): Promise<ViewerPublishStatus>;
-  chooseClient(): Promise<ViewerPublishStatus>;
-  signIn(): Promise<ViewerPublishStatus>;
-  signOut(): Promise<ViewerPublishStatus>;
-  publish(projectId: string, name: string): Promise<ViewerPublishStatus>;
-  publishNow(projectId: string): Promise<ViewerPublishStatus>;
-  unpublish(projectId: string): Promise<ViewerPublishStatus>;
-  openLink(which: 'viewer' | 'folder'): Promise<void>;
+  status: () => Promise<ViewerPublishStatus>;
+  chooseClient: () => Promise<ViewerPublishStatus>;
+  signIn: () => Promise<ViewerPublishStatus>;
+  signOut: () => Promise<ViewerPublishStatus>;
+  publish: (projectId: string, name: string) => Promise<ViewerPublishStatus>;
+  publishNow: (projectId: string) => Promise<ViewerPublishStatus>;
+  unpublish: (projectId: string) => Promise<ViewerPublishStatus>;
+  openLink: (which: 'viewer' | 'folder') => Promise<void>;
 }
 
 /** A product a shop's page links to: its address, and the link's own text, which often gives its size. */
@@ -636,7 +636,8 @@ export interface BlenderStatus {
   /** The version the app fetches, and how much that downloads. */
   fetches: string;
   download: number;
-  busy: 'install' | 'render' | string | null;
+  /** 'install' or 'render' while one is under way, any other label for something else, null when idle. */
+  busy: string | null;
 }
 
 /** What Blender is doing: a download's or a picture's progress, a step, a line said. */
@@ -667,10 +668,10 @@ export interface BlenderSceneCamera {
 }
 
 export interface BlenderBridge {
-  status(): Promise<BlenderStatus>;
-  install(): Promise<BlenderStatus>;
-  choose(): Promise<BlenderStatus>;
-  render(request: {
+  status: () => Promise<BlenderStatus>;
+  install: () => Promise<BlenderStatus>;
+  choose: () => Promise<BlenderStatus>;
+  render: (request: {
     scene: unknown;
     shapes: {file: string; bytes: Uint8Array}[];
     passes?: ('full' | 'index' | 'base' | 'items' | 'shadows')[];
@@ -678,26 +679,26 @@ export interface BlenderBridge {
     kind?: string;
     /** The project it is for: the still is kept with it (electron/projectRenders.cjs). */
     project?: string;
-  }): Promise<{key: string; cached: boolean; files: string[]}>;
+  }) => Promise<{key: string; cached: boolean; files: string[]}>;
   /**
    * What is kept for a request, without rendering: its own still's key, or null and
    * the stills of the same flat as it is from other places, each with its camera.
    */
-  kept?(request: {
+  kept?: (request: {
     scene: unknown;
     shapes: {file: string; bytes: Uint8Array}[];
     passes?: ('full' | 'index' | 'base' | 'items' | 'shadows')[];
     samples?: number;
     project?: string;
-  }): Promise<{key: string | null; files: string[]; near: {key: string; files: string[]; camera: BlenderSceneCamera}[]}>;
+  }) => Promise<{key: string | null; files: string[]; near: {key: string; files: string[]; camera: BlenderSceneCamera}[]}>;
   /** A kept still taken for a view near it, so it is kept among the newest. */
-  seen?(key: string, project?: string): Promise<void>;
+  seen?: (key: string, project?: string) => Promise<void>;
   /** A still's scene as a .blend, saved where the person says; Blender makes it from the still's job the first time. */
-  saveBlend?(key: string, name: string): Promise<{saved: boolean; bytes?: number}>;
+  saveBlend?: (key: string, name: string) => Promise<{saved: boolean; bytes?: number}>;
   /** A site rendered by site.py (src/sites/blenderSite.ts makes `site`). */
-  renderSite?(request: {site: unknown; samples?: number}): Promise<{key: string; cached: boolean; files: string[]}>;
-  stop(): Promise<boolean>;
-  onEvent(listener: (event: BlenderEvent) => void): () => void;
+  renderSite?: (request: {site: unknown; samples?: number}) => Promise<{key: string; cached: boolean; files: string[]}>;
+  stop: () => Promise<boolean>;
+  onEvent: (listener: (event: BlenderEvent) => void) => () => void;
 }
 
 /**

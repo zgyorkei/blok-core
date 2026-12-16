@@ -50,7 +50,9 @@ function loosen(walls: WallSegment[], pieces: Set<string>): WallSegment[] {
   if (pieces.size === 0) return walls;
   return walls.map((wall) => {
     if (!wall.piece || !pieces.has(wall.piece)) return wall;
-    const {piece: _piece, outline: _outline, ...rest} = wall;
+    const rest = {...wall};
+    delete rest.piece;
+    delete rest.outline;
     return rest;
   });
 }
@@ -74,7 +76,8 @@ export function changeWall(walls: WallSegment[], id: string, patch: Partial<Omit
   // Its own outline goes too, though it had no piece.
   return loosened.map((wall) => {
     if (wall.id !== id || !wall.outline) return wall;
-    const {outline: _outline, ...rest} = wall;
+    const rest = {...wall};
+    delete rest.outline;
     return rest;
   });
 }
@@ -84,9 +87,10 @@ export function retypeWall(walls: WallSegment[], id: string, type: WallType): Wa
   const kind = WALL_KINDS[type];
   const source = walls.find((wall) => wall.id === id);
   if (!source) return walls;
-  const {material: _material, ...rest} = source;
+  const rest: WallSegment = {...source};
+  delete rest.material;
   return changeWall(
-    walls.map((wall) => (wall.id === id ? (rest as WallSegment) : wall)),
+    walls.map((wall) => (wall.id === id ? rest : wall)),
     id,
     {type, isLoadBearing: kind.loadBearing, ...(kind.material ? {material: kind.material} : {})},
   );

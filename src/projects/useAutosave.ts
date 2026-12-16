@@ -34,8 +34,8 @@ export function useAutosave(
   options?: AutosaverOptions,
 ): Autosave {
   // One saver for as long as the project is open. The content of the render that makes it is what the project held
-  // when it was opened, as revived: that is what it is compared with, not the file.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+  // when it was opened, as revived: that is what it is compared with, not the file. The content and the options are
+  // left out of the dependencies on purpose.
   const saver = useMemo(() => createAutosaver(store, projectId, content, options), [store, projectId]);
 
   useEffect(() => saver.update(content), [saver, content]);

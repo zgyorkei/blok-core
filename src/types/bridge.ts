@@ -49,35 +49,35 @@ export interface DesktopBridge {
   isElectron: boolean;
   platform: string;
   /** This build's version, e.g. 2026.1019.1530; absent before builds had their own. */
-  appVersion?(): Promise<string>;
+  appVersion?: () => Promise<string>;
   /** Reports on a reading, a project or a site, to look over and save; and the app's log folder (electron/diagnostics.cjs). */
   diagnostics?: {
     /** The report, and the prompt for a coding agent as it is copied here: with the drawing's whole paths on this computer. */
-    report(request: ReportRequest): Promise<{name: string; text: string; prompt: string}>;
-    save(text: string, name: string): Promise<{saved: boolean; name?: string}>;
-    showLogs(): Promise<string>;
+    report: (request: ReportRequest) => Promise<{name: string; text: string; prompt: string}>;
+    save: (text: string, name: string) => Promise<{saved: boolean; name?: string}>;
+    showLogs: () => Promise<string>;
   };
   versions: {chrome: string; electron: string; node: string};
   items?: {
-    collect(url: string, options?: {headless?: boolean; skipImage?: boolean}): Promise<CollectedProduct>;
-    mediaUrl(file: string): string;
+    collect: (url: string, options?: {headless?: boolean; skipImage?: boolean}) => Promise<CollectedProduct>;
+    mediaUrl: (file: string) => string;
     /**
      * Stores a picture the page made from a product photo, its cut-out, in the
      * media folder under `file`, which must end in "-cutout.png".
      */
-    saveMedia?(file: string, data: Uint8Array): Promise<{file: string}>;
+    saveMedia?: (file: string, data: Uint8Array) => Promise<{file: string}>;
     /** The other sizes a product's page links to, each with its link text. */
-    otherSizes?(url: string): Promise<ShopLink[]>;
+    otherSizes?: (url: string) => Promise<ShopLink[]>;
     /** What the shop's own search finds for some words, from one of its product pages. */
-    searchShop?(url: string, query: string): Promise<ShopLink[]>;
+    searchShop?: (url: string, query: string) => Promise<ShopLink[]>;
     /** The product links on a listed shop's search results; `product` is the pattern its product pages' paths follow. */
-    searchResults?(resultsUrl: string, product: string): Promise<ShopLink[]>;
+    searchResults?: (resultsUrl: string, product: string) => Promise<ShopLink[]>;
   };
   ai?: {
-    getConfig(): Promise<AiKeyConfig>;
+    getConfig: () => Promise<AiKeyConfig>;
     /** The model and the endpoint; the key is not set here, it comes from the environment. */
-    setConfig(patch: {model?: string; baseUrl?: string}): Promise<AiKeyConfig>;
-    generateRoomImage(request: {
+    setConfig: (patch: {model?: string; baseUrl?: string}) => Promise<AiKeyConfig>;
+    generateRoomImage: (request: {
       prompt: string;
       referencePng: string | null;
       /** Pictures from the media folder sent after the blockout, each with what it shows. */
@@ -87,7 +87,7 @@ export interface DesktopBridge {
       /** A Blender still to start from instead, by its job key; its reference sheet, a PNG data URL, goes with it in place of the references. */
       blenderJob?: string;
       sheetPng?: string;
-    }): Promise<{
+    }) => Promise<{
       file: string;
       mimeType: string;
       /** The model that made it; absent from builds before this was reported. */
@@ -95,19 +95,19 @@ export interface DesktopBridge {
       usage?: RenderUsage | null;
     }>;
     /** A picture, a PNG data URL, onto the system clipboard: the 3D render a prompt is written for, to paste with it. */
-    copyImage?(dataUrl: string): Promise<boolean>;
+    copyImage?: (dataUrl: string) => Promise<boolean>;
     /** Which AI calls go where (electron/ai/appAi.cjs): the setting, and whether Claude Code is here. */
-    getRoutes?(): Promise<AiRoutes>;
-    setRoutes?(patch: {useClaudeCode: boolean}): Promise<AiRoutes>;
+    getRoutes?: () => Promise<AiRoutes>;
+    setRoutes?: (patch: {useClaudeCode: boolean}) => Promise<AiRoutes>;
   };
   /**
    * Project files in the app's data folder. Documents come back untyped: the
    * renderer checks everything it reads rather than trusting the file.
    */
   projects?: {
-    list(): Promise<Array<{id: string; document?: unknown; error?: string}>>;
-    read(id: string): Promise<unknown>;
-    create(input: {
+    list: () => Promise<Array<{id: string; document?: unknown; error?: string}>>;
+    read: (id: string) => Promise<unknown>;
+    create: (input: {
       name: string;
       items?: unknown;
       itemMode?: unknown;
@@ -121,8 +121,8 @@ export interface DesktopBridge {
       migratedFrom?: string;
       floorplan?: unknown;
       plan?: unknown;
-    }): Promise<unknown>;
-    update(
+    }) => Promise<unknown>;
+    update: (
       id: string,
       patch: {
         name?: string;
@@ -137,9 +137,8 @@ export interface DesktopBridge {
         vendorChoice?: unknown;
         /** An app's own parts of a project (ProjectParts), by key; the main process keeps each as it is told. */
         [part: string]: unknown;
-      },
-    ): Promise<{updatedAt: string}>;
-    updateSync(
+      }) => Promise<{updatedAt: string}>;
+    updateSync: (
       id: string,
       patch: {
         items?: unknown;
@@ -153,15 +152,14 @@ export interface DesktopBridge {
         vendorChoice?: unknown;
         /** An app's own parts of a project (ProjectParts), by key; the main process keeps each as it is told. */
         [part: string]: unknown;
-      },
-    ): {ok: true} | {ok: false; error: string};
-    duplicate(id: string): Promise<unknown>;
-    remove(id: string): Promise<void>;
-    export(id: string): Promise<
+      }) => {ok: true} | {ok: false; error: string};
+    duplicate: (id: string) => Promise<unknown>;
+    remove: (id: string) => Promise<void>;
+    export: (id: string) => Promise<
       | {canceled: true}
       | {canceled: false; filePath: string; mediaCount: number; missingMedia: string[]; documentCount?: number; missingDocuments?: string[]}
     >;
-    import(): Promise<
+    import: () => Promise<
       | {canceled: true}
       | {
           canceled: false;
@@ -175,37 +173,37 @@ export interface DesktopBridge {
         }
     >;
     /** Opens one of the plan documents the project was derived from. */
-    openDocument?(id: string, file: string): Promise<void>;
+    openDocument?: (id: string, file: string) => Promise<void>;
   };
   /** A new project from plan documents, read by the floor plan tool. */
   planDocuments?: {
-    pick(): Promise<{canceled: boolean; documents: PickedDocument[]}>;
-    prepare(documentId: string, page: number, kind: 'vector' | 'scan'): Promise<Prepared>;
-    findWalls(prepId: string, metresPerPixel: number): Promise<{wallsUrl: string}>;
-    readers(): Promise<ReaderInfo[]>;
-    read(prepId: string, reader: ReaderId): Promise<PageReading>;
-    trial(prepId: string, choices: VectorChoices | ScanChoices): Promise<TrialResult>;
-    dropPrepared(prepId: string): Promise<void>;
-    derive(request: DeriveRequest): Promise<DeriveResult>;
-    cancel(jobId: string): Promise<void>;
-    commit(jobId: string, input: {name: string; plan: unknown; ceilings?: unknown; itemMode?: ItemMode}): Promise<unknown>;
-    onProgress(listener: (progress: DeriveProgress) => void): () => void;
+    pick: () => Promise<{canceled: boolean; documents: PickedDocument[]}>;
+    prepare: (documentId: string, page: number, kind: 'vector' | 'scan') => Promise<Prepared>;
+    findWalls: (prepId: string, metresPerPixel: number) => Promise<{wallsUrl: string}>;
+    readers: () => Promise<ReaderInfo[]>;
+    read: (prepId: string, reader: ReaderId) => Promise<PageReading>;
+    trial: (prepId: string, choices: VectorChoices | ScanChoices) => Promise<TrialResult>;
+    dropPrepared: (prepId: string) => Promise<void>;
+    derive: (request: DeriveRequest) => Promise<DeriveResult>;
+    cancel: (jobId: string) => Promise<void>;
+    commit: (jobId: string, input: {name: string; plan: unknown; ceilings?: unknown; itemMode?: ItemMode}) => Promise<unknown>;
+    onProgress: (listener: (progress: DeriveProgress) => void) => () => void;
   };
   /** 3D models made from product photos, by the model tool in the main process. */
   models?: {
-    status(): Promise<ModelToolStatus>;
-    fetch(): Promise<{weights: boolean}>;
-    make(request: {cutout: string; width: number; depth: number; form?: ModelForm; style?: ModelStyle}): Promise<{
+    status: () => Promise<ModelToolStatus>;
+    fetch: () => Promise<{weights: boolean}>;
+    make: (request: {cutout: string; width: number; depth: number; form?: ModelForm; style?: ModelStyle}) => Promise<{
       file: string;
       style: ModelStyle;
       confident: boolean;
       /** Which making of its style it is; null for TripoSR's own surface. */
       version: number | null;
     }>;
-    cancel(): Promise<void>;
-    onProgress(listener: (progress: ModelToolProgress) => void): () => void;
+    cancel: () => Promise<void>;
+    onProgress: (listener: (progress: ModelToolProgress) => void) => () => void;
     /** The 3D model a product page publishes of its product, kept in the media folder beside its photo. */
-    fromProductPage?(request: {url: string; photo: string}): Promise<
+    fromProductPage?: (request: {url: string; photo: string}) => Promise<
       {found: true; file: string; publisher: string; url: string; bytes: number} | {found: false}
     >;
   };
@@ -213,16 +211,16 @@ export interface DesktopBridge {
   blender?: BlenderBridge;
   /** Google Street View, fetched by the main process so the key stays there. */
   streetView?: {
-    getConfig(): Promise<StreetViewConfig>;
-    lookup(address: string): Promise<StreetViewLookup>;
-    panorama(panoId: string, zoom?: number): Promise<StreetViewTiles>;
+    getConfig: () => Promise<StreetViewConfig>;
+    lookup: (address: string) => Promise<StreetViewLookup>;
+    panorama: (panoId: string, zoom?: number) => Promise<StreetViewTiles>;
   };
   /** A project's item list as a wishlist feed for BrickBudget, on this computer (electron/wishlistFeed.cjs). */
   feed?: {
-    state(projectId: string): Promise<WishlistFeedState>;
-    share(projectId: string): Promise<WishlistFeedState>;
-    renew(projectId: string): Promise<WishlistFeedState>;
-    unshare(projectId: string): Promise<WishlistFeedState>;
+    state: (projectId: string) => Promise<WishlistFeedState>;
+    share: (projectId: string) => Promise<WishlistFeedState>;
+    renew: (projectId: string) => Promise<WishlistFeedState>;
+    unshare: (projectId: string) => Promise<WishlistFeedState>;
   };
   /** Projects published for viewing, through Google Drive (electron/viewer/publish.cjs). */
   viewer?: ViewerPublishBridge;
@@ -232,13 +230,13 @@ export interface DesktopBridge {
   products?: ProductsBridge;
   /** An assistant's changes to the open project, from the MCP server (electron/mcp/). */
   mcp?: {
-    setup(): Promise<{command: string; args: string[]; env: Record<string, string>; packaged: boolean; dataFolder: string}>;
-    workspace(projectId: string | null): void;
-    onChange(listener: (request: {requestId: string; projectId: string; change: ItemChange}) => void): () => void;
-    reply(requestId: string, answer: {ok: true; item: Item | null} | {ok: false; error: string}): void;
+    setup: () => Promise<{command: string; args: string[]; env: Record<string, string>; packaged: boolean; dataFolder: string}>;
+    workspace: (projectId: string | null) => void;
+    onChange: (listener: (request: {requestId: string; projectId: string; change: ItemChange}) => void) => () => void;
+    reply: (requestId: string, answer: {ok: true; item: Item | null} | {ok: false; error: string}) => void;
     /** A tool is about to read the project's file: save what waits first, then say so with `flushed`. */
-    onFlush(listener: (request: {requestId: string; projectId: string}) => void): () => void;
-    flushed(requestId: string, answer: {ok: true} | {ok: false; error: string}): void;
+    onFlush: (listener: (request: {requestId: string; projectId: string}) => void) => () => void;
+    flushed: (requestId: string, answer: {ok: true} | {ok: false; error: string}) => void;
   };
 }
 

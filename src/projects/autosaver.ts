@@ -61,19 +61,19 @@ const GESTURE_RECHECK_MS = 1_000;
 
 export interface Autosaver {
   /** The latest content of the project, as the workspace has it. Cheap: no comparison is made here. */
-  update(content: ProjectContent): void;
+  update: (content: ProjectContent) => void;
   /** Saves anything outstanding now. Rejects if the save failed. */
-  flush(): Promise<void>;
+  flush: () => Promise<void>;
   /** Blocking save of anything outstanding, for the moment the window closes. Never throws. */
-  flushSync(): void;
+  flushSync: () => void;
   /**
    * Starts watching the window's input and its closing. Returns what stops it,
    * which also saves anything outstanding (the workspace being left).
    */
-  start(target?: EventTarget): () => void;
-  getState(): SaveState;
+  start: (target?: EventTarget) => () => void;
+  getState: () => SaveState;
   /** For useSyncExternalStore: the listener runs after the state changed. */
-  subscribe(listener: () => void): () => void;
+  subscribe: (listener: () => void) => () => void;
 }
 
 /** Input that counts as work on the plan or in the application. */
