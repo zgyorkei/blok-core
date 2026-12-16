@@ -1,5 +1,23 @@
 # Changelog
 
+## Unreleased
+
+Lint clean-up (AICP.SPLIT.LIB.SKINNER-CLEAN); nothing a running app can tell
+apart.
+
+- `tsconfig.json` says `strict` (TypeScript 7 already assumed it) and
+  `allowJs` (the specs type what they `require` from `electron/*.cjs`).
+- The interfaces in `types/bridge`, `types/items`, `types/vendors`,
+  `ui/hooks/useItems` (`UseItemsResult`), `ui/hooks/useModelQueue`,
+  `ui/hooks/useProductAppearance`, `ui/hooks/useWallEdits`,
+  `ui/streetview/useStreetView`, `ui/workspace/extensions` and
+  `projects/autosaver` (`Autosaver`) declare their functions as properties
+  (`save: (id) => void`), not methods (`save(id): void`). The same shapes, but
+  checked strictly, so an implementation with a narrower parameter type is now
+  an error.
+- `BlenderStatus.busy` is `string | null` (it was `'install' | 'render' |
+  string | null`, the same set).
+
 ## 0.4.0
 
 The desktop app, moved out of BLOK.AI: the Electron main process as
