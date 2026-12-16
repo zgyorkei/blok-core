@@ -16,9 +16,11 @@
     "./three/*": "./src/three/*.ts",
     "./projects/*": "./src/projects/*.ts",
     "./mcp/*": "./src/mcp/*.ts",
+    "./app/*": "./src/app/*.ts",
     "./ui/hooks/*": "./src/ui/hooks/*.ts",
     "./ui/blender/*": "./src/ui/blender/*.ts",
     "./ui/streetview/*": "./src/ui/streetview/*.ts",
+    "./ui/workspace/*": "./src/ui/workspace/*.ts",
     "./ui/*": "./src/ui/*.tsx",
     "./package.json": "./package.json"
   },

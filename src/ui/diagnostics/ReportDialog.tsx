@@ -12,6 +12,7 @@
 import React, {useEffect, useMemo, useState} from 'react';
 import {AlertTriangle, Bot, Check, ClipboardList, Copy, FolderOpen, Loader2, Save, X} from 'lucide-react';
 import type {ReportRequest} from '../../types/items';
+import {appIdentity} from '../../app/identity';
 
 interface Props {
   request: ReportRequest;
@@ -148,7 +149,7 @@ export const ReportDialog: React.FC<Props> = ({request, onClose}) => {
                 <Bot className="w-3.5 h-3.5 text-violet-300" />A prompt for a coding agent
               </div>
               <p className="leading-relaxed text-slate-400">
-                For an agent working in a copy of BLOK.AI's code, on this computer or a developer's: it says what happened, what the drawing is made
+                For an agent working in a copy of {appIdentity().name}'s code, on this computer or a developer's: it says what happened, what the drawing is made
                 of and what you changed, where in the code to look, and how to check a change against the regression set without breaking how other
                 drawings are read. Copied here, it names the drawing's files on this computer; the saved report's names them with your user folder as
                 ~.

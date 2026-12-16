@@ -15,6 +15,7 @@ import { projectStore } from '../projects/index';
 import { bootstrapProjects } from '../projects/bootstrap';
 import { projectKind } from '../projects/kinds';
 import { ProjectStore } from '../projects/store';
+import { appIdentity } from '../app/identity';
 
 export interface ProjectListProps {
   store: ProjectStore;
@@ -23,8 +24,6 @@ export interface ProjectListProps {
 }
 
 export interface AppProps {
-  /** The window's title while the list shows. */
-  title: string;
   /** The app's project list. */
   list: ComponentType<ProjectListProps>;
   /** Where projects are kept; the desktop's files or the browser's storage by default. */
@@ -37,7 +36,7 @@ type Screen =
   | { kind: 'list' }
   | { kind: 'open'; type: string; document: unknown };
 
-export function App({ title, list: List, store = projectStore }: AppProps) {
+export function App({ list: List, store = projectStore }: AppProps) {
   const [screen, setScreen] = useState<Screen>({ kind: 'loading' });
   const [attempt, setAttempt] = useState(0);
 
@@ -52,10 +51,10 @@ export function App({ title, list: List, store = projectStore }: AppProps) {
     };
   }, [attempt, store]);
 
-  // An open project's view names the window itself.
+  // An open project's view names the window itself; the list shows the app's title.
   useEffect(() => {
-    if (screen.kind !== 'open') document.title = title;
-  }, [screen.kind, title]);
+    if (screen.kind !== 'open') document.title = appIdentity().title;
+  }, [screen.kind]);
 
   if (screen.kind === 'open') {
     const kind = projectKind(screen.type);

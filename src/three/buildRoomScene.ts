@@ -47,7 +47,7 @@ export interface RoomSceneTextures {
    * What the app draws in besides (a fitted kitchen in place of its plain footprints, where it is in
    * this room): each part is asked with scene 'room' and the room's id. See sceneParts.
    */
-  parts?: ScenePart[];
+  parts?: readonly ScenePart[];
 }
 
 export interface RoomSceneResult {

@@ -54,7 +54,7 @@ export interface ModelSceneOptions {
    * What the app draws in besides: 'walls' parts with the walls (the doors in their openings), 'fixtures'
    * parts with the fixtures (a fitted kitchen in place of its plain footprints). See sceneParts.
    */
-  parts?: ScenePart[];
+  parts?: readonly ScenePart[];
 }
 
 export interface ModelSceneResult {

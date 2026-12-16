@@ -44,7 +44,7 @@ export interface ApartmentTextures {
    * What the app draws in besides (a fitted kitchen in place of its plain footprints, the doors in
    * their openings): see sceneParts.
    */
-  parts?: ScenePart[];
+  parts?: readonly ScenePart[];
 }
 
 export interface ApartmentSceneResult {

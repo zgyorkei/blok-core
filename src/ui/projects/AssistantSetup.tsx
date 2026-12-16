@@ -12,6 +12,7 @@
 
 import React, {useEffect, useState} from 'react';
 import {Bot, Check, Copy, X} from 'lucide-react';
+import {appIdentity} from '../../app/identity';
 
 interface Setup {
   command: string;
@@ -24,15 +25,16 @@ interface Setup {
 const quote = (value: string) => (/[\s"]/.test(value) ? `"${value.replace(/"/g, '\\"')}"` : value);
 
 export const AssistantSetup: React.FC<{onClose: () => void}> = ({onClose}) => {
+  const app = appIdentity();
   const [setup, setSetup] = useState<Setup | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
   useEffect(() => {
     window.desktop?.mcp?.setup().then(setSetup).catch(() => {});
   }, []);
 
-  const desktopConfig = setup ? JSON.stringify({mcpServers: {'blok-ai': {command: setup.command, args: setup.args, env: setup.env}}}, null, 2) : '';
+  const desktopConfig = setup ? JSON.stringify({mcpServers: {[app.mcpName]: {command: setup.command, args: setup.args, env: setup.env}}}, null, 2) : '';
   const codeCommand = setup
-    ? `claude mcp add blok-ai ${Object.entries(setup.env).map(([key, value]) => `--env ${key}=${value}`).join(' ')} -- ${[setup.command, ...setup.args].map(quote).join(' ')}`
+    ? `claude mcp add ${app.mcpName} ${Object.entries(setup.env).map(([key, value]) => `--env ${key}=${value}`).join(' ')} -- ${[setup.command, ...setup.args].map(quote).join(' ')}`
     : '';
   const copy = async (label: string, value: string) => {
     await navigator.clipboard.writeText(value);
@@ -64,7 +66,7 @@ export const AssistantSetup: React.FC<{onClose: () => void}> = ({onClose}) => {
               <Bot className="w-4 h-4 text-sky-300" /> Connect an assistant
             </h3>
             <p className="text-[11px] text-slate-400">
-              BLOK.AI offers its services to Claude, or any assistant that speaks the Model Context Protocol (MCP), as tools: floor plans from drawings, products
+              {app.name} offers its services to Claude, or any assistant that speaks the Model Context Protocol (MCP), as tools: floor plans from drawings, products
               looked for at your vendors and compared, 3D models and renders, and your projects. The assistant starts the app itself, without a window, on this
               computer.
             </p>

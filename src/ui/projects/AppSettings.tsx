@@ -16,6 +16,7 @@ import React, {useEffect, useState} from 'react';
 import {Settings, X} from 'lucide-react';
 import {claudeCodeState, taskLabel} from '../../data/aiRoutes';
 import {AiKeyConfig, AiRoutes, StreetViewConfig} from '../../types/items';
+import {appIdentity} from '../../app/identity';
 
 /** The variables the keys are read from when the bridge does not name them (electron/settings.cjs). */
 const GEMINI_KEY_VARIABLE = 'GEMINI_API_KEY';
@@ -119,7 +120,7 @@ export const AppSettings: React.FC<{onClose: () => void}> = ({onClose}) => {
                 </div>
               </div>
               <p className="text-[11px] text-slate-500">
-                BLOK.AI never reads Claude Code&apos;s sign-in: it starts Claude Code, which signs in itself. A call that fails or is passed over leaves one line
+                {appIdentity().name} never reads Claude Code&apos;s sign-in: it starts Claude Code, which signs in itself. A call that fails or is passed over leaves one line
                 in <span className="font-mono">{routes.log}</span> in the data folder: the time, the task, the route and the first line of the error, never a
                 key, a request or an answer.
               </p>
