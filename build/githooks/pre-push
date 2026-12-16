@@ -1,0 +1,33 @@
+#!/bin/sh
+# Before every push: the type check and the tests. A push that fails either is
+# held back, so a broken commit does not reach main and become an installer.
+# `git push --no-verify` skips this when that is really wanted.
+#
+# Git starts this hook even when the push updates nothing (everything up to
+# date), and then the checks only cost time. So the hook reads the lines git
+# gives it on stdin (<local ref> <local sha> <remote ref> <remote sha>) and
+# stops at once, with exit 0, when no line needs checking: there are no lines,
+# or every line has the same sha on both sides, or every line is a delete (the
+# local sha is all zeros). Any other push runs the type check and the whole
+# test suite, as always.
+#
+# Switched on by blok-core's build/install-hooks.mjs, which the app runs as its
+# prepare step once this file is copied to its .githooks/pre-push.
+
+needs_check=0
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ -n "$local_ref" ] || continue
+  [ "$local_sha" = "$remote_sha" ] && continue
+  case "$local_sha" in
+    *[!0]*) needs_check=1 ;;
+  esac
+done
+
+if [ "$needs_check" = 0 ]; then
+  echo "pre-push: nothing new to check"
+  exit 0
+fi
+
+echo "pre-push: the type check and the tests..."
+npm run --silent lint || { echo "pre-push: the type check failed, so the push is held back."; exit 1; }
+npm test --silent || { echo "pre-push: the tests failed, so the push is held back."; exit 1; }

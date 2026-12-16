@@ -1,7 +1,7 @@
 {
   "name": "blok-core",
-  "version": "0.3.1",
-  "description": "The shared plan model of BLOK.AI: floor plans, items, catalogues, sunlight, render prompts and the 3D scene, as TypeScript source.",
+  "version": "0.4.0",
+  "description": "The shared core of the BLOK apps: the plan model (floor plans, items, catalogues, sunlight, render prompts, the 3D scene) as TypeScript source, the Electron shell and its modules, the Python floor plan tool and the build scripts.",
   "license": "Apache-2.0",
   "author": "zgyorkei",
   "repository": {
@@ -22,11 +22,21 @@
     "./ui/streetview/*": "./src/ui/streetview/*.ts",
     "./ui/workspace/*": "./src/ui/workspace/*.ts",
     "./ui/*": "./src/ui/*.tsx",
+    "./electron/*": "./electron/*",
+    "./build/*": "./build/*",
     "./package.json": "./package.json"
   },
   "files": [
     "src",
     "!src/**/*.test.ts",
+    "electron",
+    "!electron/**/*.test.*",
+    "python",
+    "!python/**/__pycache__",
+    "!python/floorplan/regress/work",
+    "!python/**/fixtures",
+    "!python/floorplan/test_registry.py",
+    "build",
     "scripts",
     "CHANGELOG.md"
   ],
@@ -55,6 +65,40 @@
     "three": "^0.186.1",
     "react": "^19.0.1",
     "react-dom": "^19.0.1",
-    "lucide-react": "^0.546.0"
+    "lucide-react": "^0.546.0",
+    "electron": "^33.3.1",
+    "playwright-core": "^1.65.1",
+    "fflate": "^0.8.3",
+    "draco3dgltf": "^1.5.7",
+    "shop-teacher": "^2.0.0",
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "pdfjs-dist": "^4.10.38"
+  },
+  "peerDependenciesMeta": {
+    "electron": {
+      "optional": true
+    },
+    "playwright-core": {
+      "optional": true
+    },
+    "fflate": {
+      "optional": true
+    },
+    "draco3dgltf": {
+      "optional": true
+    },
+    "shop-teacher": {
+      "optional": true
+    },
+    "@gltf-transform/core": {
+      "optional": true
+    },
+    "@gltf-transform/extensions": {
+      "optional": true
+    },
+    "pdfjs-dist": {
+      "optional": true
+    }
   }
 }

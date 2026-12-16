@@ -1,0 +1,296 @@
+{
+ "url": "https://www.ikea.com/hu/hu/p/pilskott-led-es-fueggolampa-okos-eszkoez-fekete-30477878/",
+ "harvest": {
+  "jsonLd": [
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Termékek",
+      "item": "https://www.ikea.com/hu/hu/cat/termekek-products/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Okos otthon",
+      "item": "https://www.ikea.com/hu/hu/cat/okosotthon-hs001/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Okos világítás",
+      "item": "https://www.ikea.com/hu/hu/cat/okos-vilagitas-36812/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Okos lámpák",
+      "item": "https://www.ikea.com/hu/hu/cat/okos-lampak-59308/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org/",
+    "@type": "Product",
+    "aggregateRating": {
+     "@type": "AggregateRating",
+     "ratingValue": "5",
+     "reviewCount": "2"
+    },
+    "brand": {
+     "@type": "Brand",
+     "name": "IKEA"
+    },
+    "category": "Okos lámpák",
+    "color": "fekete",
+    "depth": "97 cm",
+    "description": "PILSKOTT LED-es függőlámpa - okos eszköz fekete 97 cm. Ez a lámpa kellemes fényt biztosít az étkezésekhez és megfelelő irányított fényt nyújt az egész étkezőasztal vagy bárpult számára. A világítást vezeték nélkül is könnyen szabályozhatod és a tevékenységedhez igazíthatod. A hub külön kapható.",
+    "image": [
+     {
+      "@type": "ImageObject",
+      "contentUrl": "https://www.ikea.com/hu/hu/images/products/pilskott-led-es-fueggolampa-okos-eszkoez-fekete__1077625_pe856954_s5.jpg",
+      "height": "2000px",
+      "width": "2000px"
+     },
+     {
+      "@type": "ImageObject",
+      "contentUrl": "https://www.ikea.com/hu/hu/images/products/pilskott-led-es-fueggolampa-okos-eszkoez-fekete__1077624_pe856955_s5.jpg",
+      "height": "2000px",
+      "width": "2000px"
+     },
+     {
+      "@type": "ImageObject",
+      "contentUrl": "https://www.ikea.com/hu/hu/images/products/pilskott-led-es-fueggolampa-okos-eszkoez-fekete__1187807_ph190468_s5.jpg",
+      "height": "2000px",
+      "width": "2000px"
+     },
+     {
+      "@type": "ImageObject",
+      "contentUrl": "https://www.ikea.com/hu/hu/images/products/pilskott-led-es-fueggolampa-okos-eszkoez-fekete__1177540_ph190469_s5.jpg",
+      "height": "2000px",
+      "width": "2000px"
+     },
+     {
+      "@type": "ImageObject",
+      "contentUrl": "https://www.ikea.com/hu/hu/images/products/pilskott-led-es-fueggolampa-okos-eszkoez-fekete__1077623_pe856956_s5.jpg",
+      "height": "2000px",
+      "width": "2000px"
+     },
+     {
+      "@type": "ImageObject",
+      "contentUrl": "https://www.ikea.com/hu/hu/images/products/pilskott-led-es-fueggolampa-okos-eszkoez-fekete__1077622_pe856953_s5.jpg",
+      "height": "2000px",
+      "width": "2000px"
+     }
+    ],
+    "material": "Fém, Műanyag",
+    "mpn": "304.778.78",
+    "name": "PILSKOTT LED-es függőlámpa - okos eszköz fekete 97 cm",
+    "offers": {
+     "@type": "Offer",
+     "availability": "https://schema.org/InStock",
+     "itemCondition": "https://schema.org/NewCondition",
+     "price": "34990",
+     "priceCurrency": "HUF",
+     "seller": {
+      "@type": "Organization",
+      "name": "IKEA",
+      "url": "https://www.ikea.com/hu/hu/"
+     },
+     "shippingDetails": {
+      "@type": "OfferShippingDetails",
+      "shippingDestination": {
+       "@type": "DefinedRegion",
+       "addressCountry": "HU"
+      }
+     },
+     "url": "https://www.ikea.com/hu/hu/p/pilskott-led-es-fueggolampa-okos-eszkoez-fekete-30477878/"
+    },
+    "review": [
+     {
+      "@type": "Review",
+      "author": {
+       "@type": "Person",
+       "name": "Zoltánné"
+      },
+      "datePublished": "2024-11-07",
+      "name": "Tökéletes választás",
+      "reviewBody": "Jó döntés volt. Nagyon szeretjük, épp ideális az ebédlőasztal fölé. Az eladók segítettek a választásban.",
+      "reviewRating": {
+       "@type": "Rating",
+       "ratingValue": 5
+      }
+     },
+     {
+      "@type": "Review",
+      "author": {
+       "@type": "Person",
+       "name": "Annamária"
+      },
+      "datePublished": "2024-03-15",
+      "name": "Lámpa ",
+      "reviewBody": "Még nem került beszerelése, de nagyon szép minőségű és elképesztő méretű. \nSzép éke lesz a szobának. 😊",
+      "reviewRating": {
+       "@type": "Rating",
+       "ratingValue": 5
+      }
+     }
+    ],
+    "sku": "304.778.78",
+    "url": "https://www.ikea.com/hu/hu/p/pilskott-led-es-fueggolampa-okos-eszkoez-fekete-30477878/",
+    "width": "4 cm"
+   }
+  ],
+  "meta": {
+   "ogTitle": "PILSKOTT LED-es függőlámpa, okos eszköz fekete, 97 cm  - IKEA",
+   "ogImage": "https://www.ikea.com/hu/hu/images/products/pilskott-led-es-fueggolampa-okos-eszkoez-fekete__1077625_pe856954_s5.jpg",
+   "ogDescription": "PILSKOTT LED-es függőlámpa, okos eszköz fekete, 97 cm. A PILSKOTT függőlámpa modern megjelenésű, a LED-es csík dinamikus hatást kelt. Vezeték nélkül is szabályozhatod az IKEA Home smart applikáció és a TRÅDFRI távirányító segítségével. A fények szabályozásával kellemes hangulatot teremthetsz.",
+   "description": "PILSKOTT LED-es függőlámpa, okos eszköz fekete, 97 cm. A PILSKOTT függőlámpa modern megjelenésű, a LED-es csík dinamikus hatást kelt. Vezeték nélkül is szabályozhatod az IKEA Home smart applikáció és a TRÅDFRI távirányító segítségével. A fények szabályozásával kellemes hangulatot teremthetsz.",
+   "twitterImage": null,
+   "priceAmount": null,
+   "priceCurrency": null,
+   "brand": null,
+   "sku": null,
+   "availability": null
+  },
+  "microdata": {
+   "name": null,
+   "price": null,
+   "priceCurrency": null,
+   "image": null,
+   "brand": null,
+   "mpn": null,
+   "gtin": null,
+   "sku": null,
+   "availability": null
+  },
+  "images": [],
+  "priceCandidates": [
+   {
+    "token": "pipcom-price-module__price    ",
+    "text": "34 990FtÁr 34990Ft"
+   },
+   {
+    "token": "pipcom-price-module__primary-currency-price    ",
+    "text": "34 990FtÁr 34990Ft"
+   },
+   {
+    "token": "pipcom-price-module__primary-currency-price-energy-class    ",
+    "text": "34 990FtÁr 34990Ft"
+   },
+   {
+    "token": "pipcom-price pipcom-price--trailing pipcom-price--trailing pipcom-price--medium pipcom-price--currency-super-aligned pipcom-price--decimal-super-aligned pipcom-price-module__current-price    ",
+    "text": "34 990FtÁr 34990Ft"
+   },
+   {
+    "token": "pipcom-price__nowrap    ",
+    "text": "34 990"
+   },
+   {
+    "token": "pipcom-price__integer    ",
+    "text": "34 990"
+   },
+   {
+    "token": "pipcom-price__sr-text    ",
+    "text": "Ár 34990Ft"
+   },
+   {
+    "token": "pipcom-upsell-price-module    ",
+    "text": "BILRESA Távirányító1 990FtÁr 1990Ft"
+   },
+   {
+    "token": "pipcom-price-module pipcom-price-module--xsmall pipcom-price-module--none pipcom-typography-typescale-desktop    ",
+    "text": "BILRESA Távirányító1 990FtÁr 1990Ft"
+   },
+   {
+    "token": "pipcom-price-module__price    ",
+    "text": "1 990FtÁr 1990Ft"
+   },
+   {
+    "token": "pipcom-price-module__primary-currency-price    ",
+    "text": "1 990FtÁr 1990Ft"
+   },
+   {
+    "token": "pipcom-price-module__primary-currency-price-energy-class    ",
+    "text": "1 990FtÁr 1990Ft"
+   },
+   {
+    "token": "pipcom-price pipcom-price--trailing pipcom-price--trailing pipcom-price--small pipcom-price--currency-super-aligned pipcom-price--decimal-super-aligned pipcom-price-module__current-price    ",
+    "text": "1 990FtÁr 1990Ft"
+   },
+   {
+    "token": "pipcom-price__nowrap    ",
+    "text": "1 990"
+   },
+   {
+    "token": "pipcom-price__integer    ",
+    "text": "1 990"
+   },
+   {
+    "token": "pipcom-price__sr-text    ",
+    "text": "Ár 1990Ft"
+   }
+  ],
+  "title": "PILSKOTT LED-es függőlámpa, okos eszköz fekete, 97 cm - IKEA",
+  "h1": "PILSKOTT LED-es függőlámpa, okos eszköz fekete, 97 cm",
+  "specText": "Fülke:Alumínium, Anodizált\nDiffúzor:Polikarbonát műanyag\nMennyezeti takaróelem:Polisztirén műanyag\nFülke:Alumínium, Anodizált\nDiffúzor:Polikarbonát műanyag\nMennyezeti takaróelem:Polisztirén műanyag\nSorry, your browser doesn’t support embedded videos.playA videóban a PILSKOTT nevű led-es függőlámpa bemutatója látható. A lámpa különböző pozíciókban és szögekben látható, kiemelve letisztult kialakítását és modern esztétikáját. A mennyezetről egy egyszerű, de stílusos fekete sáv segítségével függeszthető fel, amely állítható világítási lehetőségeket biztosít. Váratlanul a videó egy innovatív funkciót is bemutat, ahol a lámpa egy kis, cserepes növény hozzáadásával növénytartóvá alakul, jelezve a technológia és a természet egyedülálló integrációját a lakberendezésben. Ez a funkció meglepő és frissítő csavart ad a hagyományos függővilágításhoz, kettős célt kínálva mind a megvilágítás, mind a növényzet fokozása érdekében.PILSKOTT LED-es függőlámpa, okos eszköz fekete, 97 cm\nTovábbi információ\nAnyagok és ápolásAnyagFülke:Alumínium, AnodizáltDiffúzor:Polikarbonát műanyagMennyezeti takaróelem:Polisztirén műanyagKezelésPorolóval töröld le a lámpát.\nAnyagok és ápolás\nAnyagFülke:Alumínium, AnodizáltDiffúzor:Polikarbonát műanyagMennyezeti takaróelem:Polisztirén műanyagKezelésPorolóval töröld le a lámpát.\nAnyag\nFülke:Alumínium, AnodizáltDiffúzor:Polikarbonát műanyagMennyezeti takaróelem:Polisztirén műanyag\nKezelés\nPorolóval töröld le a lámpát.\nPorolóval töröld le a lámpát.\nÖsszeszerelés és dokumentációSzerelési utasításokPILSKOTT LED-es függőlámpa304.778.78Tanácsok és kezelési útmutatókPILSKOTT LED-es függőlámpa304.778.78Megfelelőségi nyilatkozatPILSKOTT LED-es függőlámpa304.778.78PILSKOTT LED-es függőlámpa304.778.78\nÖsszeszerelés és dokumentáció\nSzerelési utasításokPILSKOTT LED-es függőlámpa304.778.78Tanácsok és kezelési útmutatókPILSKOTT LED-es függőlámpa304.778.78Megfelelőségi nyilatkozatPILSKOTT LED-es függőlámpa304.778.78PILSKOTT LED-es függőlámpa304.778.78\nSzerelési utasításokPILSKOTT LED-es függőlámpa304.778.78\nSzerelési utasítások\nPILSKOTT LED-es függőlámpa304.778.78\nTanácsok és kezelési útmutatókPILSKOTT LED-es függőlámpa304.778.78\nTanácsok és kezelési útmutatók\nPILSKOTT LED-es függőlámpa304.778.78\nMegfelelőségi nyilatkozatPILSKOTT LED-es függőlámpa304.778.78PILSKOTT LED-es függőlámpa304.778.78\nMegfelelőségi nyilatkozat\nPILSKOTT LED-es függőlámpa304.778.78\nPILSKOTT LED-es függőlámpa304.778.78\nSorry, your browser doesn’t support embedded videos.playA videóban a PILSKOTT nevű led-es függőlámpa bemutatója látható. A lámpa különböző pozíciókban és szögekben látható, kiemelve letisztult kialakítását és modern esztétikáját. A mennyezetről egy egyszerű, de stílusos fekete sáv segítségével függeszthető fel, amely állítható világítási lehetőségeket biztosít. Váratlanul a videó egy innovatív funkciót is bemutat, ahol a lámpa egy kis, cserepes növény hozzáadásával növénytartóvá alakul, jelezve a technológia és a természet egyedülálló integrációját a lakberendezésben. Ez a funkció meglepő és frissítő csavart ad a hagyományos függővilágításhoz, kettős célt kínálva mind a megvilágítás, mind a növényzet fokozása érdekében.PILSKOTT LED-es függőlámpa, okos eszköz fekete, 97 cm\nEz a lámpa kellemes fényt biztosít az étkezésekhez és megfelelő irányított fényt nyújt az egész étkezőasztal vagy bárpult számára.A világítást vezeték nélkül is könnyen szabályozhatod és a tevékenységedhez igazíthatod.A fények szabályozásával kellemes hangulatot teremthetsz.Ha ezt a terméket a DIRIGERA hubbal kombinálod, még több funkció érhető el, illetve vezérelheted is más IKEA Okos otthon termékekkel együtt, az IKEA Home smart applikáció segítségével.TervezőMonika MulderJó tudniA távirányító külön kapható.A hub külön kapható.Egészítsd ki távirányítóval, hogy vezérelni tudd a fényforrásodat.Kompatibilis az IKEA Home smart (Okos otthon) applikációval.Speciális hulladékkezelési eljárásra lehet szükség. Kérjük vedd fel a kapcsolatot a helyi önkormányzattal, ha további információra van szükséged.Nem használható vezetékes fényszabályozókhoz.Csak az IKEA intelligens világítástechnikai termékeivel használható.A termék felszerelésével és installálásával kapcsolatos információkat az összeszerelési útmutatóban találod.Csavarokkal rögzítve.A csavarokat a csomag nem tartalmazza.IKEA of Sweden AB SE-343 81 Älmhult, IKEA.comAnyagok és ápolásAnyagFülke:Alumínium, AnodizáltDiffúzor:Polikarbonát műanyagMennyezeti takaróelem:Polisztirén műanyagKezelésPorolóval töröld le a lámpát.Biztonság és megfelelőségEz a termék rendelkezik CE jelöléssel.Összeszerelés és dokumentációSzerelési utasításokPILSKOTT LED-es függőlámpa304.778.78Tanácsok és kezelési útmutatókPILSKOTT LED-es függőlámpa304.778.78Megfelelőségi nyilatkozatPILSKOTT LED-es függőlámpa304.778.78PILSKOTT LED-es függőlámpa304.778.78\nEz a lámpa kellemes fényt biztosít az étkezésekhez és megfelelő irányított fényt nyújt az egész étkezőasztal vagy bárpult számára.A világítást vezeték nélkül is könnyen szabályozhatod és a tevékenységedhez igazíthatod.A fények szabályozásával kellemes hangulatot teremthetsz.Ha ezt a terméket a DIRIGERA hubbal kombinálod, még több funkció érhető el, illetve vezérelheted is más IKEA Okos otthon termékekkel együtt, az IKEA Home smart applikáció segítségével.TervezőMonika MulderJó tudniA távirányító külön kapható.A hub külön kapható.Egészítsd ki távirányítóval, hogy vezérelni tudd a fényforrásodat.Kompatibilis az IKEA Home smart (Okos otthon) applikációval.Speciális hulladékkezelési eljárásra lehet szükség. Kérjük vedd fel a kapcsolatot a helyi önkormányzattal, ha további információra van szükséged.Nem használható vezetékes fényszabályozókhoz.Csak az IKEA intelligens világítástechnikai termékeivel használható.A termék felszerelésével és installálásával kapcsolatos információkat az összeszerelési útmutatóban találod.Csavarokkal rögzítve.A csavarokat a csomag nem tartalmazza.IKEA of Sweden AB SE-343 81 Älmhult, IKEA.comAnyagok és ápolásAnyagFülke:Alumínium, AnodizáltDiffúzor:Polikarbonát műanyagMennyezeti takaróelem:Polisztirén műanyagKezelésPorolóval töröld le a lámpát.Biztonság és megfelelőségEz a termék rendelkezik CE jelöléssel.Összeszerelés és dokumentációSzerelési utasításokPILSKOTT LED-es függőlámpa304.778.78Tanácsok és kezelési útmutatókPILSKOTT LED-es függőlámpa304.778.78Megfelelőségi nyilatkozatPILSKOTT LED-es függőlámpa304.778.78PILSKOTT LED-es függőlámpa304.778.78\nEz a lámpa kellemes fényt biztosít az étkezésekhez és megfelelő irányított fényt nyújt az egész étkezőasztal vagy bárpult számára.A világítást vezeték nélkül is könnyen szabályozhatod és a tevékenységedhez igazíthatod.A fények szabályozásával kellemes hangulatot teremthetsz.Ha ezt a terméket a DIRIGERA hubbal kombinálod, még több funkció érhető el, illetve vezérelheted is más IKEA Okos otthon termékekkel együtt, az IKEA Home smart applikáció segítségével.TervezőMonika Mulder\nEz a lámpa kellemes fényt biztosít az étkezésekhez és megfelelő irányított fényt nyújt az egész étkezőasztal vagy bárpult számára.\nA világítást vezeték nélkül is könnyen szabályozhatod és a tevékenységedhez igazíthatod.\nA fények szabályozásával kellemes hangulatot teremthetsz.\nHa ezt a terméket a DIRIGERA hubbal kombinálod, még több funkció érhető el, illetve vezérelheted is más IKEA Okos otthon termékekkel együtt, az IKEA Home smart applikáció segítségével.\nTervező\nMonika Mulder\nJó tudniA távirányító külön kapható.A hub külön kapható.Egészítsd ki távirányítóval, hogy vezérelni tudd a fényforrásodat.Kompatibilis az IKEA Home smart (Okos otthon) applikációval.Speciális hulladékkezelési eljárásra lehet szükség. Kérjük vedd fel a kapcsolatot a helyi önkormányzattal, ha további információra van szükséged.Nem használható vezetékes fényszabályozókhoz.Csak az IKEA intelligens világítástechnikai termékeivel használható.A termék felszerelésével és installálásával kapcsolatos információkat az összeszerelési útmutatóban találod.Csavarokkal rögzítve.A csavarokat a csomag nem tartalmazza.IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\nJó tudni\nA távirányító külön kapható.A hub külön kapható.Egészítsd ki távirányítóval, hogy vezérelni tudd a fényforrásodat.Kompatibilis az IKEA Home smart (Okos otthon) applikációval.Speciális hulladékkezelési eljárásra lehet szükség. Kérjük vedd fel a kapcsolatot a helyi önkormányzattal, ha további információra van szükséged.Nem használható vezetékes fényszabályozókhoz.Csak az IKEA intelligens világítástechnikai termékeivel használható.A termék felszerelésével és installálásával kapcsolatos információkat az összeszerelési útmutatóban találod.Csavarokkal rögzítve.A csavarokat a csomag nem tartalmazza.IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\nA távirányító külön kapható.A hub külön kapható.Egészítsd ki távirányítóval, hogy vezérelni tudd a fényforrásodat.Kompatibilis az IKEA Home smart (Okos otthon) applikációval.Speciális hulladékkezelési eljárásra lehet szükség. Kérjük vedd fel a kapcsolatot a helyi önkormányzattal, ha további információra van szükséged.Nem használható vezetékes fényszabályozókhoz.Csak az IKEA intelligens világítástechnikai termékeivel használható.A termék felszerelésével és installálásával kapcsolatos információkat az összeszerelési útmutatóban találod.Csavarokkal rögzítve.A csavarokat a csomag nem tartalmazza.IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\nA távirányító külön kapható.\nA hub külön kapható.\nEgészítsd ki távirányítóval, hogy vezérelni tudd a fényforrásodat.\nKompatibilis az IKEA Home smart (Okos otthon) applikációval.\nSpeciális hulladékkezelési eljárásra lehet szükség. Kérjük vedd fel a kapcsolatot a helyi önkormányzattal, ha további információra van szükséged.\nNem használható vezetékes fényszabályozókhoz.\nCsak az IKEA intelligens világítástechnikai termékeivel használható.\nA termék felszerelésével és installálásával kapcsolatos információkat az összeszerelési útmutatóban találod.\nCsavarokkal rögzítve.\nA csavarokat a csomag nem tartalmazza.\nIKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\nAnyagok és ápolásAnyagFülke:Alumínium, AnodizáltDiffúzor:Polikarbonát műanyagMennyezeti takaróelem:Polisztirén műanyagKezelésPorolóval töröld le a lámpát.\nAnyagok és ápolás\nAnyagFülke:Alumínium, AnodizáltDiffúzor:Polikarbonát műanyagMennyezeti takaróelem:Polisztirén műanyagKezelésPorolóval töröld le a lámpát.\nAnyag\nFülke:Alumínium, AnodizáltDiffúzor:Polikarbonát műanyagMennyezeti takaróelem:Polisztirén műanyag\nKezelés\nPorolóval töröld le a lámpát.\nPorolóval töröld le a lámpát.\nBiztonság és megfelelőségEz a termék rendelkezik CE jelöléssel.\nBiztonság és megfelelőség\nEz a termék rendelkezik CE jelöléssel.\nEz a termék rendelkezik CE jelöléssel.\nEz a termék rendelkezik CE jelöléssel.\nÖsszeszerelés és dokumentációSzerelési utasításokPILSKOTT LED-es függőlámpa304.778.78Tanácsok és kezelési útmutatókPILSKOTT LED-es függőlámpa304.778.78Megfelelőségi nyilatkozatPILSKOTT LED-es függőlámpa304.778.78PILSKOTT LED-es függőlámpa304.778.78\nÖsszeszerelés és dokumentáció\nSzerelési utasításokPILSKOTT LED-es függőlámpa304.778.78Tanácsok és kezelési útmutatókPILSKOTT LED-es függőlámpa304.778.78Megfelelőségi nyilatkozatPILSKOTT LED-es függőlámpa304.778.78PILSKOTT LED-es függőlámpa304.778.78\nSzerelési utasításokPILSKOTT LED-es függőlámpa304.778.78\nSzerelési utasítások\nPILSKOTT LED-es függőlámpa304.778.78\nTanácsok és kezelési útmutatókPILSKOTT LED-es függőlámpa304.778.78\nTanácsok és kezelési útmutatók\nPILSKOTT LED-es függőlámpa304.778.78\nMegfelelőségi nyilatkozatPILSKOTT LED-es függőlámpa304.778.78PILSKOTT LED-es függőlámpa304.778.78\nMegfelelőségi nyilatkozat\nPILSKOTT LED-es függőlámpa304.778.78\nPILSKOTT LED-es függőlámpa304.778.78\nMéretekfényáram1100 lumenHosszúság97 cmSzélesség4 cmTeljesítmény16.5 WBecsült élettartam25000 óraMinimális magasság21 cmMaximális magasság150 cmCsomagolás1 × PILSKOTTLED-es függőlámpa304.778.78Szélesség: 15 cmMagasság: 8 cmHosszúság: 100 cmSúly: 2.02 kg\nMéretekfényáram1100 lumenHosszúság97 cmSzélesség4 cmTeljesítmény16.5 WBecsült élettartam25000 óraMinimális magasság21 cmMaximális magasság150 cmCsomagolás1 × PILSKOTTLED-es függőlámpa304.778.78Szélesség: 15 cmMagasság: 8 cmHosszúság: 100 cmSúly: 2.02 kg\nMéretekfényáram1100 lumenHosszúság97 cmSzélesség4 cmTeljesítmény16.5 WBecsült élettartam25000 óraMinimális magasság21 cmMaximális magasság150 cmCsomagolás1 × PILSKOTTLED-es függőlámpa304.778.78Szélesség: 15 cmMagasság: 8 cmHosszúság: 100 cmSúly: 2.02 kg\nMéretekfényáram1100 lumenHosszúság97 cmSzélesség4 cmTeljesítmény16.5 WBecsült élettartam25000 óraMinimális magasság21 cmMaximális magasság150 cmCsomagolás1 × PILSKOTTLED-es függőlámpa304.778.78Szélesség: 15 cmMagasság: 8 cmHosszúság: 100 cmSúly: 2.02 kg\nMéretekfényáram1100 lumenHosszúság97 cmSzélesség4 cmTeljesítmény16.5 WBecsült élettartam25000 óraMinimális magasság21 cmMaximális magasság150 cm\nMéretek\nfényáram1100 lumenHosszúság97 cmSzélesség4 cmTeljesítmény16.5 WBecsült élettartam25000 óraMinimális magasság21 cmMaximális magasság150 cm\nfényáram1100 lumenHosszúság97 cmSzélesség4 cmTeljesítmény16.5 WBecsült élettartam25000 óraMinimális magasság21 cmMaximális magasság150 cm\nfényáram1100 lumen\nfényáram\n1100 lumen\nHosszúság97 cm\nHosszúság\n97 cm\nSzélesség4 cm\nSzélesség\n4 cm\nTeljesítmény16.5 W\nTeljesítmény\n16.5 W\nBecsült élettartam25000 óra\nBecsült élettartam\n25000 óra\nMinimális magasság21 cm\nMinimális magasság\n21 cm\nMaximális magasság150 cm\nMaximális magasság\n150 cm\nCsomagolás1 × PILSKOTTLED-es függőlámpa304.778.78Szélesség: 15 cmMagasság: 8 cmHosszúság: 100 cmSúly: 2.02 kg\nCsomagolás\n1 × PILSKOTTLED-es függőlámpa304.778.78Szélesség: 15 cmMagasság: 8 cmHosszúság: 100 cmSúly: 2.02 kg\n1 × PILSKOTTLED-es függőlámpa304.778.78Szélesség: 15 cmMagasság: 8 cmHosszúság: 100 cmSúly: 2.02 kg\n1 × PILSKOTTLED-es függőlámpa304.778.78\n1 × PILSKOTT\nLED-es függőlámpa\nSzélesség: 15 cmMagasság: 8 cmHosszúság: 100 cmSúly: 2.02 kg\nSzélesség: 15 cmMagasság: 8 cmHosszúság: 100 cmSúly: 2.02 kg\nSzélesség: 15 cmMagasság: 8 cmHosszúság: 100 cmSúly: 2.02 kg\nSzélesség: 15 cm\nSzélesség:\nMagasság: 8 cm\nMagasság:\nHosszúság: 100 cm\nHosszúság:\nSúly: 2.02 kg\nSúly:\nfényáram1100 lumenHosszúság97 cmSzélesség4 cmTeljesítmény16.5 WBecsült élettartam25000 óraMinimális magasság21 cmMaximális magasság150 cm\nfényáram1100 lumenHosszúság97 cmSzélesség4 cmTeljesítmény16.5 WBecsült élettartam25000 óraMinimális magasság21 cmMaximális magasság150 cm\n1 × PILSKOTTLED-es függőlámpa304.778.78Szélesség: 15 cmMagasság: 8 cmHosszúság: 100 cmSúly: 2.02 kg\n1 × PILSKOTTLED-es függőlámpa304.778.78Szélesség: 15 cmMagasság: 8 cmHosszúság: 100 cmSúly: 2.02 kg\n1 × PILSKOTTLED-es függőlámpa304.778.78Szélesség: 15 cmMagasság: 8 cmHosszúság: 100 cmSúly: 2.02 kg",
+  "rows": [
+   [
+    "Fülke:",
+    "Alumínium, Anodizált"
+   ],
+   [
+    "Diffúzor:",
+    "Polikarbonát műanyag"
+   ],
+   [
+    "Mennyezeti takaróelem:",
+    "Polisztirén műanyag"
+   ],
+   [
+    "Biztonság és megfelelőség",
+    "Ez a termék rendelkezik CE jelöléssel."
+   ],
+   [
+    "fényáram",
+    "1100 lumen"
+   ],
+   [
+    "Hosszúság",
+    "97 cm"
+   ],
+   [
+    "Szélesség",
+    "4 cm"
+   ],
+   [
+    "Teljesítmény",
+    "16.5 W"
+   ],
+   [
+    "Becsült élettartam",
+    "25000 óra"
+   ],
+   [
+    "Minimális magasság",
+    "21 cm"
+   ],
+   [
+    "Maximális magasság",
+    "150 cm"
+   ]
+  ],
+  "features": [
+   "Matter kompatibilis",
+   "IKEA Home smart kompatibilis",
+   "Vezeték nélküli szabályozás"
+  ],
+  "descriptionLines": [
+   "A modern, LED szalaggal felszerelt PILSKOTT függőlámpa dinamikus fényt kelt. Vezeték nélküli fényerő-szabályozóval kiegészítve a fényerejét is állíthatod."
+  ],
+  "bodyText": "Ugrás a fő tartalomra HUHUmagyar Add meg az irányítószámot Áruház kiválasztása TermékekSzobákAjánlatokDesign & ihletSzolgáltatások A keresési beviteli mező törlése Keresés Keresés Hej! Bejelentkezés Bevásárlólista Kosár Karácsonyi házhoz szállítás Termékek Okos otthon Okos világítás Okos lámpák PILSKOTT LED-es függőlámpa 7 PILSKOTT kép Képek kihagyása play A videóban a PILSKOTT nevű led-es függőlámpa bemutatója látható. A lámpa különböző pozíciókban és szögekben látható, kiemelve letisztult kialakítását és modern esztétikáját. A mennyezetről egy egyszerű, de stílusos fekete sáv segítségével függeszthető fel, amely állítható világítási lehetőségeket biztosít. Váratlanul a videó egy innovatív funkciót is bemutat, ahol a lámpa egy kis, cserepes növény hozzáadásával növénytartóvá alakul, jelezve a technológia és a természet egyedülálló integrációját a lakberendezésben. Ez a funkció meglepő és frissítő csavart ad a hagyományos függővilágításhoz, kettős célt kínálva mind a megvilágítás, mind a növényzet fokozása érdekében. PILSKOTT LED-es függőlámpa, okos eszköz fekete, 97 cm Minden médium PILSKOTT LED-es függőlámpa, okos eszköz fekete, 97 cm 34 990FtÁr 34990Ft Ár, áfával Értékelés: 5 / 5 csillag. Összes vélemény: 2(2) A távirányító külön kapható. A hub külön kapható. Egészítsd ki ezzel: BILRESA Távirányító 1 990FtÁr 1990Ft Matter kompatibilis Hozzáadás a kosárhoz Hogyan vásárolhatod meg Elérhetőség ellenőrzése... Az online vásárláshoz engedélyezned kell a JavaScriptet. Teljesen re"
+ }
+}

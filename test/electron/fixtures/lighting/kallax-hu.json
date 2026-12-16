@@ -1,0 +1,623 @@
+{
+ "url": "https://www.ikea.com/hu/hu/p/kallax-polcos-elem-feher-80275887/",
+ "harvest": {
+  "jsonLd": [
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Termékek",
+      "item": "https://www.ikea.com/hu/hu/cat/termekek-products/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tárolás és rendszerezés",
+      "item": "https://www.ikea.com/hu/hu/cat/tarolas-es-rendszerezes-st001/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Könyvespolcok és polcos elemek",
+      "item": "https://www.ikea.com/hu/hu/cat/koenyvespolcok-es-polcos-elemek-st002/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Polcok",
+      "item": "https://www.ikea.com/hu/hu/cat/polcok-11465/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org/",
+    "@type": "Product",
+    "aggregateRating": {
+     "@type": "AggregateRating",
+     "ratingValue": "4.9",
+     "reviewCount": "794"
+    },
+    "brand": {
+     "@type": "Brand",
+     "name": "IKEA"
+    },
+    "category": "Polcok",
+    "color": "fehér",
+    "depth": "39 cm",
+    "description": "KALLAX Polcos elem - fehér 77x147 cm. A letisztult stílusú KALLAX bútorok otthonod bármely pontján jól jöhetnek . Állítva vagy fektetve is használhatod. Tedd kedvenc tárgyaidat a nyitott polcokra vagy adj hozzá betéteket, hogy zárt részeket alakíts ki . A bútor tetejének teherbírása max. 25 kg.",
+    "height": "146.5 cm",
+    "image": [
+     {
+      "@type": "ImageObject",
+      "contentUrl": "https://www.ikea.com/hu/hu/images/products/kallax-polcos-elem-feher__0644757_pe702939_s5.jpg",
+      "height": "2000px",
+      "width": "2000px"
+     },
+     {
+      "@type": "ImageObject",
+      "contentUrl": "https://www.ikea.com/hu/hu/images/products/kallax-polcos-elem-feher__1084790_pe859876_s5.jpg",
+      "height": "2000px",
+      "width": "2000px"
+     },
+     {
+      "@type": "ImageObject",
+      "contentUrl": "https://www.ikea.com/hu/hu/images/products/kallax-polcos-elem-feher__1084796_pe859882_s5.jpg",
+      "height": "2000px",
+      "width": "2000px"
+     },
+     {
+      "@type": "ImageObject",
+      "contentUrl": "https://www.ikea.com/hu/hu/images/products/kallax-polcos-elem-feher__1051325_pe845148_s5.jpg",
+      "height": "2000px",
+      "width": "2000px"
+     },
+     {
+      "@type": "ImageObject",
+      "contentUrl": "https://www.ikea.com/hu/hu/images/products/kallax-polcos-elem-feher__1099106_pe865602_s5.jpg",
+      "height": "2000px",
+      "width": "2000px"
+     },
+     {
+      "@type": "ImageObject",
+      "contentUrl": "https://www.ikea.com/hu/hu/images/products/kallax-polcos-elem-feher__1106842_pe868819_s5.jpg",
+      "height": "2000px",
+      "width": "2000px"
+     },
+     {
+      "@type": "ImageObject",
+      "contentUrl": "https://www.ikea.com/hu/hu/images/products/kallax-polcos-elem-feher__1117445_pe872744_s5.jpg",
+      "height": "2000px",
+      "width": "2000px"
+     },
+     {
+      "@type": "ImageObject",
+      "contentUrl": "https://www.ikea.com/hu/hu/images/products/kallax-polcos-elem-feher__1106846_pe868822_s5.jpg",
+      "height": "2000px",
+      "width": "2000px"
+     },
+     {
+      "@type": "ImageObject",
+      "contentUrl": "https://www.ikea.com/hu/hu/images/products/kallax-polcos-elem-feher__1215327_pe911964_s5.jpg",
+      "height": "2000px",
+      "width": "2000px"
+     }
+    ],
+    "material": "Fa és farostlemez",
+    "mpn": "802.758.87",
+    "name": "KALLAX Polcos elem - fehér 77x147 cm",
+    "offers": {
+     "@type": "Offer",
+     "availability": "https://schema.org/InStock",
+     "itemCondition": "https://schema.org/NewCondition",
+     "price": "24990",
+     "priceCurrency": "HUF",
+     "seller": {
+      "@type": "Organization",
+      "name": "IKEA",
+      "url": "https://www.ikea.com/hu/hu/"
+     },
+     "shippingDetails": {
+      "@type": "OfferShippingDetails",
+      "shippingDestination": {
+       "@type": "DefinedRegion",
+       "addressCountry": "HU"
+      }
+     },
+     "url": "https://www.ikea.com/hu/hu/p/kallax-polcos-elem-feher-80275887/"
+    },
+    "review": [
+     {
+      "@type": "Review",
+      "author": {
+       "@type": "Person",
+       "name": "Judit"
+      },
+      "datePublished": "2026-12-06",
+      "name": "Egyszerű és sokoldalú",
+      "reviewBody": "A termék stabil, egyszerű, mégis jól variálható. Több is van itthon.",
+      "reviewRating": {
+       "@type": "Rating",
+       "ratingValue": 5
+      }
+     },
+     {
+      "@type": "Review",
+      "author": {
+       "@type": "Person",
+       "name": "Zörgő-Kispál"
+      },
+      "datePublished": "2026-12-03",
+      "name": "Kallax",
+      "reviewBody": "Szeretjük szép és praktikus,nagyobb a mérete a régihez képest.",
+      "reviewRating": {
+       "@type": "Rating",
+       "ratingValue": 5
+      }
+     },
+     {
+      "@type": "Review",
+      "author": {
+       "@type": "Person",
+       "name": "Enikő"
+      },
+      "datePublished": "2026-11-30",
+      "name": "Egy klassz kiegészítő bútor.",
+      "reviewBody": "Könnyen összeszerelhető, könnyen beilleszthető a lakásba, sokooldalúan felhasználható.",
+      "reviewRating": {
+       "@type": "Rating",
+       "ratingValue": 5
+      }
+     },
+     {
+      "@type": "Review",
+      "author": {
+       "@type": "Person",
+       "name": "Renáta"
+      },
+      "datePublished": "2026-11-26",
+      "name": "Törött",
+      "reviewBody": "Törötten érkezett ki a termék, és az IKEA több mint 1 hónap után cserélte ki, úgy gondolom ez nem szabadna hogy beleférjen!\n(Ha a termék sértetlen egyébként egy jól használható bútor)",
+      "reviewRating": {
+       "@type": "Rating",
+       "ratingValue": 1
+      }
+     },
+     {
+      "@type": "Review",
+      "author": {
+       "@type": "Person",
+       "name": "Petra"
+      },
+      "datePublished": "2026-11-25",
+      "name": "Imádom polc",
+      "reviewBody": "A szállítás rendben ment, a csomagolt termék nagyon nehéz volt. Az összeszerelés pofon egyszerű. Az egyik lapon van sérülés de már annyira vágytam a polcra hogy nem is foglalkozok vele.",
+      "reviewRating": {
+       "@type": "Rating",
+       "ratingValue": 5
+      }
+     },
+     {
+      "@type": "Review",
+      "author": {
+       "@type": "Person",
+       "name": "Anikó"
+      },
+      "datePublished": "2026-11-21",
+      "name": "Polc",
+      "reviewBody": "Ár érték arányban verhetetlen",
+      "reviewRating": {
+       "@type": "Rating",
+       "ratingValue": 5
+      }
+     },
+     {
+      "@type": "Review",
+      "author": {
+       "@type": "Person",
+       "name": "Zsuzsa"
+      },
+      "datePublished": "2026-11-19",
+      "name": "Egyszerű, nagyszerű.",
+      "reviewBody": "Könnyen összeraktuk, príma tároló hely. Terhelni nem próbáltuk, de játékoknak kitűnő",
+      "reviewRating": {
+       "@type": "Rating",
+       "ratingValue": 5
+      }
+     },
+     {
+      "@type": "Review",
+      "author": {
+       "@type": "Person",
+       "name": "Szilvia"
+      },
+      "datePublished": "2026-11-17",
+      "name": "Elégedett vagyok a termékkel",
+      "reviewBody": "Maximális elégedettség minden téren.",
+      "reviewRating": {
+       "@type": "Rating",
+       "ratingValue": 5
+      }
+     },
+     {
+      "@type": "Review",
+      "author": {
+       "@type": "Person",
+       "name": "Rebeka"
+      },
+      "datePublished": "2026-11-14",
+      "name": "Kallax",
+      "reviewBody": "Már volt egy fehér kallaxunk a kislányunk játékainak, ez pedig jelenleg könyvespolcként üzemel, multifunkcionális, állítva és fektetve is tökéletesen használható.",
+      "reviewRating": {
+       "@type": "Rating",
+       "ratingValue": 5
+      }
+     },
+     {
+      "@type": "Review",
+      "author": {
+       "@type": "Person",
+       "name": "Nikolett"
+      },
+      "datePublished": "2026-11-11",
+      "name": "Kettős",
+      "reviewBody": "A bútorcsaládot nagyon szeretem. Többféle méretben, a 4-es álló, a 4-es négyzetalakú, vettem. Ezt volt a legnehezebb összeszerelni. Fa tipliket adtak hozzá, ami folyamatosan beletört a lyukba, ami nem volt elég tág. A többi típushoz, fém csavart adtak, amivel nyilván sokkal könnyebb volt dolgozni. Összességében nagyon szeretem a KALLAX termékeket, az összeszerelésnél volt ez a kellemetlenség.",
+      "reviewRating": {
+       "@type": "Rating",
+       "ratingValue": 2
+      }
+     },
+     {
+      "@type": "Review",
+      "author": {
+       "@type": "Person",
+       "name": "Orsolya"
+      },
+      "datePublished": "2026-11-10",
+      "name": "Jó",
+      "reviewBody": "Ilyet akartam.",
+      "reviewRating": {
+       "@type": "Rating",
+       "ratingValue": 5
+      }
+     },
+     {
+      "@type": "Review",
+      "author": {
+       "@type": "Person",
+       "name": "Adrienn"
+      },
+      "datePublished": "2026-11-09",
+      "name": "Szuper termék",
+      "reviewBody": "Szuper termék, sok könyv elfér benne.",
+      "reviewRating": {
+       "@type": "Rating",
+       "ratingValue": 5
+      }
+     },
+     {
+      "@type": "Review",
+      "author": {
+       "@type": "Person",
+       "name": "Ivett"
+      },
+      "datePublished": "2026-11-08",
+      "name": "Praktikus",
+      "reviewBody": "Hát kissé nehéz volt összeszerelni, mert a furatok sorjásak voltak.",
+      "reviewRating": {
+       "@type": "Rating",
+       "ratingValue": 4
+      }
+     },
+     {
+      "@type": "Review",
+      "author": {
+       "@type": "Person",
+       "name": "Krisztina"
+      },
+      "datePublished": "2026-11-05",
+      "name": "Szuper",
+      "reviewBody": "Pont ekkora helyen volt a szobában",
+      "reviewRating": {
+       "@type": "Rating",
+       "ratingValue": 5
+      }
+     },
+     {
+      "@type": "Review",
+      "author": {
+       "@type": "Person",
+       "name": "Zoltán"
+      },
+      "datePublished": "2026-10-27",
+      "name": "Pakolhatóság",
+      "reviewBody": "Gyermekem szobájában a legjobban pakolható bútor.",
+      "reviewRating": {
+       "@type": "Rating",
+       "ratingValue": 5
+      }
+     },
+     {
+      "@type": "Review",
+      "author": {
+       "@type": "Person",
+       "name": "Bettina"
+      },
+      "datePublished": "2026-09-29",
+      "name": "Kallax polc",
+      "reviewBody": "Imádom ezt a bútorcsaládot! Nem először vásároltam belőlük. Strapabíróak, könnyen összeszerelhetők és millió cuccot elnyelnek.",
+      "reviewRating": {
+       "@type": "Rating",
+       "ratingValue": 5
+      }
+     },
+     {
+      "@type": "Review",
+      "author": {
+       "@type": "Person",
+       "name": "Vivien"
+      },
+      "datePublished": "2026-09-02",
+      "name": "Tökéletes",
+      "reviewBody": "Játék tárolásra választottam a kisfiamnak. Annak tökéletesen megfelel, könnyű összeszerelni.",
+      "reviewRating": {
+       "@type": "Rating",
+       "ratingValue": 5
+      }
+     },
+     {
+      "@type": "Review",
+      "author": {
+       "@type": "Person",
+       "name": "Ágnes"
+      },
+      "datePublished": "2026-08-11",
+      "name": "Szuper",
+      "reviewBody": "Praktikus, egyszerű",
+      "reviewRating": {
+       "@type": "Rating",
+       "ratingValue": 5
+      }
+     },
+     {
+      "@type": "Review",
+      "author": {
+       "@type": "Person",
+       "name": "Henriette"
+      },
+      "datePublished": "2026-06-24",
+      "name": "Legjobb tárolás",
+      "reviewBody": "Nyaralóban használom, mutatós, praktikus darab. A dobozokban bármi tárolható, elegáns marad.",
+      "reviewRating": {
+       "@type": "Rating",
+       "ratingValue": 5
+      }
+     },
+     {
+      "@type": "Review",
+      "author": {
+       "@type": "Person",
+       "name": "Anett"
+      },
+      "datePublished": "2026-06-14",
+      "name": "Tökéletes",
+      "reviewBody": "Ár érték arányban verhetetlen.",
+      "reviewRating": {
+       "@type": "Rating",
+       "ratingValue": 5
+      }
+     }
+    ],
+    "sku": "802.758.87",
+    "url": "https://www.ikea.com/hu/hu/p/kallax-polcos-elem-feher-80275887/",
+    "width": "76.5 cm"
+   },
+   {
+    "@context": "http://schema.org/",
+    "@type": "3DModel",
+    "encoding": [
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/80275887/PS01_S01_NV01/iqp3/glb_draco/4557aab1cdd742a5949d65cecda8f2c7-80275887_PS01_S01_NV01_iqp3_v1.4.11.glb?cn=pip",
+      "encodingFormat": "model/gltf-binary"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/80275887/PS01_S01_NV01/iqp2/glb_draco/d30de0bfae2a430bad0529010841d48e-80275887_PS01_S01_NV01_iqp2_v1.4.11.glb?cn=pip",
+      "encodingFormat": "model/gltf-binary"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/80275887/PS01_S01_NV01/iqp1/glb_draco/61c57d8be51a4952a7c2d6e2794e50d4-80275887_PS01_S01_NV01_iqp1_v1.4.11.glb?cn=pip",
+      "encodingFormat": "model/gltf-binary"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/80275887/PS01_S01_NV01/rqp3/glb_draco/a400fb72c81b4d80863c3c11cdf1e46d-80275887_PS01_S01_NV01_RQP3_3.0.glb?cn=pip",
+      "encodingFormat": "model/gltf-binary"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/80275887/PS01_S01_NV01/rqp2/glb_draco/345fb5c0f9ef426b8e2d655c4dce251b-80275887_PS01_S01_NV01_RQP2_3.0.glb?cn=pip",
+      "encodingFormat": "model/gltf-binary"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/80275887/PS01_S01_NV01/rqp1/glb_draco/a200030e20b948e7978f0dc714e0c46d-80275887_PS01_S01_NV01_RQP1_3.0.glb?cn=pip",
+      "encodingFormat": "model/gltf-binary"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/geomagical/80275887/PS01_S01_NV_01/simple/glb_draco/79a51c85894ddaba2d8627b3dace2c68-G-80275887-1bb66efab7e12c0b6b1708fb085368d6944d4afc-simple+draco.glb?cn=pip",
+      "encodingFormat": "model/gltf-binary"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/geomagical/80275887/PS01_S01_NV_01/simple/glb_draco/d2463afee5c9488089789d79fd5a062d-G-80275887-066b3772fced98fd16b0dcca741166478dce9a2f-simple+draco.glb?cn=pip",
+      "encodingFormat": "model/gltf-binary"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/80275887/PS01_S01_NV01/iqp3/glb/b5a7c7f56b7a414994228abeb68fd53d-80275887_PS01_S01_NV01_iqp3_v1.4.11.glb?cn=pip",
+      "encodingFormat": "model/gltf-binary"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/80275887/PS01_S01_NV01/iqp2/glb/d728d6fb07424b7a895761d7e7b32e3c-80275887_PS01_S01_NV01_iqp2_v1.4.11.glb?cn=pip",
+      "encodingFormat": "model/gltf-binary"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/80275887/PS01_S01_NV01/iqp1/glb/5b36fa4c47914b55b9b0d6ca7a16cc39-80275887_PS01_S01_NV01_iqp1_v1.4.11.glb?cn=pip",
+      "encodingFormat": "model/gltf-binary"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/80275887/PS01_S01_NV01/rqp3/glb/b218e16f6d294e1d9927ba42c59c22d8-80275887_PS01_S01_NV01_RQP3_3.0.glb?cn=pip",
+      "encodingFormat": "model/gltf-binary"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/80275887/PS01_S01_NV01/rqp2/glb/1c906562cad9461b90b6375663e02497-80275887_PS01_S01_NV01_RQP2_3.0.glb?cn=pip",
+      "encodingFormat": "model/gltf-binary"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/80275887/PS01_S01_NV01/rqp1/glb/1d6c675d433c48ebbbf2018ed667916c-80275887_PS01_S01_NV01_RQP1_3.0.glb?cn=pip",
+      "encodingFormat": "model/gltf-binary"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/80275887/PS01_S01_NV01/iqp3/gltf/a990962c84b2f4cf337b3aea43147ed4-80275887_PS01_S01_NV01_iqp3_v1.4.11.gltf?cn=pip",
+      "encodingFormat": "model/gltf"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/80275887/PS01_S01_NV01/iqp2/gltf/38d66322c2854dd7b79ffe0a06cf56d4-80275887_PS01_S01_NV01_iqp2_v1.4.11.gltf?cn=pip",
+      "encodingFormat": "model/gltf"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/80275887/PS01_S01_NV01/iqp1/gltf/f05f77fa5871456ea31f4c5710219508-80275887_PS01_S01_NV01_iqp1_v1.4.11.gltf?cn=pip",
+      "encodingFormat": "model/gltf"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/80275887/PS01_S01_NV01/rqp3/gltf/a26f0b9c74da46bfbfa2328a04a00b5f-80275887_PS01_S01_NV01_RQP3_3.0.gltf?cn=pip",
+      "encodingFormat": "model/gltf"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/80275887/PS01_S01_NV01/rqp2/gltf/677638903c594679bbf53cfba1890eac-80275887_PS01_S01_NV01_RQP2_3.0.gltf?cn=pip",
+      "encodingFormat": "model/gltf"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/80275887/PS01_S01_NV01/rqp1/gltf/e95f3a89012d4ad58a122aa49db03514-80275887_PS01_S01_NV01_RQP1_3.0.gltf?cn=pip",
+      "encodingFormat": "model/gltf"
+     }
+    ],
+    "image": "",
+    "name": "KALLAX"
+   }
+  ],
+  "meta": {
+   "ogTitle": "KALLAX polcos elem, fehér, 77x147 cm  - IKEA",
+   "ogImage": "https://www.ikea.com/hu/hu/images/products/kallax-polcos-elem-feher__0644757_pe702939_s5.jpg",
+   "ogDescription": "KALLAX polcos elem, fehér, 77x147 cm. Állítva vagy fektetve használnád? A KALLAX sorozat hozzád és a pénztárcádhoz is alkalmazkodik. Minőségi hatást kelt és különböző betétekkel, illetve dobozokkal személyre is szabhatod. A letisztult stílusú KALLAX bútorok otthonod bármely pontján jól jöhetnek .",
+   "description": "KALLAX polcos elem, fehér, 77x147 cm. Állítva vagy fektetve használnád? A KALLAX sorozat hozzád és a pénztárcádhoz is alkalmazkodik. Minőségi hatást kelt és különböző betétekkel, illetve dobozokkal személyre is szabhatod. A letisztult stílusú KALLAX bútorok otthonod bármely pontján jól jöhetnek .",
+   "twitterImage": null,
+   "priceAmount": null,
+   "priceCurrency": null,
+   "brand": null,
+   "sku": null,
+   "availability": null
+  },
+  "microdata": {
+   "name": null,
+   "price": null,
+   "priceCurrency": null,
+   "image": null,
+   "brand": null,
+   "mpn": null,
+   "gtin": null,
+   "sku": null,
+   "availability": null
+  },
+  "images": [],
+  "priceCandidates": [
+   {
+    "token": "pipcom-price-module__information    ",
+    "text": "KALLAX Polcos elem, fehér, 77x147 cm"
+   },
+   {
+    "token": "pipcom-text pipcom-typography-label-l pipcom-typography-regular pipcom-price-module__description    ",
+    "text": "Polcos elem, fehér, 77x147 cm"
+   },
+   {
+    "token": "pipcom-price-module__price    ",
+    "text": "24 990FtÁr 24990Ft"
+   },
+   {
+    "token": "pipcom-price-module__primary-currency-price    ",
+    "text": "24 990FtÁr 24990Ft"
+   },
+   {
+    "token": "pipcom-price-module__primary-currency-price-energy-class    ",
+    "text": "24 990FtÁr 24990Ft"
+   },
+   {
+    "token": "pipcom-price pipcom-price--trailing pipcom-price--trailing pipcom-price--medium pipcom-price--currency-super-aligned pipcom-price--decimal-super-aligned pipcom-price-module__current-price    ",
+    "text": "24 990FtÁr 24990Ft"
+   },
+   {
+    "token": "pipcom-price__nowrap    ",
+    "text": "24 990"
+   },
+   {
+    "token": "pipcom-price__integer    ",
+    "text": "24 990"
+   },
+   {
+    "token": "pipcom-price__sr-text    ",
+    "text": "Ár 24990Ft"
+   }
+  ],
+  "title": "KALLAX polcos elem, fehér, 77x147 cm - IKEA",
+  "h1": "KALLAX Polcos elem, fehér, 77x147 cm",
+  "specText": "További információ\nAnyagok és ápolásAnyagForgácslemez, Farostlemez, Akrilfestékkel kezelt, Méhsejt felépítésű papírtöltet (100% újrahasznosított anyag), Műanyag szélekKezelésEnyhén tisztítószeres vízbe áztatott ronggyal tisztítsd.Tiszta ruhával töröld szárazra.\nAnyagok és ápolás\nAnyagForgácslemez, Farostlemez, Akrilfestékkel kezelt, Méhsejt felépítésű papírtöltet (100% újrahasznosított anyag), Műanyag szélekKezelésEnyhén tisztítószeres vízbe áztatott ronggyal tisztítsd.Tiszta ruhával töröld szárazra.\nAnyag\nForgácslemez, Farostlemez, Akrilfestékkel kezelt, Méhsejt felépítésű papírtöltet (100% újrahasznosított anyag), Műanyag szélek\nForgácslemez, Farostlemez, Akrilfestékkel kezelt, Méhsejt felépítésű papírtöltet (100% újrahasznosított anyag), Műanyag szélek\nKezelés\nEnyhén tisztítószeres vízbe áztatott ronggyal tisztítsd.Tiszta ruhával töröld szárazra.\nEnyhén tisztítószeres vízbe áztatott ronggyal tisztítsd.\nTiszta ruhával töröld szárazra.\nÖsszeszerelés és dokumentációSzerelési utasításokKALLAX Polcos elem802.758.87Tanácsok és kezelési útmutatókKALLAX Polcos elem802.758.87\nÖsszeszerelés és dokumentáció\nSzerelési utasításokKALLAX Polcos elem802.758.87Tanácsok és kezelési útmutatókKALLAX Polcos elem802.758.87\nSzerelési utasításokKALLAX Polcos elem802.758.87\nSzerelési utasítások\nKALLAX Polcos elem802.758.87\nTanácsok és kezelési útmutatókKALLAX Polcos elem802.758.87\nTanácsok és kezelési útmutatók\nKALLAX Polcos elem802.758.87\nA letisztult stílusú KALLAX bútorok otthonod bármely pontján jól jöhetnek .Állítva vagy fektetve is használhatod.Tedd kedvenc tárgyaidat a nyitott polcokra vagy adj hozzá betéteket, hogy zárt részeket alakíts ki .TervezőTord BjörklundJó tudniA bútor tetejének teherbírása max. 25 kg.Remekül illik a LACK sorozat bútoraihoz.A KALLAX alsóváz külön kapható.IKEA of Sweden AB SE-343 81 Älmhult, IKEA.comAnyagok és ápolásAnyagForgácslemez, Farostlemez, Akrilfestékkel kezelt, Méhsejt felépítésű papírtöltet (100% újrahasznosított anyag), Műanyag szélekKezelésEnyhén tisztítószeres vízbe áztatott ronggyal tisztítsd.Tiszta ruhával töröld szárazra.Biztonság és megfelelőségFIGYELEM! Felborulás veszélye - a terméket rögzíteni kell. Használj megfelelő csavarokat és tipliket. Ha kérdésed merülne fel, kérj tanácsot egy szakembertől.Összeszerelés és dokumentációSzerelési utasításokKALLAX Polcos elem802.758.87Tanácsok és kezelési útmutatókKALLAX Polcos elem802.758.87\nA letisztult stílusú KALLAX bútorok otthonod bármely pontján jól jöhetnek .Állítva vagy fektetve is használhatod.Tedd kedvenc tárgyaidat a nyitott polcokra vagy adj hozzá betéteket, hogy zárt részeket alakíts ki .TervezőTord BjörklundJó tudniA bútor tetejének teherbírása max. 25 kg.Remekül illik a LACK sorozat bútoraihoz.A KALLAX alsóváz külön kapható.IKEA of Sweden AB SE-343 81 Älmhult, IKEA.comAnyagok és ápolásAnyagForgácslemez, Farostlemez, Akrilfestékkel kezelt, Méhsejt felépítésű papírtöltet (100% újrahasznosított anyag), Műanyag szélekKezelésEnyhén tisztítószeres vízbe áztatott ronggyal tisztítsd.Tiszta ruhával töröld szárazra.Biztonság és megfelelőségFIGYELEM! Felborulás veszélye - a terméket rögzíteni kell. Használj megfelelő csavarokat és tipliket. Ha kérdésed merülne fel, kérj tanácsot egy szakembertől.Összeszerelés és dokumentációSzerelési utasításokKALLAX Polcos elem802.758.87Tanácsok és kezelési útmutatókKALLAX Polcos elem802.758.87\nA letisztult stílusú KALLAX bútorok otthonod bármely pontján jól jöhetnek .Állítva vagy fektetve is használhatod.Tedd kedvenc tárgyaidat a nyitott polcokra vagy adj hozzá betéteket, hogy zárt részeket alakíts ki .TervezőTord Björklund\nA letisztult stílusú KALLAX bútorok otthonod bármely pontján jól jöhetnek .\nÁllítva vagy fektetve is használhatod.\nTedd kedvenc tárgyaidat a nyitott polcokra vagy adj hozzá betéteket, hogy zárt részeket alakíts ki .\nTervező\nTord Björklund\nJó tudniA bútor tetejének teherbírása max. 25 kg.Remekül illik a LACK sorozat bútoraihoz.A KALLAX alsóváz külön kapható.IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\nJó tudni\nA bútor tetejének teherbírása max. 25 kg.Remekül illik a LACK sorozat bútoraihoz.A KALLAX alsóváz külön kapható.IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\nA bútor tetejének teherbírása max. 25 kg.Remekül illik a LACK sorozat bútoraihoz.A KALLAX alsóváz külön kapható.IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\nA bútor tetejének teherbírása max. 25 kg.\nRemekül illik a LACK sorozat bútoraihoz.\nA KALLAX alsóváz külön kapható.\nIKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\nAnyagok és ápolásAnyagForgácslemez, Farostlemez, Akrilfestékkel kezelt, Méhsejt felépítésű papírtöltet (100% újrahasznosított anyag), Műanyag szélekKezelésEnyhén tisztítószeres vízbe áztatott ronggyal tisztítsd.Tiszta ruhával töröld szárazra.\nAnyagok és ápolás\nAnyagForgácslemez, Farostlemez, Akrilfestékkel kezelt, Méhsejt felépítésű papírtöltet (100% újrahasznosított anyag), Műanyag szélekKezelésEnyhén tisztítószeres vízbe áztatott ronggyal tisztítsd.Tiszta ruhával töröld szárazra.\nAnyag\nForgácslemez, Farostlemez, Akrilfestékkel kezelt, Méhsejt felépítésű papírtöltet (100% újrahasznosított anyag), Műanyag szélek\nForgácslemez, Farostlemez, Akrilfestékkel kezelt, Méhsejt felépítésű papírtöltet (100% újrahasznosított anyag), Műanyag szélek\nKezelés\nEnyhén tisztítószeres vízbe áztatott ronggyal tisztítsd.Tiszta ruhával töröld szárazra.\nEnyhén tisztítószeres vízbe áztatott ronggyal tisztítsd.\nTiszta ruhával töröld szárazra.\nBiztonság és megfelelőségFIGYELEM! Felborulás veszélye - a terméket rögzíteni kell. Használj megfelelő csavarokat és tipliket. Ha kérdésed merülne fel, kérj tanácsot egy szakembertől.\nBiztonság és megfelelőség\nFIGYELEM! Felborulás veszélye - a terméket rögzíteni kell. Használj megfelelő csavarokat és tipliket. Ha kérdésed merülne fel, kérj tanácsot egy szakembertől.\nFIGYELEM! Felborulás veszélye - a terméket rögzíteni kell. Használj megfelelő csavarokat és tipliket. Ha kérdésed merülne fel, kérj tanácsot egy szakembertől.\nFIGYELEM! Felborulás veszélye - a terméket rögzíteni kell. Használj megfelelő csavarokat és tipliket. Ha kérdésed merülne fel, kérj tanácsot egy szakembertől.\nÖsszeszerelés és dokumentációSzerelési utasításokKALLAX Polcos elem802.758.87Tanácsok és kezelési útmutatókKALLAX Polcos elem802.758.87\nÖsszeszerelés és dokumentáció\nSzerelési utasításokKALLAX Polcos elem802.758.87Tanácsok és kezelési útmutatókKALLAX Polcos elem802.758.87\nSzerelési utasításokKALLAX Polcos elem802.758.87\nSzerelési utasítások\nKALLAX Polcos elem802.758.87\nTanácsok és kezelési útmutatókKALLAX Polcos elem802.758.87\nTanácsok és kezelési útmutatók\nKALLAX Polcos elem802.758.87\nMéretekSzélesség76.5 cmMélység39 cmMagasság146.5 cmMaximális terhelhetőség polconként13 kgCsomagolás1 × KALLAXPolcos elem802.758.87Szélesség: 41 cmMagasság: 16 cmHosszúság: 150 cmSúly: 20.30 kg\nMéretekSzélesség76.5 cmMélység39 cmMagasság146.5 cmMaximális terhelhetőség polconként13 kgCsomagolás1 × KALLAXPolcos elem802.758.87Szélesség: 41 cmMagasság: 16 cmHosszúság: 150 cmSúly: 20.30 kg\nMéretekSzélesség76.5 cmMélység39 cmMagasság146.5 cmMaximális terhelhetőség polconként13 kgCsomagolás1 × KALLAXPolcos elem802.758.87Szélesség: 41 cmMagasság: 16 cmHosszúság: 150 cmSúly: 20.30 kg\nMéretekSzélesség76.5 cmMélység39 cmMagasság146.5 cmMaximális terhelhetőség polconként13 kgCsomagolás1 × KALLAXPolcos elem802.758.87Szélesség: 41 cmMagasság: 16 cmHosszúság: 150 cmSúly: 20.30 kg\nMéretekSzélesség76.5 cmMélység39 cmMagasság146.5 cmMaximális terhelhetőség polconként13 kg\nMéretek\nSzélesség76.5 cmMélység39 cmMagasság146.5 cmMaximális terhelhetőség polconként13 kg\nSzélesség76.5 cmMélység39 cmMagasság146.5 cmMaximális terhelhetőség polconként13 kg\nSzélesség76.5 cm\nSzélesség\n76.5 cm\nMélység39 cm\nMélység\n39 cm\nMagasság146.5 cm\nMagasság\n146.5 cm\nMaximális terhelhetőség polconként13 kg\nMaximális terhelhetőség polconként\n13 kg\nCsomagolás1 × KALLAXPolcos elem802.758.87Szélesség: 41 cmMagasság: 16 cmHosszúság: 150 cmSúly: 20.30 kg\nCsomagolás\n1 × KALLAXPolcos elem802.758.87Szélesség: 41 cmMagasság: 16 cmHosszúság: 150 cmSúly: 20.30 kg\n1 × KALLAXPolcos elem802.758.87Szélesség: 41 cmMagasság: 16 cmHosszúság: 150 cmSúly: 20.30 kg\n1 × KALLAXPolcos elem802.758.87\n1 × KALLAX\nPolcos elem\nSzélesség: 41 cmMagasság: 16 cmHosszúság: 150 cmSúly: 20.30 kg\nSzélesség: 41 cmMagasság: 16 cmHosszúság: 150 cmSúly: 20.30 kg\nSzélesség: 41 cmMagasság: 16 cmHosszúság: 150 cmSúly: 20.30 kg\nSzélesség: 41 cm\nSzélesség:\nMagasság: 16 cm\nMagasság:\nHosszúság: 150 cm\nHosszúság:\nSúly: 20.30 kg\nSúly:\nSzélesség76.5 cmMélység39 cmMagasság146.5 cmMaximális terhelhetőség polconként13 kg\nSzélesség76.5 cmMélység39 cmMagasság146.5 cmMaximális terhelhetőség polconként13 kg\n1 × KALLAXPolcos elem802.758.87Szélesség: 41 cmMagasság: 16 cmHosszúság: 150 cmSúly: 20.30 kg\n1 × KALLAXPolcos elem802.758.87Szélesség: 41 cmMagasság: 16 cmHosszúság: 150 cmSúly: 20.30 kg\n1 × KALLAXPolcos elem802.758.87Szélesség: 41 cmMagasság: 16 cmHosszúság: 150 cmSúly: 20.30 kg",
+  "rows": [
+   [
+    "Enyhén tisztítószeres vízbe áztatott ronggyal tisztítsd.",
+    "Tiszta ruhával töröld szárazra."
+   ],
+   [
+    "Összeszerelés és dokumentáció",
+    "Szerelési utasításokKALLAX Polcos elem802.758.87Tanácsok és kezelési útmutatókKALLAX Polcos elem802.758.87"
+   ],
+   [
+    "Szélesség",
+    "76.5 cm"
+   ],
+   [
+    "Mélység",
+    "39 cm"
+   ],
+   [
+    "Magasság",
+    "146.5 cm"
+   ],
+   [
+    "Maximális terhelhetőség polconként",
+    "13 kg"
+   ]
+  ],
+  "features": [],
+  "descriptionLines": [
+   "Állítva vagy fektetve - a KALLAX sorozat alkalmazkodik az ízlésedhez, a térhez és a költségvetésedhez. Betétekkel és dobozokkal személyre szabhatod."
+  ],
+  "bodyText": "Ugrás a fő tartalomra HUHUmagyar Add meg az irányítószámot Áruház kiválasztása TermékekSzobákAjánlatokDesign & ihletSzolgáltatások A keresési beviteli mező törlése Keresés Keresés Hej! Bejelentkezés Bevásárlólista Kosár Karácsonyi házhoz szállítás Termékek Tárolás és rendszerezés Könyvespolcok és polcos elemek Polcok KALLAX Polcos elem 9 KALLAX kép Képek kihagyása Legnépszerűbb Minden médium Még több termék ebből a sorozatból: KALLAX sorozat KALLAX Polcos elem, fehér, 77x147 cm 24 990FtÁr 24990Ft Ár, áfával Értékelés: 4.9 / 5 csillag. Összes vélemény: 794(794) A KALLAX alsóváz külön kapható. Válassz: szín: Fehér Tervezd meg te magad A KALLAX-ot személyre szabhatod tervezőeszközünkkel Hogyan vásárolhatod meg Elérhetőség ellenőrzése... Az online vásárláshoz engedélyezned kell a JavaScriptet. Teljesen rendben van, ha meggondolod magad. Ha a termék mégsem megfelelő, 365 napod van, hogy visszahozd.* Bútorok második élete Új szolgáltatás IKEA Family klubtagjaink számára. Ezt a terméket az IKEA visszavásárolja egy előre meghatározott összegért. Több információ. ÁttekintésA termék részletes adataiMéretek KALLAX 802.758.87 Állítva vagy fektetve - a KALLAX sorozat alkalmazkodik az ízlésedhez, a térhez és a költségvetésedhez. Betétekkel és dobozokkal személyre szabhatod. Tervező Tord Björklund További információ Anyagok és ápolás Anyag Forgácslemez, Farostlemez, Akrilfestékkel kezelt, Méhsejt felépítésű papírtöltet (100% újrahasznosított anyag), Műanyag szélek Kezelés Enyhén tisztítósze"
+ }
+}

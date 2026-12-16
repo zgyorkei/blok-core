@@ -1,5 +1,67 @@
 # Changelog
 
+## 0.4.0
+
+The desktop app, moved out of BLOK.AI: the Electron main process as
+CommonJS (`electron/*`), the floor plan tool and the model tool as Python
+source (`python/*`) and the build scripts (`build/*`). An app now writes a
+main.cjs that registers its identity and its own modules and starts the
+library's shell (README, The desktop app's main process).
+
+- The shell (`electron/shell.cjs`): `registerModule({id, bridge, setup,
+  protocol, reports, toolSets, beforeWindow, ready, quit})` and
+  `start({appDir, distDir?, devServerUrl?, mcpLauncher?,
+  backgroundColor?})`. The preload is built from the modules' bridges
+  (`electron/preload.cjs`, `electron/bridgeSpec.cjs`); `libraryModules()`
+  names the library's own: the app, AI, Blender, diagnostics, items, MCP,
+  models, plan documents, projects, Street View and vendors
+  (`electron/modules/*`).
+- Moved: settings, diagnostics, the data folder, projects, plan documents,
+  project renders, the AI routes with Claude Code, image generation and the
+  vision reader (`electron/ai/*`), Blender with its jobs, models and product
+  models, the scraper (`electron/scraper/*`), the vendors
+  (`electron/vendors/*`), Street View, and the MCP server with its protocol,
+  bridge and tools (`electron/mcp/*`). Their tests moved with them
+  (`test/electron/*`); the shop sizes and vendor catalogue tests skip
+  without the app's shop teacher or pdfjs-dist.
+- Registries for an app's own parts: `registerStepFolder` (plan documents:
+  a folder of the app's floor plan steps), `registerScript` and
+  `addScriptHelper` (Blender scripts and the files beside them),
+  `registerJobKind` (a kind of Blender job folder), `registerReportKind` (a
+  kind of reading in a diagnostics report) and `registerToolSet` (MCP
+  tools). `createTools(ctx, sets)` gives the library's tools, then each
+  set's in the order they were registered; a module's `toolSets` are
+  registered in the window and in `--mcp` mode alike.
+- App identity: `about`, `envPrefix` and `legacy: {folders, envPrefixes}`
+  join the fields, and the main process reads them through
+  `electron/identity.cjs` (`env(name)` reads the app's setting and those of
+  its earlier names; `legacyFolders()`). The AI routes' `systemPrompt()`
+  names the app.
+- `electron/mcp/stdio.cjs` `launch({root, name})` starts the desktop's MCP
+  server over stdio, from the sources or from the packed app.
+- Blender's `render.py` changed, so each saved still renders once more.
+- The floor plan tool (`python/floorplan`): the runner with a command
+  registry (`runner.register_command`), sheetdump, layers, stages,
+  placement and the plan derivation. An app's steps are the `*_steps.py`
+  of a folder it names in `FLOORPLAN_STEPS`; the frozen tool has them
+  bundled in. `run.ps1 -Machine <folder>` puts the Python environment in
+  the app's own machine folder.
+- The regression harness (`python/floorplan/regress`) with a kind and
+  command registry and the flat case's builder (`flatcase.py`), but no
+  cases: an app keeps its own, made-up samples only, and adds kinds in
+  `regress/*_cases.py`.
+- The model tool (`python/model-from-photo`).
+- The build scripts (`build/*`): the desktop build with the 7-Zip guard,
+  the Python freeze of the library's tool and the app's steps into one
+  bundle, the notices (an app adds its own sections), the regression and
+  test runners and the pre-push hook. They read the `blokCore` part of the
+  app's package.json: `identity`, `floorplanSteps` and `notices`.
+- Exports `./electron/*` and `./build/*`; `build/vite-licenses.d.mts` types
+  the licences plugin. Optional peers: `@gltf-transform/core`,
+  `@gltf-transform/extensions` and `pdfjs-dist`.
+- Stayed in BLOK.AI: the designer, the viewer, the sites and their floor
+  plan steps, the climate and the plants.
+
 ## 0.3.1
 
 The workspace and the views that waited on seams, moved out of BLOK.AI, with

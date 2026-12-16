@@ -26,6 +26,12 @@ export interface AppIdentity {
   port: number;
   /** A line under its name in the list's header ('Building Planner'); none when absent. */
   tagline?: string;
+  /** What an assistant is told the app is, by its MCP server (the desktop's); a sentence of the library's when absent. */
+  about?: string;
+  /** What its environment settings start with ('BLOKAI' reads BLOKAI_USER_DATA); the name in capitals when absent. */
+  envPrefix?: string;
+  /** The data folders and setting prefixes it had under earlier names, newest first: moved in from and still read. */
+  legacy?: {folders?: string[]; envPrefixes?: string[]};
 }
 
 let identity: AppIdentity | null = null;

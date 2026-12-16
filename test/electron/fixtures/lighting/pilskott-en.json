@@ -1,0 +1,310 @@
+{
+ "url": "https://www.ikea.com/ie/en/p/pilskott-led-pendant-lamp-smart-black-30477878/",
+ "harvest": {
+  "jsonLd": [
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Products",
+      "item": "https://www.ikea.com/ie/en/cat/products-products/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Smart home",
+      "item": "https://www.ikea.com/ie/en/cat/smart-home-hs001/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Smart lighting",
+      "item": "https://www.ikea.com/ie/en/cat/smart-lighting-36812/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Smart lamps",
+      "item": "https://www.ikea.com/ie/en/cat/smart-lamps-59308/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org/",
+    "@type": "Product",
+    "aggregateRating": {
+     "@type": "AggregateRating",
+     "ratingValue": "4",
+     "reviewCount": "141"
+    },
+    "brand": {
+     "@type": "Brand",
+     "name": "IKEA"
+    },
+    "category": "Smart lamps",
+    "color": "black",
+    "depth": "97 cm",
+    "description": "PILSKOTT LED pendant lamp - smart black 97 cm. This lamp gives a pleasant light for dining and spreads a good directed light across your dining or bar table. You can dim your lighting wirelessly and easily adapt the lighting based on activity. Remote control is sold separately. Fixed with screws.",
+    "image": [
+     {
+      "@type": "ImageObject",
+      "contentUrl": "https://www.ikea.com/ie/en/images/products/pilskott-led-pendant-lamp-smart-black__1077625_pe856954_s5.jpg",
+      "height": "2000px",
+      "width": "2000px"
+     },
+     {
+      "@type": "ImageObject",
+      "contentUrl": "https://www.ikea.com/ie/en/images/products/pilskott-led-pendant-lamp-smart-black__1077624_pe856955_s5.jpg",
+      "height": "2000px",
+      "width": "2000px"
+     },
+     {
+      "@type": "ImageObject",
+      "contentUrl": "https://www.ikea.com/ie/en/images/products/pilskott-led-pendant-lamp-smart-black__1187807_ph190468_s5.jpg",
+      "height": "2000px",
+      "width": "2000px"
+     },
+     {
+      "@type": "ImageObject",
+      "contentUrl": "https://www.ikea.com/ie/en/images/products/pilskott-led-pendant-lamp-smart-black__1177540_ph190469_s5.jpg",
+      "height": "2000px",
+      "width": "2000px"
+     },
+     {
+      "@type": "ImageObject",
+      "contentUrl": "https://www.ikea.com/ie/en/images/products/pilskott-led-pendant-lamp-smart-black__1077623_pe856956_s5.jpg",
+      "height": "2000px",
+      "width": "2000px"
+     },
+     {
+      "@type": "ImageObject",
+      "contentUrl": "https://www.ikea.com/ie/en/images/products/pilskott-led-pendant-lamp-smart-black__1077622_pe856953_s5.jpg",
+      "height": "2000px",
+      "width": "2000px"
+     }
+    ],
+    "material": "Metal, Plastic",
+    "mpn": "304.778.78",
+    "name": "PILSKOTT LED pendant lamp - smart black 97 cm",
+    "offers": {
+     "@type": "Offer",
+     "availability": "https://schema.org/InStock",
+     "itemCondition": "https://schema.org/NewCondition",
+     "price": "89",
+     "priceCurrency": "EUR",
+     "seller": {
+      "@type": "Organization",
+      "name": "IKEA",
+      "url": "https://www.ikea.com/ie/en/"
+     },
+     "shippingDetails": {
+      "@type": "OfferShippingDetails",
+      "shippingDestination": {
+       "@type": "DefinedRegion",
+       "addressCountry": "IE"
+      }
+     },
+     "url": "https://www.ikea.com/ie/en/p/pilskott-led-pendant-lamp-smart-black-30477878/"
+    },
+    "review": [
+     {
+      "@type": "Review",
+      "author": {
+       "@type": "Person",
+       "name": "Frances"
+      },
+      "datePublished": "2025-12-14",
+      "name": "Hanging Light",
+      "reviewBody": "Excellent product",
+      "reviewRating": {
+       "@type": "Rating",
+       "ratingValue": 5
+      }
+     },
+     {
+      "@type": "Review",
+      "author": {
+       "@type": "Person",
+       "name": "Paul"
+      },
+      "datePublished": "2024-05-08",
+      "name": "Beautiful elegant light",
+      "reviewBody": "Just love the way it hangs in the middle of space, the magic of no power cables down to light and the slightly modern design really elevants my dining area and makes it a much more special zone.\n\nHighly recommended \n\nDid the installation ourselves and it was very straightforward had it up in 20 mins, we attached it to a cable down to a plug as couldn’t run wire through roof. \nDoesn’t come with dimmer that needs to be bought separately ",
+      "reviewRating": {
+       "@type": "Rating",
+       "ratingValue": 5
+      }
+     },
+     {
+      "@type": "Review",
+      "author": {
+       "@type": "Person",
+       "name": "Lovish"
+      },
+      "datePublished": "2024-04-08",
+      "name": "Does not change colour",
+      "reviewBody": "The light looks nice but unfortunately does not change colors. I was guided by the person in the store that this would have different tones of white, I'm not a big fan of yellow light in the room but now I have paid the electrician to install the lights and will have to live with this.",
+      "reviewRating": {
+       "@type": "Rating",
+       "ratingValue": 3
+      }
+     }
+    ],
+    "sku": "304.778.78",
+    "url": "https://www.ikea.com/ie/en/p/pilskott-led-pendant-lamp-smart-black-30477878/",
+    "width": "4 cm"
+   }
+  ],
+  "meta": {
+   "ogTitle": "PILSKOTT black, smart LED pendant lamp, 97 cm  - IKEA Ireland",
+   "ogImage": "https://www.ikea.com/ie/en/images/products/pilskott-led-pendant-lamp-smart-black__1077625_pe856954_s5.jpg",
+   "ogDescription": "PILSKOTT LED pendant lamp, smart black, 97 cm PILSKOTT pendant lamp has a modern graphic shape and a bended LED strip that creates dynamic light effects. You can also dim it wirelessly with the IKEA Home smart app and TRÅDFRI remote control. By dimming the lighting, you change the mood in the room. ",
+   "description": "PILSKOTT LED pendant lamp, smart black, 97 cm PILSKOTT pendant lamp has a modern graphic shape and a bended LED strip that creates dynamic light effects. You can also dim it wirelessly with the IKEA Home smart app and TRÅDFRI remote control. By dimming the lighting, you change the mood in the room. ",
+   "twitterImage": null,
+   "priceAmount": null,
+   "priceCurrency": null,
+   "brand": null,
+   "sku": null,
+   "availability": null
+  },
+  "microdata": {
+   "name": null,
+   "price": null,
+   "priceCurrency": null,
+   "image": null,
+   "brand": null,
+   "mpn": null,
+   "gtin": null,
+   "sku": null,
+   "availability": null
+  },
+  "images": [],
+  "priceCandidates": [
+   {
+    "token": "pipcom-text pipcom-typography-label-l pipcom-typography-regular pipcom-price-module__description    ",
+    "text": "LED pendant lamp, smart black, 97 cm"
+   },
+   {
+    "token": "pipcom-price-module__price    ",
+    "text": "€89Price € 89"
+   },
+   {
+    "token": "pipcom-price-module__primary-currency-price    ",
+    "text": "€89Price € 89"
+   },
+   {
+    "token": "pipcom-price-module__primary-currency-price-energy-class    ",
+    "text": "€89Price € 89"
+   },
+   {
+    "token": "pipcom-price pipcom-price--leading pipcom-price--leading pipcom-price--medium pipcom-price--currency-super-aligned pipcom-price--decimal-super-aligned pipcom-price-module__current-price    ",
+    "text": "€89Price € 89"
+   },
+   {
+    "token": "pipcom-price__nowrap    ",
+    "text": "€89"
+   },
+   {
+    "token": "pipcom-price__integer    ",
+    "text": "89"
+   },
+   {
+    "token": "pipcom-price__sr-text    ",
+    "text": "Price € 89"
+   },
+   {
+    "token": "pipcom-price-module pipcom-price-module--xsmall pipcom-price-module--none pipcom-typography-typescale-desktop    ",
+    "text": "BILRESA Remote control€5Price € 5"
+   },
+   {
+    "token": "pipcom-price-module__price    ",
+    "text": "€5Price € 5"
+   },
+   {
+    "token": "pipcom-price-module__primary-currency-price    ",
+    "text": "€5Price € 5"
+   },
+   {
+    "token": "pipcom-price-module__primary-currency-price-energy-class    ",
+    "text": "€5Price € 5"
+   },
+   {
+    "token": "pipcom-price pipcom-price--leading pipcom-price--leading pipcom-price--small pipcom-price--currency-super-aligned pipcom-price--decimal-super-aligned pipcom-price-module__current-price    ",
+    "text": "€5Price € 5"
+   },
+   {
+    "token": "pipcom-price__nowrap    ",
+    "text": "€5"
+   },
+   {
+    "token": "pipcom-price__integer    ",
+    "text": "5"
+   },
+   {
+    "token": "pipcom-price__sr-text    ",
+    "text": "Price € 5"
+   }
+  ],
+  "title": "PILSKOTT black, smart LED pendant lamp, 97 cm - IKEA Ireland",
+  "h1": "PILSKOTT LED pendant lamp, smart black, 97 cm",
+  "specText": "Housing:Aluminium, Anodized\nDiffuser:Polycarbonate plastic\nCeiling cup:Polystyrene plastic\nHousing:Aluminium, Anodized\nDiffuser:Polycarbonate plastic\nCeiling cup:Polystyrene plastic\nSorry, your browser doesn’t support embedded videos.playThe video features a demonstration of an led pendant lamp named PILSKOTT. The lamp is shown in various positions and angles, highlighting its sleek design and modern aesthetic. It is suspended from the ceiling using a simple yet stylish black bar, providing adjustable lighting options. Unexpectedly, the video also shows an innovative feature where the lamp transforms into a plant holder with the addition of a small, potted plant, indicating a unique integration of technology and nature within home decor. This function adds a surprising and refreshing twist to traditional pendant lighting, offering a dual purpose for both illumination and greenery enhancement.PILSKOTT LED pendant lamp, smart black, 97 cm\nMore information\nMaterials and careMaterialHousing:Aluminium, AnodizedDiffuser:Polycarbonate plasticCeiling cup:Polystyrene plasticCareDust the lamp with a duster.\nMaterials and care\nMaterialHousing:Aluminium, AnodizedDiffuser:Polycarbonate plasticCeiling cup:Polystyrene plasticCareDust the lamp with a duster.\nMaterial\nHousing:Aluminium, AnodizedDiffuser:Polycarbonate plasticCeiling cup:Polystyrene plastic\nCare\nDust the lamp with a duster.\nDust the lamp with a duster.\nAssembly and documentsAssembly instructionsPILSKOTT LED pendant lamp304.778.78Advice and care instructionsPILSKOTT LED pendant lamp304.778.78Declaration of ConformityPILSKOTT LED pendant lamp304.778.78PILSKOTT LED pendant lamp304.778.78PILSKOTT LED pendant lamp304.778.78\nAssembly and documents\nAssembly instructionsPILSKOTT LED pendant lamp304.778.78Advice and care instructionsPILSKOTT LED pendant lamp304.778.78Declaration of ConformityPILSKOTT LED pendant lamp304.778.78PILSKOTT LED pendant lamp304.778.78PILSKOTT LED pendant lamp304.778.78\nAssembly instructionsPILSKOTT LED pendant lamp304.778.78\nAssembly instructions\nPILSKOTT LED pendant lamp304.778.78\nAdvice and care instructionsPILSKOTT LED pendant lamp304.778.78\nAdvice and care instructions\nPILSKOTT LED pendant lamp304.778.78\nDeclaration of ConformityPILSKOTT LED pendant lamp304.778.78PILSKOTT LED pendant lamp304.778.78PILSKOTT LED pendant lamp304.778.78\nDeclaration of Conformity\nPILSKOTT LED pendant lamp304.778.78\nPILSKOTT LED pendant lamp304.778.78\nPILSKOTT LED pendant lamp304.778.78\nSorry, your browser doesn’t support embedded videos.playThe video features a demonstration of an led pendant lamp named PILSKOTT. The lamp is shown in various positions and angles, highlighting its sleek design and modern aesthetic. It is suspended from the ceiling using a simple yet stylish black bar, providing adjustable lighting options. Unexpectedly, the video also shows an innovative feature where the lamp transforms into a plant holder with the addition of a small, potted plant, indicating a unique integration of technology and nature within home decor. This function adds a surprising and refreshing twist to traditional pendant lighting, offering a dual purpose for both illumination and greenery enhancement.PILSKOTT LED pendant lamp, smart black, 97 cm\nThis lamp gives a pleasant light for dining and spreads a good directed light across your dining or bar table.You can dim your lighting wirelessly and easily adapt the lighting based on activity.By dimming the lighting, you change the mood in the room.By connecting this product to the DIRIGERA hub, you get even more out of it and can also control it, together with other smart products, in the IKEA Home smart app.DesignerMonika MulderGood to knowRemote control is sold separately.Hub is sold separately.Complete with a remote control to steer your light source.Works with IKEA Home smart.Special waste handling may be required. Please contact your local authorities for more information.Not suitable for use with wired dimmers.Can only be used with IKEA Smart lighting products.You will find complete information on how the product is mounted and installed in the assembly instructions.Fixed with screws.Screws are not included.IKEA of Sweden AB SE-343 81 Älmhult, IKEA.comMaterials and careMaterialHousing:Aluminium, AnodizedDiffuser:Polycarbonate plasticCeiling cup:Polystyrene plasticCareDust the lamp with a duster.Safety and complianceThis product bears the CE mark.Assembly and documentsAssembly instructionsPILSKOTT LED pendant lamp304.778.78Advice and care instructionsPILSKOTT LED pendant lamp304.778.78Declaration of ConformityPILSKOTT LED pendant lamp304.778.78PILSKOTT LED pendant lamp304.778.78PILSKOTT LED pendant lamp304.778.78\nThis lamp gives a pleasant light for dining and spreads a good directed light across your dining or bar table.You can dim your lighting wirelessly and easily adapt the lighting based on activity.By dimming the lighting, you change the mood in the room.By connecting this product to the DIRIGERA hub, you get even more out of it and can also control it, together with other smart products, in the IKEA Home smart app.DesignerMonika MulderGood to knowRemote control is sold separately.Hub is sold separately.Complete with a remote control to steer your light source.Works with IKEA Home smart.Special waste handling may be required. Please contact your local authorities for more information.Not suitable for use with wired dimmers.Can only be used with IKEA Smart lighting products.You will find complete information on how the product is mounted and installed in the assembly instructions.Fixed with screws.Screws are not included.IKEA of Sweden AB SE-343 81 Älmhult, IKEA.comMaterials and careMaterialHousing:Aluminium, AnodizedDiffuser:Polycarbonate plasticCeiling cup:Polystyrene plasticCareDust the lamp with a duster.Safety and complianceThis product bears the CE mark.Assembly and documentsAssembly instructionsPILSKOTT LED pendant lamp304.778.78Advice and care instructionsPILSKOTT LED pendant lamp304.778.78Declaration of ConformityPILSKOTT LED pendant lamp304.778.78PILSKOTT LED pendant lamp304.778.78PILSKOTT LED pendant lamp304.778.78\nThis lamp gives a pleasant light for dining and spreads a good directed light across your dining or bar table.You can dim your lighting wirelessly and easily adapt the lighting based on activity.By dimming the lighting, you change the mood in the room.By connecting this product to the DIRIGERA hub, you get even more out of it and can also control it, together with other smart products, in the IKEA Home smart app.DesignerMonika Mulder\nThis lamp gives a pleasant light for dining and spreads a good directed light across your dining or bar table.\nYou can dim your lighting wirelessly and easily adapt the lighting based on activity.\nBy dimming the lighting, you change the mood in the room.\nBy connecting this product to the DIRIGERA hub, you get even more out of it and can also control it, together with other smart products, in the IKEA Home smart app.\nDesigner\nMonika Mulder\nGood to knowRemote control is sold separately.Hub is sold separately.Complete with a remote control to steer your light source.Works with IKEA Home smart.Special waste handling may be required. Please contact your local authorities for more information.Not suitable for use with wired dimmers.Can only be used with IKEA Smart lighting products.You will find complete information on how the product is mounted and installed in the assembly instructions.Fixed with screws.Screws are not included.IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\nGood to know\nRemote control is sold separately.Hub is sold separately.Complete with a remote control to steer your light source.Works with IKEA Home smart.Special waste handling may be required. Please contact your local authorities for more information.Not suitable for use with wired dimmers.Can only be used with IKEA Smart lighting products.You will find complete information on how the product is mounted and installed in the assembly instructions.Fixed with screws.Screws are not included.IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\nRemote control is sold separately.Hub is sold separately.Complete with a remote control to steer your light source.Works with IKEA Home smart.Special waste handling may be required. Please contact your local authorities for more information.Not suitable for use with wired dimmers.Can only be used with IKEA Smart lighting products.You will find complete information on how the product is mounted and installed in the assembly instructions.Fixed with screws.Screws are not included.IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\nRemote control is sold separately.\nHub is sold separately.\nComplete with a remote control to steer your light source.\nWorks with IKEA Home smart.\nSpecial waste handling may be required. Please contact your local authorities for more information.\nNot suitable for use with wired dimmers.\nCan only be used with IKEA Smart lighting products.\nYou will find complete information on how the product is mounted and installed in the assembly instructions.\nFixed with screws.\nScrews are not included.\nIKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\nMaterials and careMaterialHousing:Aluminium, AnodizedDiffuser:Polycarbonate plasticCeiling cup:Polystyrene plasticCareDust the lamp with a duster.\nMaterials and care\nMaterialHousing:Aluminium, AnodizedDiffuser:Polycarbonate plasticCeiling cup:Polystyrene plasticCareDust the lamp with a duster.\nMaterial\nHousing:Aluminium, AnodizedDiffuser:Polycarbonate plasticCeiling cup:Polystyrene plastic\nCare\nDust the lamp with a duster.\nDust the lamp with a duster.\nSafety and complianceThis product bears the CE mark.\nSafety and compliance\nThis product bears the CE mark.\nThis product bears the CE mark.\nThis product bears the CE mark.\nAssembly and documentsAssembly instructionsPILSKOTT LED pendant lamp304.778.78Advice and care instructionsPILSKOTT LED pendant lamp304.778.78Declaration of ConformityPILSKOTT LED pendant lamp304.778.78PILSKOTT LED pendant lamp304.778.78PILSKOTT LED pendant lamp304.778.78\nAssembly and documents\nAssembly instructionsPILSKOTT LED pendant lamp304.778.78Advice and care instructionsPILSKOTT LED pendant lamp304.778.78Declaration of ConformityPILSKOTT LED pendant lamp304.778.78PILSKOTT LED pendant lamp304.778.78PILSKOTT LED pendant lamp304.778.78\nAssembly instructionsPILSKOTT LED pendant lamp304.778.78\nAssembly instructions\nPILSKOTT LED pendant lamp304.778.78\nAdvice and care instructionsPILSKOTT LED pendant lamp304.778.78\nAdvice and care instructions\nPILSKOTT LED pendant lamp304.778.78\nDeclaration of ConformityPILSKOTT LED pendant lamp304.778.78PILSKOTT LED pendant lamp304.778.78PILSKOTT LED pendant lamp304.778.78\nDeclaration of Conformity\nPILSKOTT LED pendant lamp304.778.78\nPILSKOTT LED pendant lamp304.778.78\nPILSKOTT LED pendant lamp304.778.78\nWeight & measurementsLuminous flux1100 lmLength97 cmWidth4 cmPower16.5 WEstimated lifetime25000 hrMin. height21 cmMax. height150 cmPackage details1 × PILSKOTTLED pendant lamp304.778.78Width: 15 cmHeight: 8 cmLength: 100 cmWeight: 2.02 kg\nWeight & measurementsLuminous flux1100 lmLength97 cmWidth4 cmPower16.5 WEstimated lifetime25000 hrMin. height21 cmMax. height150 cmPackage details1 × PILSKOTTLED pendant lamp304.778.78Width: 15 cmHeight: 8 cmLength: 100 cmWeight: 2.02 kg\nWeight & measurementsLuminous flux1100 lmLength97 cmWidth4 cmPower16.5 WEstimated lifetime25000 hrMin. height21 cmMax. height150 cmPackage details1 × PILSKOTTLED pendant lamp304.778.78Width: 15 cmHeight: 8 cmLength: 100 cmWeight: 2.02 kg\nWeight & measurementsLuminous flux1100 lmLength97 cmWidth4 cmPower16.5 WEstimated lifetime25000 hrMin. height21 cmMax. height150 cmPackage details1 × PILSKOTTLED pendant lamp304.778.78Width: 15 cmHeight: 8 cmLength: 100 cmWeight: 2.02 kg\nWeight & measurementsLuminous flux1100 lmLength97 cmWidth4 cmPower16.5 WEstimated lifetime25000 hrMin. height21 cmMax. height150 cm\nWeight & measurements\nLuminous flux1100 lmLength97 cmWidth4 cmPower16.5 WEstimated lifetime25000 hrMin. height21 cmMax. height150 cm\nLuminous flux1100 lmLength97 cmWidth4 cmPower16.5 WEstimated lifetime25000 hrMin. height21 cmMax. height150 cm\nLuminous flux1100 lm\nLuminous flux\n1100 lm\nLength97 cm\nLength\n97 cm\nWidth4 cm\nWidth\n4 cm\nPower16.5 W\nPower\n16.5 W\nEstimated lifetime25000 hr\nEstimated lifetime\n25000 hr\nMin. height21 cm\nMin. height\n21 cm\nMax. height150 cm\nMax. height\n150 cm\nPackage details1 × PILSKOTTLED pendant lamp304.778.78Width: 15 cmHeight: 8 cmLength: 100 cmWeight: 2.02 kg\nPackage details\n1 × PILSKOTTLED pendant lamp304.778.78Width: 15 cmHeight: 8 cmLength: 100 cmWeight: 2.02 kg\n1 × PILSKOTTLED pendant lamp304.778.78Width: 15 cmHeight: 8 cmLength: 100 cmWeight: 2.02 kg\n1 × PILSKOTTLED pendant lamp304.778.78\n1 × PILSKOTT\nLED pendant lamp\nWidth: 15 cmHeight: 8 cmLength: 100 cmWeight: 2.02 kg\nWidth: 15 cmHeight: 8 cmLength: 100 cmWeight: 2.02 kg\nWidth: 15 cmHeight: 8 cmLength: 100 cmWeight: 2.02 kg\nWidth: 15 cm\nWidth:\nHeight: 8 cm\nHeight:\nLength: 100 cm\nLength:\nWeight: 2.02 kg\nWeight:\nLuminous flux1100 lmLength97 cmWidth4 cmPower16.5 WEstimated lifetime25000 hrMin. height21 cmMax. height150 cm\nLuminous flux1100 lmLength97 cmWidth4 cmPower16.5 WEstimated lifetime25000 hrMin. height21 cmMax. height150 cm\n1 × PILSKOTTLED pendant lamp304.778.78Width: 15 cmHeight: 8 cmLength: 100 cmWeight: 2.02 kg\n1 × PILSKOTTLED pendant lamp304.778.78Width: 15 cmHeight: 8 cmLength: 100 cmWeight: 2.02 kg\n1 × PILSKOTTLED pendant lamp304.778.78Width: 15 cmHeight: 8 cmLength: 100 cmWeight: 2.02 kg",
+  "rows": [
+   [
+    "Housing:",
+    "Aluminium, Anodized"
+   ],
+   [
+    "Diffuser:",
+    "Polycarbonate plastic"
+   ],
+   [
+    "Ceiling cup:",
+    "Polystyrene plastic"
+   ],
+   [
+    "Safety and compliance",
+    "This product bears the CE mark."
+   ],
+   [
+    "Luminous flux",
+    "1100 lm"
+   ],
+   [
+    "Length",
+    "97 cm"
+   ],
+   [
+    "Width",
+    "4 cm"
+   ],
+   [
+    "Power",
+    "16.5 W"
+   ],
+   [
+    "Estimated lifetime",
+    "25000 hr"
+   ],
+   [
+    "Min. height",
+    "21 cm"
+   ],
+   [
+    "Max. height",
+    "150 cm"
+   ]
+  ],
+  "features": [
+   "Matter compatible",
+   "Works with IKEA Home smart",
+   "Wireless dimming"
+  ],
+  "descriptionLines": [
+   "PILSKOTT pendant lamp has a modern graphic shape and a bended LED strip that creates dynamic light effects. Complete with a wireless dimmer to dim the lamp."
+  ],
+  "bodyText": "Skip to main content ENIEEnglish Enter Eircode Select store ProductsRoomsOffers & dealsDesignServices Clear the search input field Search Search Hej! Log in Wish list Shopping bag Our favourite products at at reduced prices Products Smart home Smart lighting Smart lamps PILSKOTT LED pendant lamp 7 PILSKOTT images Skip images play The video features a demonstration of an led pendant lamp named PILSKOTT. The lamp is shown in various positions and angles, highlighting its sleek design and modern aesthetic. It is suspended from the ceiling using a simple yet stylish black bar, providing adjustable lighting options. Unexpectedly, the video also shows an innovative feature where the lamp transforms into a plant holder with the addition of a small, potted plant, indicating a unique integration of technology and nature within home decor. This function adds a surprising and refreshing twist to traditional pendant lighting, offering a dual purpose for both illumination and greenery enhancement. PILSKOTT LED pendant lamp, smart black, 97 cm All media PILSKOTT LED pendant lamp, smart black, 97 cm €89Price € 89 Included in this price is a contribution to recycling costs of €0.05 Review: 4 out of 5 stars. Total reviews: 141(141) Remote control is sold separately. Hub is sold separately. Complete with BILRESA Remote control €5Price € 5 €4 for IKEA Family members - in store onlyOffer valid from 02 Nov until 20 Dec Matter compatible Add to shopping bag How to get it Checking availability... Y"
+ }
+}

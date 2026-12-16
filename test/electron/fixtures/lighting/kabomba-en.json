@@ -1,0 +1,377 @@
+{
+ "url": "https://www.ikea.com/ie/en/p/kabomba-led-ceiling-lamp-matt-black-60485278/",
+ "harvest": {
+  "jsonLd": [
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Products",
+      "item": "https://www.ikea.com/ie/en/cat/products-products/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Lighting",
+      "item": "https://www.ikea.com/ie/en/cat/lighting-li001/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Bathroom lighting",
+      "item": "https://www.ikea.com/ie/en/cat/bathroom-lighting-10736/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Bathroom ceiling lights",
+      "item": "https://www.ikea.com/ie/en/cat/bathroom-ceiling-lights-700215/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org/",
+    "@type": "Product",
+    "aggregateRating": {
+     "@type": "AggregateRating",
+     "ratingValue": "3.6",
+     "reviewCount": "206"
+    },
+    "brand": {
+     "@type": "Brand",
+     "name": "IKEA"
+    },
+    "category": "Bathroom ceiling lights",
+    "color": "black",
+    "description": "KABOMBA LED ceiling lamp - matt/black 36 cm. A modern lamp in an art deco style made of metal and plastic. Gives a diffused light which is good for spreading a lot of light around the room. Tested and approved for bathroom use. Approved for IP44. This product bears the CE mark.",
+    "height": "11.4 cm",
+    "image": [
+     {
+      "@type": "ImageObject",
+      "contentUrl": "https://www.ikea.com/ie/en/images/products/kabomba-led-ceiling-lamp-matt-black__0990155_pe818782_s5.jpg",
+      "height": "2000px",
+      "width": "2000px"
+     },
+     {
+      "@type": "ImageObject",
+      "contentUrl": "https://www.ikea.com/ie/en/images/products/kabomba-led-ceiling-lamp-matt-black__1037334_pe838733_s5.jpg",
+      "height": "2000px",
+      "width": "2000px"
+     },
+     {
+      "@type": "ImageObject",
+      "contentUrl": "https://www.ikea.com/ie/en/images/products/kabomba-led-ceiling-lamp-matt-black__1445579_ph200699_s5.jpg",
+      "height": "2000px",
+      "width": "2000px"
+     },
+     {
+      "@type": "ImageObject",
+      "contentUrl": "https://www.ikea.com/ie/en/images/products/kabomba-led-ceiling-lamp-matt-black__1474887_ph197479_s5.jpg",
+      "height": "2000px",
+      "width": "2000px"
+     },
+     {
+      "@type": "ImageObject",
+      "contentUrl": "https://www.ikea.com/ie/en/images/products/kabomba-led-ceiling-lamp-matt-black__1010927_pe828289_s5.jpg",
+      "height": "2000px",
+      "width": "2000px"
+     }
+    ],
+    "material": "Metal, Plastic",
+    "mpn": "604.852.78",
+    "name": "KABOMBA LED ceiling lamp - matt/black 36 cm",
+    "offers": {
+     "@type": "Offer",
+     "availability": "https://schema.org/InStock",
+     "itemCondition": "https://schema.org/NewCondition",
+     "price": "69",
+     "priceCurrency": "EUR",
+     "seller": {
+      "@type": "Organization",
+      "name": "IKEA",
+      "url": "https://www.ikea.com/ie/en/"
+     },
+     "shippingDetails": {
+      "@type": "OfferShippingDetails",
+      "shippingDestination": {
+       "@type": "DefinedRegion",
+       "addressCountry": "IE"
+      }
+     },
+     "url": "https://www.ikea.com/ie/en/p/kabomba-led-ceiling-lamp-matt-black-60485278/"
+    },
+    "review": [
+     {
+      "@type": "Review",
+      "author": {
+       "@type": "Person",
+       "name": "Annette"
+      },
+      "datePublished": "2026-03-14",
+      "name": "Great light",
+      "reviewBody": "Bought this light for my bathroom ended up buying 2 more for our en-suite and kitchen as well really good light needs two people to install it but perfect when installed",
+      "reviewRating": {
+       "@type": "Rating",
+       "ratingValue": 5
+      }
+     },
+     {
+      "@type": "Review",
+      "author": {
+       "@type": "Person",
+       "name": "Guillermo"
+      },
+      "datePublished": "2024-07-11",
+      "name": "Great, just missing the dimmable option ",
+      "reviewBody": "It would be great if that were integrated with ikea smart home and it were dimmable ",
+      "reviewRating": {
+       "@type": "Rating",
+       "ratingValue": 5
+      }
+     }
+    ],
+    "sku": "604.852.78",
+    "url": "https://www.ikea.com/ie/en/p/kabomba-led-ceiling-lamp-matt-black-60485278/"
+   },
+   {
+    "@context": "http://schema.org/",
+    "@type": "3DModel",
+    "encoding": [
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/60485278/PS01_S01_NV01/iqp3/glb_draco/60485278_PS01_S01_NV01_IQP3_2.0_7fb972b5ebc0806a3ff46df454d7d74a.glb?cn=pip",
+      "encodingFormat": "model/gltf-binary"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/60485278/PS01_S01_NV01/iqp3/glb_draco/957baa488313486ab24908a9e5b5d649-60485278_PS01_S01_NV01_IQP3_2.0.glb?cn=pip",
+      "encodingFormat": "model/gltf-binary"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/60485278/PS01_S01_NV01/iqp2/glb_draco/60485278_PS01_S01_NV01_IQP2_2.0_e6d44794c4af7cc8ca844e4888d91fe6.glb?cn=pip",
+      "encodingFormat": "model/gltf-binary"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/60485278/PS01_S01_NV01/iqp2/glb_draco/f6d8701d72514e92bd8f69952ab39959-60485278_PS01_S01_NV01_IQP2_2.0.glb?cn=pip",
+      "encodingFormat": "model/gltf-binary"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/60485278/PS01_S01_NV01/iqp1/glb_draco/04a811d8b36e4350af63d2c06876719b-60485278_PS01_S01_NV01_IQP1_2.0.glb?cn=pip",
+      "encodingFormat": "model/gltf-binary"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/60485278/PS01_S01_NV01/iqp1/glb_draco/60485278_PS01_S01_NV01_IQP1_2.0_e4390a9ce88562afcf2d8967cd9a93a6.glb?cn=pip",
+      "encodingFormat": "model/gltf-binary"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/60485278/PS01_S01_NV01/rqp3/glb_draco/d8454ad40b6e49c0b2a13505690c13b1-60485278_PS01_S01_NV01_RQP3_3.0.glb?cn=pip",
+      "encodingFormat": "model/gltf-binary"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/60485278/PS01_S01_NV01/rqp2/glb_draco/2a4c6a55092a4c2dbfd6e7df61625b64-60485278_PS01_S01_NV01_RQP2_3.0.glb?cn=pip",
+      "encodingFormat": "model/gltf-binary"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/60485278/PS01_S01_NV01/rqp1/glb_draco/fb01da1cf9544a87be4f921588ccc5b9-60485278_PS01_S01_NV01_RQP1_3.0.glb?cn=pip",
+      "encodingFormat": "model/gltf-binary"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/60485278/PS01_S01_NV01/iqp3/glb/12fec43c3605421aadf32725210c3fa5-60485278_PS01_S01_NV01_IQP3_2.0.glb?cn=pip",
+      "encodingFormat": "model/gltf-binary"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/60485278/PS01_S01_NV01/iqp3/glb/60485278_PS01_S01_NV01_IQP3_2.0_8350486cb4726ad1426b896fa45603e8.glb?cn=pip",
+      "encodingFormat": "model/gltf-binary"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/60485278/PS01_S01_NV01/iqp2/glb/b9a90176bb854f5c8a47c9f127270477-60485278_PS01_S01_NV01_IQP2_2.0.glb?cn=pip",
+      "encodingFormat": "model/gltf-binary"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/60485278/PS01_S01_NV01/iqp1/glb/f2feb294bd694fdd88cb0e71b9de5fab-60485278_PS01_S01_NV01_IQP1_2.0.glb?cn=pip",
+      "encodingFormat": "model/gltf-binary"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/60485278/PS01_S01_NV01/rqp3/glb/b0d57c5892c641a0bad8720f92243d4c-60485278_PS01_S01_NV01_RQP3_3.0.glb?cn=pip",
+      "encodingFormat": "model/gltf-binary"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/60485278/PS01_S01_NV01/rqp2/glb/676dda225b284d35bf01723e2fffcd86-60485278_PS01_S01_NV01_RQP2_3.0.glb?cn=pip",
+      "encodingFormat": "model/gltf-binary"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/60485278/PS01_S01_NV01/rqp1/glb/8e853a0441364583b9399f7d37cf9d7e-60485278_PS01_S01_NV01_RQP1_3.0.glb?cn=pip",
+      "encodingFormat": "model/gltf-binary"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/60485278/PS01_S01_NV01/iqp3/gltf/8d3b0291646559ea20b1aa8780cacb8f-60485278_PS01_S01_NV01_IQP3_2.0.gltf?cn=pip",
+      "encodingFormat": "model/gltf"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/60485278/PS01_S01_NV01/iqp2/gltf/dfd67a2959ac477da24e6c57483dbdb6-60485278_PS01_S01_NV01_IQP2_2.0.gltf?cn=pip",
+      "encodingFormat": "model/gltf"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/60485278/PS01_S01_NV01/iqp1/gltf/adde2d94b833ce90e1e7183d9538dbad-60485278_PS01_S01_NV01_IQP1_2.0.gltf?cn=pip",
+      "encodingFormat": "model/gltf"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/60485278/PS01_S01_NV01/rqp3/gltf/0c1d81d0f7754cd7ac311253ee4168e9-60485278_PS01_S01_NV01_RQP3_3.0.gltf?cn=pip",
+      "encodingFormat": "model/gltf"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/60485278/PS01_S01_NV01/rqp2/gltf/4452448cf9984293bbf99992bebec253-60485278_PS01_S01_NV01_RQP2_3.0.gltf?cn=pip",
+      "encodingFormat": "model/gltf"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/60485278/PS01_S01_NV01/rqp1/gltf/20653c20ffe1aaeb133c7d96247688cb-60485278_PS01_S01_NV01_RQP1_3.0.gltf?cn=pip",
+      "encodingFormat": "model/gltf"
+     }
+    ],
+    "image": "",
+    "name": "KABOMBA"
+   }
+  ],
+  "meta": {
+   "ogTitle": "KABOMBA LED ceiling lamp, matt/black, 36 cm  - IKEA Ireland",
+   "ogImage": "https://www.ikea.com/ie/en/images/products/kabomba-led-ceiling-lamp-matt-black__0990155_pe818782_s5.jpg",
+   "ogDescription": "KABOMBA LED ceiling lamp, matt/black, 36 cm Ceiling lamp in a modern art deco style with a slight hotel feeling and a built-in energy-efficient LED bulb with a long lifespan. Perfect for bathrooms and other areas where you need a good general light. Tested and approved for bathroom use.",
+   "description": "KABOMBA LED ceiling lamp, matt/black, 36 cm Ceiling lamp in a modern art deco style with a slight hotel feeling and a built-in energy-efficient LED bulb with a long lifespan. Perfect for bathrooms and other areas where you need a good general light. Tested and approved for bathroom use.",
+   "twitterImage": null,
+   "priceAmount": null,
+   "priceCurrency": null,
+   "brand": null,
+   "sku": null,
+   "availability": null
+  },
+  "microdata": {
+   "name": null,
+   "price": null,
+   "priceCurrency": null,
+   "image": null,
+   "brand": null,
+   "mpn": null,
+   "gtin": null,
+   "sku": null,
+   "availability": null
+  },
+  "images": [],
+  "priceCandidates": [
+   {
+    "token": "pipcom-text pipcom-typography-label-l pipcom-typography-regular pipcom-price-module__description    ",
+    "text": "LED ceiling lamp, matt/black, 36 cm"
+   },
+   {
+    "token": "pipcom-price-module__price    ",
+    "text": "€69Price € 69"
+   },
+   {
+    "token": "pipcom-price-module__primary-currency-price    ",
+    "text": "€69Price € 69"
+   },
+   {
+    "token": "pipcom-price-module__primary-currency-price-energy-class    ",
+    "text": "€69Price € 69"
+   },
+   {
+    "token": "pipcom-price pipcom-price--leading pipcom-price--leading pipcom-price--medium pipcom-price--currency-super-aligned pipcom-price--decimal-super-aligned pipcom-price-module__current-price    ",
+    "text": "€69Price € 69"
+   },
+   {
+    "token": "pipcom-price__nowrap    ",
+    "text": "€69"
+   },
+   {
+    "token": "pipcom-price__integer    ",
+    "text": "69"
+   },
+   {
+    "token": "pipcom-price__sr-text    ",
+    "text": "Price € 69"
+   }
+  ],
+  "title": "KABOMBA LED ceiling lamp, matt/black, 36 cm - IKEA Ireland",
+  "h1": "KABOMBA LED ceiling lamp, matt/black, 36 cm",
+  "specText": "Base/ Shade/ Tube:Steel, Powder coating\nCover:ABS plastic\nDiffuser:Polycarbonate plastic\nBase/ Shade/ Tube:Steel, Powder coating\nCover:ABS plastic\nDiffuser:Polycarbonate plastic\nMore information\nMaterials and careMaterialBase/ Shade/ Tube:Steel, Powder coatingCover:ABS plasticDiffuser:Polycarbonate plasticCareWipe clean with a cloth dampened in a mild cleaner.Wipe dry with a clean cloth.\nMaterials and care\nMaterialBase/ Shade/ Tube:Steel, Powder coatingCover:ABS plasticDiffuser:Polycarbonate plasticCareWipe clean with a cloth dampened in a mild cleaner.Wipe dry with a clean cloth.\nMaterial\nBase/ Shade/ Tube:Steel, Powder coatingCover:ABS plasticDiffuser:Polycarbonate plastic\nCare\nWipe clean with a cloth dampened in a mild cleaner.Wipe dry with a clean cloth.\nWipe clean with a cloth dampened in a mild cleaner.\nWipe dry with a clean cloth.\nAssembly and documentsAssembly instructionsKABOMBA LED ceiling lamp604.852.78Advice and care instructionsKABOMBA LED ceiling lamp604.852.78\nAssembly and documents\nAssembly instructionsKABOMBA LED ceiling lamp604.852.78Advice and care instructionsKABOMBA LED ceiling lamp604.852.78\nAssembly instructionsKABOMBA LED ceiling lamp604.852.78\nAssembly instructions\nKABOMBA LED ceiling lamp604.852.78\nAdvice and care instructionsKABOMBA LED ceiling lamp604.852.78\nAdvice and care instructions\nKABOMBA LED ceiling lamp604.852.78\nGives a diffused light which is good for spreading a lot of light around the room.Tested and approved for bathroom use.The included light source will last for a long time, but if it breaks or stops illuminating it can be replaced with a new one.DesignerC Halskov/H DalsgaardGood to knowMay be combined with any of the dimmable KABOMBA wall lamps.The light bulbs are pre-mounted but can be replaced when needed. Available as a spare part. For more information, contact IKEA customer services at your IKEA store or IKEA.com.The included LED light source is replaceable.LED light source approved for IP44.Special waste handling may be required. Please contact your local authorities for more information.Wired-in installation.Screws are sold separately.IKEA of Sweden AB SE-343 81 Älmhult, IKEA.comMaterials and careMaterialBase/ Shade/ Tube:Steel, Powder coatingCover:ABS plasticDiffuser:Polycarbonate plasticCareWipe clean with a cloth dampened in a mild cleaner.Wipe dry with a clean cloth.Safety and complianceApproved for IP44.Use an authorized electrician for consultation and installation.This product bears the CE mark.Assembly and documentsAssembly instructionsKABOMBA LED ceiling lamp604.852.78Advice and care instructionsKABOMBA LED ceiling lamp604.852.78\nGives a diffused light which is good for spreading a lot of light around the room.Tested and approved for bathroom use.The included light source will last for a long time, but if it breaks or stops illuminating it can be replaced with a new one.DesignerC Halskov/H DalsgaardGood to knowMay be combined with any of the dimmable KABOMBA wall lamps.The light bulbs are pre-mounted but can be replaced when needed. Available as a spare part. For more information, contact IKEA customer services at your IKEA store or IKEA.com.The included LED light source is replaceable.LED light source approved for IP44.Special waste handling may be required. Please contact your local authorities for more information.Wired-in installation.Screws are sold separately.IKEA of Sweden AB SE-343 81 Älmhult, IKEA.comMaterials and careMaterialBase/ Shade/ Tube:Steel, Powder coatingCover:ABS plasticDiffuser:Polycarbonate plasticCareWipe clean with a cloth dampened in a mild cleaner.Wipe dry with a clean cloth.Safety and complianceApproved for IP44.Use an authorized electrician for consultation and installation.This product bears the CE mark.Assembly and documentsAssembly instructionsKABOMBA LED ceiling lamp604.852.78Advice and care instructionsKABOMBA LED ceiling lamp604.852.78\nGives a diffused light which is good for spreading a lot of light around the room.Tested and approved for bathroom use.The included light source will last for a long time, but if it breaks or stops illuminating it can be replaced with a new one.DesignerC Halskov/H Dalsgaard\nGives a diffused light which is good for spreading a lot of light around the room.\nTested and approved for bathroom use.\nThe included light source will last for a long time, but if it breaks or stops illuminating it can be replaced with a new one.\nDesigner\nC Halskov/H Dalsgaard\nGood to knowMay be combined with any of the dimmable KABOMBA wall lamps.The light bulbs are pre-mounted but can be replaced when needed. Available as a spare part. For more information, contact IKEA customer services at your IKEA store or IKEA.com.The included LED light source is replaceable.LED light source approved for IP44.Special waste handling may be required. Please contact your local authorities for more information.Wired-in installation.Screws are sold separately.IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\nGood to know\nMay be combined with any of the dimmable KABOMBA wall lamps.The light bulbs are pre-mounted but can be replaced when needed. Available as a spare part. For more information, contact IKEA customer services at your IKEA store or IKEA.com.The included LED light source is replaceable.LED light source approved for IP44.Special waste handling may be required. Please contact your local authorities for more information.Wired-in installation.Screws are sold separately.IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\nMay be combined with any of the dimmable KABOMBA wall lamps.The light bulbs are pre-mounted but can be replaced when needed. Available as a spare part. For more information, contact IKEA customer services at your IKEA store or IKEA.com.The included LED light source is replaceable.LED light source approved for IP44.Special waste handling may be required. Please contact your local authorities for more information.Wired-in installation.Screws are sold separately.IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\nMay be combined with any of the dimmable KABOMBA wall lamps.\nThe light bulbs are pre-mounted but can be replaced when needed. Available as a spare part. For more information, contact IKEA customer services at your IKEA store or IKEA.com.\nThe included LED light source is replaceable.\nLED light source approved for IP44.\nSpecial waste handling may be required. Please contact your local authorities for more information.\nWired-in installation.\nScrews are sold separately.\nIKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\nMaterials and careMaterialBase/ Shade/ Tube:Steel, Powder coatingCover:ABS plasticDiffuser:Polycarbonate plasticCareWipe clean with a cloth dampened in a mild cleaner.Wipe dry with a clean cloth.\nMaterials and care\nMaterialBase/ Shade/ Tube:Steel, Powder coatingCover:ABS plasticDiffuser:Polycarbonate plasticCareWipe clean with a cloth dampened in a mild cleaner.Wipe dry with a clean cloth.\nMaterial\nBase/ Shade/ Tube:Steel, Powder coatingCover:ABS plasticDiffuser:Polycarbonate plastic\nCare\nWipe clean with a cloth dampened in a mild cleaner.Wipe dry with a clean cloth.\nWipe clean with a cloth dampened in a mild cleaner.\nWipe dry with a clean cloth.\nSafety and complianceApproved for IP44.Use an authorized electrician for consultation and installation.This product bears the CE mark.\nSafety and compliance\nApproved for IP44.Use an authorized electrician for consultation and installation.This product bears the CE mark.\nApproved for IP44.Use an authorized electrician for consultation and installation.This product bears the CE mark.\nApproved for IP44.\nUse an authorized electrician for consultation and installation.\nThis product bears the CE mark.\nAssembly and documentsAssembly instructionsKABOMBA LED ceiling lamp604.852.78Advice and care instructionsKABOMBA LED ceiling lamp604.852.78\nAssembly and documents\nAssembly instructionsKABOMBA LED ceiling lamp604.852.78Advice and care instructionsKABOMBA LED ceiling lamp604.852.78\nAssembly instructionsKABOMBA LED ceiling lamp604.852.78\nAssembly instructions\nKABOMBA LED ceiling lamp604.852.78\nAdvice and care instructionsKABOMBA LED ceiling lamp604.852.78\nAdvice and care instructions\nKABOMBA LED ceiling lamp604.852.78\nWeight & measurementsColour Temperature2700 KDiameter36 cmHeight11.4 cmLuminous flux1600 lmPower21 WLED lifetime25000 hrPackage details1 × KABOMBALED ceiling lamp604.852.78Width: 36 cmHeight: 12 cmLength: 39 cmWeight: 2.53 kg\nWeight & measurementsColour Temperature2700 KDiameter36 cmHeight11.4 cmLuminous flux1600 lmPower21 WLED lifetime25000 hrPackage details1 × KABOMBALED ceiling lamp604.852.78Width: 36 cmHeight: 12 cmLength: 39 cmWeight: 2.53 kg\nWeight & measurementsColour Temperature2700 KDiameter36 cmHeight11.4 cmLuminous flux1600 lmPower21 WLED lifetime25000 hrPackage details1 × KABOMBALED ceiling lamp604.852.78Width: 36 cmHeight: 12 cmLength: 39 cmWeight: 2.53 kg\nWeight & measurementsColour Temperature2700 KDiameter36 cmHeight11.4 cmLuminous flux1600 lmPower21 WLED lifetime25000 hrPackage details1 × KABOMBALED ceiling lamp604.852.78Width: 36 cmHeight: 12 cmLength: 39 cmWeight: 2.53 kg\nWeight & measurementsColour Temperature2700 KDiameter36 cmHeight11.4 cmLuminous flux1600 lmPower21 WLED lifetime25000 hr\nWeight & measurements\nColour Temperature2700 KDiameter36 cmHeight11.4 cmLuminous flux1600 lmPower21 WLED lifetime25000 hr\nColour Temperature2700 KDiameter36 cmHeight11.4 cmLuminous flux1600 lmPower21 WLED lifetime25000 hr\nColour Temperature2700 K\nColour Temperature\n2700 K\nDiameter36 cm\nDiameter\n36 cm\nHeight11.4 cm\nHeight\n11.4 cm\nLuminous flux1600 lm\nLuminous flux\n1600 lm\nPower21 W\nPower\n21 W\nLED lifetime25000 hr\nLED lifetime\n25000 hr\nPackage details1 × KABOMBALED ceiling lamp604.852.78Width: 36 cmHeight: 12 cmLength: 39 cmWeight: 2.53 kg\nPackage details\n1 × KABOMBALED ceiling lamp604.852.78Width: 36 cmHeight: 12 cmLength: 39 cmWeight: 2.53 kg\n1 × KABOMBALED ceiling lamp604.852.78Width: 36 cmHeight: 12 cmLength: 39 cmWeight: 2.53 kg\n1 × KABOMBALED ceiling lamp604.852.78\n1 × KABOMBA\nLED ceiling lamp\nWidth: 36 cmHeight: 12 cmLength: 39 cmWeight: 2.53 kg\nWidth: 36 cmHeight: 12 cmLength: 39 cmWeight: 2.53 kg\nWidth: 36 cmHeight: 12 cmLength: 39 cmWeight: 2.53 kg\nWidth: 36 cm\nWidth:\nHeight: 12 cm\nHeight:\nLength: 39 cm\nLength:\nWeight: 2.53 kg\nWeight:\nColour Temperature2700 KDiameter36 cmHeight11.4 cmLuminous flux1600 lmPower21 WLED lifetime25000 hr\nColour Temperature2700 KDiameter36 cmHeight11.4 cmLuminous flux1600 lmPower21 WLED lifetime25000 hr\n1 × KABOMBALED ceiling lamp604.852.78Width: 36 cmHeight: 12 cmLength: 39 cmWeight: 2.53 kg\n1 × KABOMBALED ceiling lamp604.852.78Width: 36 cmHeight: 12 cmLength: 39 cmWeight: 2.53 kg\n1 × KABOMBALED ceiling lamp604.852.78Width: 36 cmHeight: 12 cmLength: 39 cmWeight: 2.53 kg",
+  "rows": [
+   [
+    "Base/ Shade/ Tube:",
+    "Steel, Powder coating"
+   ],
+   [
+    "Cover:",
+    "ABS plastic"
+   ],
+   [
+    "Diffuser:",
+    "Polycarbonate plastic"
+   ],
+   [
+    "Wipe clean with a cloth dampened in a mild cleaner.",
+    "Wipe dry with a clean cloth."
+   ],
+   [
+    "Safety and compliance",
+    "Approved for IP44.Use an authorized electrician for consultation and installation.This product bears the CE mark."
+   ],
+   [
+    "Assembly and documents",
+    "Assembly instructionsKABOMBA LED ceiling lamp604.852.78Advice and care instructionsKABOMBA LED ceiling lamp604.852.78"
+   ],
+   [
+    "Colour Temperature",
+    "2700 K"
+   ],
+   [
+    "Diameter",
+    "36 cm"
+   ],
+   [
+    "Height",
+    "11.4 cm"
+   ],
+   [
+    "Luminous flux",
+    "1600 lm"
+   ],
+   [
+    "Power",
+    "21 W"
+   ],
+   [
+    "LED lifetime",
+    "25000 hr"
+   ]
+  ],
+  "features": [
+   "Suitable for business"
+  ],
+  "descriptionLines": [
+   "A modern lamp in an art deco style made of metal and plastic."
+  ],
+  "bodyText": "Skip to main content ENIEEnglish Enter Eircode Select store ProductsRoomsOffers & dealsDesignServices Clear the search input field Search Search Hej! Log in Wish list Shopping bag Free planning appointments, online and in store Products Lighting Bathroom lighting Bathroom ceiling lights KABOMBA LED ceiling lamp 5 KABOMBA images Skip images All media KABOMBA LED ceiling lamp, matt/black, 36 cm €69Price € 69 Included in this price is a contribution to recycling costs of €0.05 Review: 3.6 out of 5 stars. Total reviews: 206(206) Screws are sold separately. How to get it Checking availability... You must enable JavaScript to shop on IKEA.com Available services It's OK to change your mind Return within 365 days for a full refund*. OverviewProduct detailsWeight & measurements KABOMBA 604.852.78 A modern lamp in an art deco style made of metal and plastic. Product features Suitable for business More information Materials and care Material Base/ Shade/ Tube: Steel, Powder coating Cover: ABS plastic Diffuser: Polycarbonate plastic Care Wipe clean with a cloth dampened in a mild cleaner. Wipe dry with a clean cloth. Assembly and documents Assembly instructions KABOMBA LED ceiling lamp604.852.78 Advice and care instructions KABOMBA LED ceiling lamp604.852.78 Reviews Great lightAnnetteBought this light for my bathroom ended up buying 2 more for our en-suite and kitchen as well really good light needs two people to install it but perfect when installed5 Great, just missing the dimmable opt"
+ }
+}

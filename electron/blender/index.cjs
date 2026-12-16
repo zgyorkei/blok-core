@@ -1,0 +1,285 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/**
+ * Blender, which the app's still pictures are rendered with (render.py): the
+ * visualiser's 3D picture, the base of an AI render, the walkthrough's
+ * picture of where you stand. It is a program of its own, run as one, so it
+ * is not shipped with the app: an existing copy is used, the one chosen in
+ * the app, else one found on this machine (a portable copy another of the
+ * user's apps fetched, or one installed in Program Files); failing those,
+ * the app fetches Blender 4.5 LTS from download.blender.org once, checks it
+ * against the checksum Blender publishes, and unpacks it with the system's
+ * own tar into the app's machine folder (%LOCALAPPDATA%\<its data folder>\blender), where app updates leave it.
+ *
+ * A render job is a folder: scene.json, the pieces' models and the room's
+ * textures beside it, and render.py, copied out of the app's archive for
+ * Blender to read. Blender writes its pictures into the same folder. One job
+ * runs at a time; it can be stopped.
+ */
+
+'use strict';
+
+const {app, net} = require('electron');
+const crypto = require('node:crypto');
+const {spawn, spawnSync} = require('node:child_process');
+const fs = require('node:fs');
+const path = require('node:path');
+const readline = require('node:readline');
+const {machineFolder} = require('../dataFolder.cjs');
+
+const VERSION = '4.5.15';
+const SERIES = '4.5';
+const ZIP = `blender-${VERSION}-windows-x64.zip`;
+const URL_BASE = `https://download.blender.org/release/Blender${SERIES}`;
+/** What the download is, for the page to say before it starts. */
+const DOWNLOAD_BYTES = 398_649_826;
+
+/** The system's own tar: Windows has had one since 2018; Git's, which may come first on PATH, misreads drive letters. */
+const TAR = process.platform === 'win32' ? path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'tar.exe') : 'tar';
+
+const base = () => path.join(machineFolder(process.env.LOCALAPPDATA || app.getPath('userData')), 'blender');
+const ownCopy = () => path.join(base(), `blender-${VERSION}-windows-x64`, 'blender.exe');
+const choiceFile = () => path.join(app.getPath('userData'), 'blender.json');
+
+/** The copy chosen in the app, if one was. */
+function chosen() {
+  try {
+    const file = JSON.parse(fs.readFileSync(choiceFile(), 'utf8')).path;
+    return typeof file === 'string' && file ? file : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Copies of Blender already on this machine: another app's portable one, an installed one. */
+function found() {
+  const out = [];
+  const portable = path.join(process.env.LOCALAPPDATA || '', 'BrickBudgetArt', 'blender');
+  for (const root of [portable, path.join(process.env.ProgramFiles || 'C:\\Program Files', 'Blender Foundation')]) {
+    let names = [];
+    try {
+      names = fs.readdirSync(root);
+    } catch {
+      continue;
+    }
+    for (const name of names.sort().reverse()) {
+      const exe = path.join(root, name, 'blender.exe');
+      if (fs.existsSync(exe)) out.push(exe);
+    }
+  }
+  return out;
+}
+
+/** The Blender version a program is, by asking it; null for one that is not Blender or does not start. */
+function versionOf(exe) {
+  if (!exe || !fs.existsSync(exe)) return null;
+  const run = spawnSync(exe, ['-b', '--factory-startup', '--version'], {encoding: 'utf8', windowsHide: true, timeout: 60_000});
+  const match = /Blender (\d+)\.(\d+)\.(\d+)/.exec(run.stdout || '');
+  return match ? {text: `${match[1]}.${match[2]}.${match[3]}`, major: Number(match[1]), minor: Number(match[2])} : null;
+}
+
+/** A version render.py is written for: 4.2 LTS to 4.x, whose Cycles and glTF importer it uses. */
+const usable = (version) => Boolean(version && version.major === 4 && version.minor >= 2);
+
+let located = null;
+
+/** The Blender to render with, and where it came from; null when there is none yet. */
+function locate(fresh = false) {
+  if (located && !fresh && fs.existsSync(located.path)) return located;
+  located = null;
+  for (const [source, exe] of [['chosen', chosen()], ['own', ownCopy()], ...found().map((exe) => ['found', exe])]) {
+    const version = exe ? versionOf(exe) : null;
+    if (usable(version)) {
+      located = {path: exe, version: version.text, source};
+      break;
+    }
+  }
+  return located;
+}
+
+let current = null;
+
+function status() {
+  const at = locate();
+  return {ready: Boolean(at), path: at?.path ?? null, version: at?.version ?? null, source: at?.source ?? null, fetches: VERSION, download: DOWNLOAD_BYTES, busy: current?.kind ?? null};
+}
+
+/** Uses the Blender at this path, if it is one render.py can work with. */
+function choose(exe) {
+  const version = versionOf(exe);
+  if (!usable(version)) throw new Error(version ? `Blender ${version.text} is not one the app can render with: 4.2 to 4.x are.` : 'That is not a Blender program.');
+  fs.writeFileSync(choiceFile(), JSON.stringify({path: exe}, null, 2));
+  return {...locate(true), ...status()};
+}
+
+/** The download, resumed where a part of it is already here, reporting as it goes. */
+async function download(target, onEvent) {
+  const part = `${target}.part`;
+  const have = fs.existsSync(part) ? fs.statSync(part).size : 0;
+  const response = await net.fetch(`${URL_BASE}/${ZIP}`, {headers: have ? {Range: `bytes=${have}-`} : {}});
+  if (!response.ok && response.status !== 206) throw new Error(`download.blender.org answered ${response.status}.`);
+  const resumed = response.status === 206;
+  const total = Number(response.headers.get('content-length') || 0) + (resumed ? have : 0) || DOWNLOAD_BYTES;
+  const out = fs.createWriteStream(part, {flags: resumed ? 'a' : 'w'});
+  let done = resumed ? have : 0;
+  let shown = 0;
+  const reader = response.body.getReader();
+  try {
+    for (;;) {
+      const {value, done: end} = await reader.read();
+      if (end) break;
+      if (!out.write(Buffer.from(value))) await new Promise((resolve) => out.once('drain', resolve));
+      done += value.length;
+      if (done - shown > 4_000_000) {
+        shown = done;
+        onEvent?.({event: 'progress', step: 'download', done, total});
+      }
+    }
+  } finally {
+    await new Promise((resolve) => out.end(resolve));
+  }
+  fs.renameSync(part, target);
+}
+
+/** The checksum Blender publishes for the download, from its .sha256 list. */
+async function publishedChecksum() {
+  const response = await net.fetch(`${URL_BASE}/blender-${VERSION}.sha256`);
+  if (!response.ok) throw new Error(`The checksum list could not be read: download.blender.org answered ${response.status}.`);
+  const line = (await response.text()).split('\n').find((each) => each.trim().endsWith(ZIP));
+  const sum = line?.trim().split(/\s+/)[0];
+  if (!/^[0-9a-f]{64}$/i.test(sum || '')) throw new Error(`The checksum list has no line for ${ZIP}.`);
+  return sum.toLowerCase();
+}
+
+function checksumOf(file) {
+  return new Promise((resolve, reject) => {
+    const hash = crypto.createHash('sha256');
+    fs.createReadStream(file).on('data', (chunk) => hash.update(chunk)).on('error', reject).on('end', () => resolve(hash.digest('hex')));
+  });
+}
+
+/**
+ * Fetches Blender 4.5 LTS once, checks it, and unpacks it into a folder of its
+ * own per machine; a no-op when a usable Blender is here already. The zip is
+ * kept until the copy is whole, so a run cut short resumes.
+ */
+async function install(onEvent) {
+  const at = locate(true);
+  if (at) return status();
+  if (current) throw new Error('Blender is busy; it can wait its turn.');
+  current = {kind: 'install'};
+  try {
+    fs.mkdirSync(base(), {recursive: true});
+    const zip = path.join(base(), ZIP);
+    if (!fs.existsSync(zip)) await download(zip, onEvent);
+    onEvent?.({event: 'step', step: 'check'});
+    const [want, got] = await Promise.all([publishedChecksum(), checksumOf(zip)]);
+    if (want !== got) {
+      fs.rmSync(zip, {force: true});
+      throw new Error('The download did not match the checksum Blender publishes, and was thrown away. Try again.');
+    }
+    onEvent?.({event: 'step', step: 'unpack'});
+    const part = path.join(base(), `unpack-${process.pid}`);
+    fs.rmSync(part, {recursive: true, force: true});
+    fs.mkdirSync(part, {recursive: true});
+    await new Promise((resolve, reject) => {
+      const child = spawn(TAR, ['-xf', zip, '-C', part], {windowsHide: true, stdio: ['ignore', 'ignore', 'pipe']});
+      let stderr = '';
+      child.stderr.on('data', (chunk) => (stderr = (stderr + chunk).slice(-2000)));
+      child.on('error', (error) => reject(new Error(`Blender could not be unpacked: ${error.message}`)));
+      child.on('close', (code) => (code === 0 ? resolve() : reject(new Error(`Blender could not be unpacked${stderr.trim() ? `: ${stderr.trim()}` : '.'}`))));
+    });
+    const folder = path.dirname(ownCopy());
+    fs.rmSync(folder, {recursive: true, force: true});
+    fs.renameSync(path.join(part, path.basename(folder)), folder);
+    fs.rmSync(part, {recursive: true, force: true});
+    fs.rmSync(zip, {force: true});
+    onEvent?.({event: 'log', message: `Blender ${VERSION} is ready.`});
+  } finally {
+    current = null;
+  }
+  locate(true);
+  return status();
+}
+
+/**
+ * The scripts a job is rendered by, and what each takes with it into the job's folder: the library's render.py
+ * (a view of a project), and those an app registers (registerScript), each with the files beside it it imports
+ * (addScriptHelper: an app's plants.py for render.py, say). By file name; each file by its full path.
+ */
+const SCRIPTS = new Map([['render.py', [path.join(__dirname, 'render.py')]]]);
+
+/** A script a job can be rendered by: its name, the file itself and the files it imports, each a full path. */
+function registerScript(name, {file, helpers = []}) {
+  if (!/^[A-Za-z0-9_-]+\.py$/.test(String(name))) throw new Error(`${name} is not a script's name.`);
+  if (SCRIPTS.has(name)) throw new Error(`A script ${name} is registered already.`);
+  if (path.basename(file) !== name) throw new Error(`The script ${name} is the file ${name}, not ${path.basename(file)}.`);
+  SCRIPTS.set(name, [path.resolve(file), ...helpers.map((helper) => path.resolve(helper))]);
+}
+
+/** A file a script imports, copied beside it into each job: render.py looks for plants.py, and does without it. */
+function addScriptHelper(name, file) {
+  if (!SCRIPTS.has(name)) throw new Error(`There is no script ${name}.`);
+  const files = SCRIPTS.get(name);
+  if (!files.some((other) => path.basename(other) === path.basename(file))) files.push(path.resolve(file));
+}
+
+/** The files a script takes into a job's folder, the script first. */
+const scriptFiles = (name) => [...(SCRIPTS.get(name) ?? [])];
+
+/**
+ * Renders a job folder: scene.json and what it names beside it (site.json, for site.py). `passes` are
+ * the pictures to make (full, index, base, items, shadows); resolves with the
+ * files made. Cycles' sample counts come through as progress.
+ */
+function render(dir, {samples = 96, passes = ['full'], kind = 'render', script = 'render.py'} = {}, onEvent) {
+  const at = locate();
+  if (!at) return Promise.reject(new Error('Blender is not set up yet.'));
+  if (current) return Promise.reject(new Error('Blender is busy with another picture; it can wait its turn.'));
+  // A project's view (render.py, with what the app adds to it), or a script the app registered (a site's, say).
+  if (!SCRIPTS.has(script)) return Promise.reject(new Error(`There is no script ${script}.`));
+  for (const file of SCRIPTS.get(script)) fs.copyFileSync(file, path.join(dir, path.basename(file)));
+  return new Promise((resolve, reject) => {
+    const child = spawn(at.path, ['-b', '--factory-startup', '--python', path.join(dir, script), '--', dir, String(samples), passes.join(',')], {
+      windowsHide: true,
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+    current = {kind, child};
+    const made = [];
+    let stderr = '';
+    let pass = 0;
+    readline.createInterface({input: child.stdout}).on('line', (line) => {
+      const sample = /Sample (\d+)\/(\d+)/.exec(line);
+      if (sample) onEvent?.({event: 'progress', step: passes[pass] ?? 'render', pass, passes: passes.length, done: Number(sample[1]), total: Number(sample[2])});
+      const wrote = /^rendered (\S+)/.exec(line);
+      if (wrote) {
+        made.push(wrote[1]);
+        pass += 1;
+        onEvent?.({event: 'log', message: `Rendered ${wrote[1]}`});
+      }
+    });
+    child.stderr.on('data', (chunk) => (stderr = (stderr + chunk.toString('utf8')).slice(-4000)));
+    child.on('error', (error) => {
+      current = null;
+      reject(new Error(`Blender could not be started: ${error.message}`));
+    });
+    child.on('close', (code) => {
+      current = null;
+      if (child.stoppedByUs) reject(Object.assign(new Error('Stopped.'), {stopped: true}));
+      else if (code === 0 && made.length) resolve({files: made});
+      else reject(new Error(`Blender stopped${stderr.trim() ? `: ${stderr.trim().split(/\r?\n/).filter(Boolean).at(-1)}` : ' without a picture.'}`));
+    });
+  });
+}
+
+function stop() {
+  if (!current?.child) return false;
+  current.child.stoppedByUs = true;
+  current.child.kill();
+  return true;
+}
+
+module.exports = {status, choose, install, render, stop, locate, registerScript, addScriptHelper, scriptFiles, VERSION};

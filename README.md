@@ -6,13 +6,17 @@ and the plain functions that work on them (scale, openings, walls closed and
 edited, guides, footprints, fixtures, ceilings, the terrace edge, where things
 are in a view, walking through the flat, rooms' totals, offers, comparing two
 projects); the item types and how a piece is classified, the sunlight, the
-prompts a render is asked with, and the 3D scene drawn with three.js. No React,
-no Electron and no Node APIs: TypeScript, and three.js for the scene only, so
-any app that plans on a floor plan can build on it.
+prompts a render is asked with, and the 3D scene drawn with three.js; the
+views, the workspace and the project store (React). Since 0.4.0 it is also the
+desktop app around them: the Electron shell and its main process modules
+(`electron/`), the floor plan tool and the model tool in Python (`python/`),
+and the scripts that build, test and ship an app (`build/`). Any app that
+plans on a floor plan can build on it.
 
-It ships as TypeScript source, not built JavaScript. A consumer compiles it
-with its own toolchain: Vite, esbuild, Vitest, tsx and TypeScript's `tsc`
-(with `moduleResolution: "bundler"`) all read it as it is.
+The page side ships as TypeScript source, not built JavaScript. A consumer
+compiles it with its own toolchain: Vite, esbuild, Vitest, tsx and TypeScript's
+`tsc` (with `moduleResolution: "bundler"`) all read it as it is. The main
+process side is CommonJS, run as it is by Electron and Node.
 
 ## Using it
 
@@ -20,7 +24,7 @@ Pin a tagged release's tarball, as a dependency in `package.json`:
 
 ```json
 "dependencies": {
-  "blok-core": "https://github.com/zgyorkei/blok-core/archive/refs/tags/v0.3.0.tar.gz"
+  "blok-core": "https://github.com/zgyorkei/blok-core/archive/refs/tags/v0.4.0.tar.gz"
 }
 ```
 
@@ -43,9 +47,12 @@ a peer dependency: the app installs it, so there is one copy.
 | `blok-core/three/*` | The 3D scene: `buildApartmentScene`, `buildModelScene`, `buildRoomScene`, `sceneParts`, `itemObject`, `itemShapes`, `modelAnatomy`, `mounting`, `walls`, `ceilings`, `balustrade`, `surroundings`, `sunlight` |
 | `blok-core/data/plans/sample.json` | The plan a new project starts on: a made-up two-bedroom flat |
 | `blok-core/projects/*` | `planModel` (a stored plan checked before it is drawn), `planDocumentRoles`, `planRevision` |
+| `blok-core/electron/*` | The desktop app's main process, CommonJS: see [The desktop app's main process](#the-desktop-apps-main-process) |
+| `blok-core/build/*` | The build scripts, ES modules run by Node: see [The build scripts](#the-build-scripts) |
 
-Comments that name a file elsewhere (`electron/...`, `src/components/...`,
-`src/hooks/...`) mean BLOK.AI's own.
+Comments that name `src/components/...` or `src/hooks/...` mean BLOK.AI's
+own, and so do `electron/designer/`, `electron/sites.cjs` and
+`electron/viewer/`; the rest of `electron/...` is this package's.
 
 ### An app's own parts of a project
 
@@ -232,6 +239,102 @@ by augmenting `DesktopBridge`. The bridges' parts that are about the
 model (`BlenderBridge`, `ViewerPublishBridge` and the payloads they pass) are
 in `types/items` for an app to put together.
 
+## The desktop app's main process
+
+`electron/` is the Electron side of an app: CommonJS, run as it is. Electron
+33 (`electron`), and for some modules playwright-core, glTF-Transform,
+Draco's decoder, fflate, pdf.js and shop-teacher, are optional peer
+dependencies: the app installs what it uses.
+
+An app's `main.cjs` registers who it is, then its own modules, and starts the
+shell:
+
+```js
+const path = require('node:path');
+require('blok-core/electron/identity.cjs').registerAppIdentity(require('./identity.json'));
+require('blok-core/electron/planDocuments.cjs').registerStepFolder(path.join(__dirname, '..', 'tools', 'my-steps'));
+const shell = require('blok-core/electron/shell.cjs');
+shell.registerModule(require('./modules/sites.cjs'));
+shell.start({appDir: path.join(__dirname, '..')});
+```
+
+**The identity** (`identity.cjs`, the same file the page registers through
+`app/identity`): `name`, `appId`, `dataFolder`, `icon`, `title`, `mcpName`,
+`port`, and optionally `about` (texts people read), `envPrefix` (what its
+environment settings start with: `env('USER_DATA')` reads
+`<PREFIX>_USER_DATA`) and `legacy` (`{folders, envPrefixes}` it had under
+earlier names, moved in from and still read). Register it first, before any
+other `blok-core/electron` module is required.
+
+**The shell** (`shell.cjs`): `registerModule(module)` and
+`start({appDir, distDir?, devServerUrl?, mcpLauncher?, backgroundColor?})`.
+It owns the data folder, the `app://` scheme, the menu, the window, one copy
+running at a time, downloads, and the assistant's MCP server (`--mcp`). A
+module is `{id, bridge, setup(ctx), protocol, reports, toolSets, beforeWindow,
+ready, quit}`: its part of `window.desktop` (the preload, `preload.cjs`,
+builds the page's bridge from every module's `bridge`), its channels, what it
+serves on `app://local/`, its kinds of diagnostics report and its tools for the
+assistant. The library's own modules (`electron/modules/`: app, settings and
+the AI routes, diagnostics, projects, plan documents, Blender, the model maker,
+the item collector, the vendors, Street View and the MCP server) are always
+registered first. With `--mcp` no `setup` runs, so a module registers what the
+server needs when its file is loaded.
+
+**Registries** an app adds to:
+
+| Module | Call | What it adds |
+| --- | --- | --- |
+| `planDocuments.cjs` | `registerStepFolder(dir)` | A folder of the app's floor plan steps (`*_steps.py`), passed to the tool as `FLOORPLAN_STEPS` |
+| `blender/index.cjs` | `registerScript(name, {file, helpers})`, `addScriptHelper(name, file)` | A script Blender is started with, or a helper loaded beside one (`render.py` is the library's) |
+| `blender/jobs.cjs` | `registerJobKind(kind, {...})` | A kind of Blender job and how its folder is prepared |
+| `diagnostics.cjs` | `registerReportKind(kind, report)` | A kind of report on a reading, for `diagnostics:report` |
+| `mcp/tools.cjs` | `registerToolSet({id, instructions, serve, tools})` | The app's own tools for the assistant, listed after the library's |
+
+`mcp/stdio.cjs` `launch({root, name})` is what an assistant starts: the app's
+own `electron/mcp/stdio.cjs` is one line that calls it.
+
+## The floor plan tool and the model tool
+
+`python/floorplan` derives a flat's floor plan from an architect's PDF
+([its README](python/floorplan/README.md)): the runner with a step and command
+registry (`runner.py`, `job.py`), sheetdump, layers, stages, placement, the
+plan derivation, and the regression harness (`regress/`, no cases of its own:
+an app keeps its cases in its step folders, and they must be made-up samples).
+An app adds its own commands as `*_steps.py` in a step folder (its
+package.json's `blokCore.floorplanSteps`), and its own kinds of regression case
+as `regress/*_cases.py` there. `run.ps1 -Machine <folder>` makes the tool's
+Python environment under the app's per-machine folder.
+
+`python/model-from-photo` makes a 3D model from a product photo
+([its README](python/model-from-photo/README.md)).
+
+## The build scripts
+
+`build/` holds the scripts an app's package.json runs from its root
+(`node node_modules/blok-core/build/<script>.mjs`). They read the app from its
+package.json's `blokCore` field, each part optional:
+
+```json
+"blokCore": {
+  "identity": "electron/identity.json",
+  "floorplanSteps": ["tools/floorplan-from-pdf"],
+  "notices": "scripts/notices-sections.mjs"
+}
+```
+
+| Script | What it does |
+| --- | --- |
+| `build-desktop.mjs` | electron-builder with the app's own `electron-builder.yml`, compressing with the installed 7-Zip only |
+| `build-tools.mjs` | Freezes the floor plan tool (with the app's step folders, one PyInstaller bundle) and the model tool |
+| `purge-7zip-bin.mjs` | Postinstall: deletes the flagged 7za binaries if a package brings `7zip-bin` back |
+| `third-party-notices.mjs`, `vite-licenses.mjs`, `plan-tools-notices.py` | The notices the installer ships, from what the build contains, with the app's own sections |
+| `test.mjs` | `vitest run`, from the folder as the file system spells it |
+| `regress.mjs` | The floor plan tool's regression set, the library's cases and the app's |
+| `install-hooks.mjs` | Points git at the app's `.githooks` (`githooks/pre-push` is one to copy) |
+
+The desktop build's allow-list takes the library's main process side:
+`node_modules/blok-core/electron/**/*` in the app's `electron-builder.yml`.
+
 ## The sample plan
 
 `src/data/plans/sample.json` is written by
@@ -249,6 +352,14 @@ npm run sample-plan
 npm install
 npm run typecheck
 npm test
+```
+
+The Python tests run in the floor plan tool's environment:
+
+```bash
+python python/floorplan/test_layers.py
+python python/floorplan/test_registry.py
+python python/floorplan/regress/test_flatcase.py
 ```
 
 ## Versions

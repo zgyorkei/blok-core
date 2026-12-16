@@ -1,0 +1,379 @@
+{
+ "url": "https://www.ikea.com/hu/hu/p/kabomba-led-es-mennyezeti-lampa-matt-fekete-60485278/",
+ "harvest": {
+  "jsonLd": [
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Termékek",
+      "item": "https://www.ikea.com/hu/hu/cat/termekek-products/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Világítás",
+      "item": "https://www.ikea.com/hu/hu/cat/vilagitas-li001/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Fürdőszobai világítás",
+      "item": "https://www.ikea.com/hu/hu/cat/fuerdoszobai-vilagitas-10736/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Fürdőszoba mennyezeti lámpák",
+      "item": "https://www.ikea.com/hu/hu/cat/fuerdoszoba-mennyezeti-lampak-700215/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org/",
+    "@type": "Product",
+    "aggregateRating": {
+     "@type": "AggregateRating",
+     "ratingValue": "5",
+     "reviewCount": "3"
+    },
+    "brand": {
+     "@type": "Brand",
+     "name": "IKEA"
+    },
+    "category": "Fürdőszoba mennyezeti lámpák",
+    "color": "fekete",
+    "description": "KABOMBA LED-es mennyezeti lámpa - matt/fekete 36 cm. Modern lámpa art deco stílusban, fémből és műanyagból. Szórt fényt nyújt, ami megfelelő fényeloszlást biztosít a szobában. Fürdőszobai használatra tesztelt és engedélyezett. IP44-es szabvány szerint. Ez a termék rendelkezik CE jelöléssel.",
+    "height": "11.4 cm",
+    "image": [
+     {
+      "@type": "ImageObject",
+      "contentUrl": "https://www.ikea.com/hu/hu/images/products/kabomba-led-es-mennyezeti-lampa-matt-fekete__0990155_pe818782_s5.jpg",
+      "height": "2000px",
+      "width": "2000px"
+     },
+     {
+      "@type": "ImageObject",
+      "contentUrl": "https://www.ikea.com/hu/hu/images/products/kabomba-led-es-mennyezeti-lampa-matt-fekete__1037334_pe838733_s5.jpg",
+      "height": "2000px",
+      "width": "2000px"
+     },
+     {
+      "@type": "ImageObject",
+      "contentUrl": "https://www.ikea.com/hu/hu/images/products/kabomba-led-es-mennyezeti-lampa-matt-fekete__1445579_ph200699_s5.jpg",
+      "height": "2000px",
+      "width": "2000px"
+     },
+     {
+      "@type": "ImageObject",
+      "contentUrl": "https://www.ikea.com/hu/hu/images/products/kabomba-led-es-mennyezeti-lampa-matt-fekete__1474887_ph197479_s5.jpg",
+      "height": "2000px",
+      "width": "2000px"
+     },
+     {
+      "@type": "ImageObject",
+      "contentUrl": "https://www.ikea.com/hu/hu/images/products/kabomba-led-es-mennyezeti-lampa-matt-fekete__1010927_pe828289_s5.jpg",
+      "height": "2000px",
+      "width": "2000px"
+     }
+    ],
+    "material": "Fém, Műanyag",
+    "mpn": "604.852.78",
+    "name": "KABOMBA LED-es mennyezeti lámpa - matt/fekete 36 cm",
+    "offers": {
+     "@type": "Offer",
+     "availability": "https://schema.org/InStock",
+     "itemCondition": "https://schema.org/NewCondition",
+     "price": "29990",
+     "priceCurrency": "HUF",
+     "seller": {
+      "@type": "Organization",
+      "name": "IKEA",
+      "url": "https://www.ikea.com/hu/hu/"
+     },
+     "shippingDetails": {
+      "@type": "OfferShippingDetails",
+      "shippingDestination": {
+       "@type": "DefinedRegion",
+       "addressCountry": "HU"
+      }
+     },
+     "url": "https://www.ikea.com/hu/hu/p/kabomba-led-es-mennyezeti-lampa-matt-fekete-60485278/"
+    },
+    "review": [
+     {
+      "@type": "Review",
+      "author": {
+       "@type": "Person",
+       "name": "Margit"
+      },
+      "datePublished": "2025-12-25",
+      "name": "Szuper",
+      "reviewBody": "Nagyon jó a fénye, könnyen felszerelhető.",
+      "reviewRating": {
+       "@type": "Rating",
+       "ratingValue": 5
+      }
+     },
+     {
+      "@type": "Review",
+      "author": {
+       "@type": "Person",
+       "name": "Boglárka"
+      },
+      "datePublished": "2024-11-19",
+      "name": "Világos, kellemes",
+      "reviewBody": "Előszoba-ebédlő helységekbe vásároltuk, erős a fénye, de mégis kellemes.",
+      "reviewRating": {
+       "@type": "Rating",
+       "ratingValue": 5
+      }
+     },
+     {
+      "@type": "Review",
+      "author": {
+       "@type": "Person",
+       "name": "Gabor"
+      },
+      "datePublished": "2023-10-23",
+      "name": "Könnyű felszerelni, nagyon jó fényt",
+      "reviewBody": "Könnyű felszerelni, nagyon jó fényt ad.",
+      "reviewRating": {
+       "@type": "Rating",
+       "ratingValue": 5
+      }
+     }
+    ],
+    "sku": "604.852.78",
+    "url": "https://www.ikea.com/hu/hu/p/kabomba-led-es-mennyezeti-lampa-matt-fekete-60485278/"
+   },
+   {
+    "@context": "http://schema.org/",
+    "@type": "3DModel",
+    "encoding": [
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/60485278/PS01_S01_NV01/iqp3/glb_draco/60485278_PS01_S01_NV01_IQP3_2.0_7fb972b5ebc0806a3ff46df454d7d74a.glb?cn=pip",
+      "encodingFormat": "model/gltf-binary"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/60485278/PS01_S01_NV01/iqp3/glb_draco/957baa488313486ab24908a9e5b5d649-60485278_PS01_S01_NV01_IQP3_2.0.glb?cn=pip",
+      "encodingFormat": "model/gltf-binary"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/60485278/PS01_S01_NV01/iqp2/glb_draco/60485278_PS01_S01_NV01_IQP2_2.0_e6d44794c4af7cc8ca844e4888d91fe6.glb?cn=pip",
+      "encodingFormat": "model/gltf-binary"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/60485278/PS01_S01_NV01/iqp2/glb_draco/f6d8701d72514e92bd8f69952ab39959-60485278_PS01_S01_NV01_IQP2_2.0.glb?cn=pip",
+      "encodingFormat": "model/gltf-binary"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/60485278/PS01_S01_NV01/iqp1/glb_draco/04a811d8b36e4350af63d2c06876719b-60485278_PS01_S01_NV01_IQP1_2.0.glb?cn=pip",
+      "encodingFormat": "model/gltf-binary"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/60485278/PS01_S01_NV01/iqp1/glb_draco/60485278_PS01_S01_NV01_IQP1_2.0_e4390a9ce88562afcf2d8967cd9a93a6.glb?cn=pip",
+      "encodingFormat": "model/gltf-binary"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/60485278/PS01_S01_NV01/rqp3/glb_draco/d8454ad40b6e49c0b2a13505690c13b1-60485278_PS01_S01_NV01_RQP3_3.0.glb?cn=pip",
+      "encodingFormat": "model/gltf-binary"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/60485278/PS01_S01_NV01/rqp2/glb_draco/2a4c6a55092a4c2dbfd6e7df61625b64-60485278_PS01_S01_NV01_RQP2_3.0.glb?cn=pip",
+      "encodingFormat": "model/gltf-binary"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/60485278/PS01_S01_NV01/rqp1/glb_draco/fb01da1cf9544a87be4f921588ccc5b9-60485278_PS01_S01_NV01_RQP1_3.0.glb?cn=pip",
+      "encodingFormat": "model/gltf-binary"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/60485278/PS01_S01_NV01/iqp3/glb/12fec43c3605421aadf32725210c3fa5-60485278_PS01_S01_NV01_IQP3_2.0.glb?cn=pip",
+      "encodingFormat": "model/gltf-binary"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/60485278/PS01_S01_NV01/iqp3/glb/60485278_PS01_S01_NV01_IQP3_2.0_8350486cb4726ad1426b896fa45603e8.glb?cn=pip",
+      "encodingFormat": "model/gltf-binary"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/60485278/PS01_S01_NV01/iqp2/glb/b9a90176bb854f5c8a47c9f127270477-60485278_PS01_S01_NV01_IQP2_2.0.glb?cn=pip",
+      "encodingFormat": "model/gltf-binary"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/60485278/PS01_S01_NV01/iqp1/glb/f2feb294bd694fdd88cb0e71b9de5fab-60485278_PS01_S01_NV01_IQP1_2.0.glb?cn=pip",
+      "encodingFormat": "model/gltf-binary"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/60485278/PS01_S01_NV01/rqp3/glb/b0d57c5892c641a0bad8720f92243d4c-60485278_PS01_S01_NV01_RQP3_3.0.glb?cn=pip",
+      "encodingFormat": "model/gltf-binary"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/60485278/PS01_S01_NV01/rqp2/glb/676dda225b284d35bf01723e2fffcd86-60485278_PS01_S01_NV01_RQP2_3.0.glb?cn=pip",
+      "encodingFormat": "model/gltf-binary"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/60485278/PS01_S01_NV01/rqp1/glb/8e853a0441364583b9399f7d37cf9d7e-60485278_PS01_S01_NV01_RQP1_3.0.glb?cn=pip",
+      "encodingFormat": "model/gltf-binary"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/60485278/PS01_S01_NV01/iqp3/gltf/8d3b0291646559ea20b1aa8780cacb8f-60485278_PS01_S01_NV01_IQP3_2.0.gltf?cn=pip",
+      "encodingFormat": "model/gltf"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/60485278/PS01_S01_NV01/iqp2/gltf/dfd67a2959ac477da24e6c57483dbdb6-60485278_PS01_S01_NV01_IQP2_2.0.gltf?cn=pip",
+      "encodingFormat": "model/gltf"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/60485278/PS01_S01_NV01/iqp1/gltf/adde2d94b833ce90e1e7183d9538dbad-60485278_PS01_S01_NV01_IQP1_2.0.gltf?cn=pip",
+      "encodingFormat": "model/gltf"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/60485278/PS01_S01_NV01/rqp3/gltf/0c1d81d0f7754cd7ac311253ee4168e9-60485278_PS01_S01_NV01_RQP3_3.0.gltf?cn=pip",
+      "encodingFormat": "model/gltf"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/60485278/PS01_S01_NV01/rqp2/gltf/4452448cf9984293bbf99992bebec253-60485278_PS01_S01_NV01_RQP2_3.0.gltf?cn=pip",
+      "encodingFormat": "model/gltf"
+     },
+     {
+      "@type": "MediaObject",
+      "contentUrl": "https://web-api.ikea.com/dimma/assets/1.2/60485278/PS01_S01_NV01/rqp1/gltf/20653c20ffe1aaeb133c7d96247688cb-60485278_PS01_S01_NV01_RQP1_3.0.gltf?cn=pip",
+      "encodingFormat": "model/gltf"
+     }
+    ],
+    "image": "",
+    "name": "KABOMBA"
+   }
+  ],
+  "meta": {
+   "ogTitle": "KABOMBA LED-es mennyezeti lámpa, matt/fekete, 36 cm  - IKEA",
+   "ogImage": "https://www.ikea.com/hu/hu/images/products/kabomba-led-es-mennyezeti-lampa-matt-fekete__0990155_pe818782_s5.jpg",
+   "ogDescription": "KABOMBA LED-es mennyezeti lámpa, matt/fekete, 36 cm Modern lámpa art deco stílusban, fémből és műanyagból. Szórt fényt nyújt, ami megfelelő fényeloszlást biztosít a szobában. Fürdőszobai használatra tesztelt és engedélyezett.",
+   "description": "KABOMBA LED-es mennyezeti lámpa, matt/fekete, 36 cm Modern lámpa art deco stílusban, fémből és műanyagból. Szórt fényt nyújt, ami megfelelő fényeloszlást biztosít a szobában. Fürdőszobai használatra tesztelt és engedélyezett.",
+   "twitterImage": null,
+   "priceAmount": null,
+   "priceCurrency": null,
+   "brand": null,
+   "sku": null,
+   "availability": null
+  },
+  "microdata": {
+   "name": null,
+   "price": null,
+   "priceCurrency": null,
+   "image": null,
+   "brand": null,
+   "mpn": null,
+   "gtin": null,
+   "sku": null,
+   "availability": null
+  },
+  "images": [],
+  "priceCandidates": [
+   {
+    "token": "pipcom-price-module__price    ",
+    "text": "29 990FtÁr 29990Ft"
+   },
+   {
+    "token": "pipcom-price-module__primary-currency-price    ",
+    "text": "29 990FtÁr 29990Ft"
+   },
+   {
+    "token": "pipcom-price-module__primary-currency-price-energy-class    ",
+    "text": "29 990FtÁr 29990Ft"
+   },
+   {
+    "token": "pipcom-price pipcom-price--trailing pipcom-price--trailing pipcom-price--medium pipcom-price--currency-super-aligned pipcom-price--decimal-super-aligned pipcom-price-module__current-price    ",
+    "text": "29 990FtÁr 29990Ft"
+   },
+   {
+    "token": "pipcom-price__nowrap    ",
+    "text": "29 990"
+   },
+   {
+    "token": "pipcom-price__integer    ",
+    "text": "29 990"
+   },
+   {
+    "token": "pipcom-price__sr-text    ",
+    "text": "Ár 29990Ft"
+   }
+  ],
+  "title": "KABOMBA LED-es mennyezeti lámpa, matt/fekete, 36 cm - IKEA",
+  "h1": "KABOMBA LED-es mennyezeti lámpa, matt/fekete, 36 cm",
+  "specText": "Alap/ Búra/ Cső:Acél, Porfestett bevonat\nHuzat:ABS műanyag\nDiffúzor:Polikarbonát műanyag\nAlap/ Búra/ Cső:Acél, Porfestett bevonat\nHuzat:ABS műanyag\nDiffúzor:Polikarbonát műanyag\nTovábbi információ\nAnyagok és ápolásAnyagAlap/ Búra/ Cső:Acél, Porfestett bevonatHuzat:ABS műanyagDiffúzor:Polikarbonát műanyagKezelésEnyhén tisztítószeres vízbe áztatott ronggyal tisztítsd.Tiszta ruhával töröld szárazra.\nAnyagok és ápolás\nAnyagAlap/ Búra/ Cső:Acél, Porfestett bevonatHuzat:ABS műanyagDiffúzor:Polikarbonát műanyagKezelésEnyhén tisztítószeres vízbe áztatott ronggyal tisztítsd.Tiszta ruhával töröld szárazra.\nAnyag\nAlap/ Búra/ Cső:Acél, Porfestett bevonatHuzat:ABS műanyagDiffúzor:Polikarbonát műanyag\nKezelés\nEnyhén tisztítószeres vízbe áztatott ronggyal tisztítsd.Tiszta ruhával töröld szárazra.\nEnyhén tisztítószeres vízbe áztatott ronggyal tisztítsd.\nTiszta ruhával töröld szárazra.\nÖsszeszerelés és dokumentációSzerelési utasításokKABOMBA LED-es mennyezeti lámpa604.852.78Tanácsok és kezelési útmutatókKABOMBA LED-es mennyezeti lámpa604.852.78\nÖsszeszerelés és dokumentáció\nSzerelési utasításokKABOMBA LED-es mennyezeti lámpa604.852.78Tanácsok és kezelési útmutatókKABOMBA LED-es mennyezeti lámpa604.852.78\nSzerelési utasításokKABOMBA LED-es mennyezeti lámpa604.852.78\nSzerelési utasítások\nKABOMBA LED-es mennyezeti lámpa604.852.78\nTanácsok és kezelési útmutatókKABOMBA LED-es mennyezeti lámpa604.852.78\nTanácsok és kezelési útmutatók\nKABOMBA LED-es mennyezeti lámpa604.852.78\nSzórt fényt nyújt, ami megfelelő fényeloszlást biztosít a szobában.Fürdőszobai használatra tesztelt és engedélyezett.A beépített fényforrás hosszú ideig tart, de ha a fényereje csökken, vagy nem működik, lecserélheted.TervezőC Halskov/H DalsgaardJó tudniKombinálható bármely KABOMBA fali lámpával.Előre beszerelt izzókkal rendelkezik, melyek szükség esetén kicserélhetők. További információért és alkatrészekért fordulj az IKEA áruházak Vevőszolgálatához.A mellékelt LED-es fényforrás cserélhető.LED-es fényforrás, IP44-es szabvány szerint.Speciális hulladékkezelési eljárásra lehet szükség. Kérjük vedd fel a kapcsolatot a helyi önkormányzattal, ha további információra van szükséged.Vezetékes installáció.Csavarok külön kaphatóak.IKEA of Sweden AB SE-343 81 Älmhult, IKEA.comAnyagok és ápolásAnyagAlap/ Búra/ Cső:Acél, Porfestett bevonatHuzat:ABS műanyagDiffúzor:Polikarbonát műanyagKezelésEnyhén tisztítószeres vízbe áztatott ronggyal tisztítsd.Tiszta ruhával töröld szárazra.Biztonság és megfelelőségIP44-es szabvány szerint.A szaktanácsadást és a szereléseket csak szakember végezheti.Ez a termék rendelkezik CE jelöléssel.Összeszerelés és dokumentációSzerelési utasításokKABOMBA LED-es mennyezeti lámpa604.852.78Tanácsok és kezelési útmutatókKABOMBA LED-es mennyezeti lámpa604.852.78\nSzórt fényt nyújt, ami megfelelő fényeloszlást biztosít a szobában.Fürdőszobai használatra tesztelt és engedélyezett.A beépített fényforrás hosszú ideig tart, de ha a fényereje csökken, vagy nem működik, lecserélheted.TervezőC Halskov/H DalsgaardJó tudniKombinálható bármely KABOMBA fali lámpával.Előre beszerelt izzókkal rendelkezik, melyek szükség esetén kicserélhetők. További információért és alkatrészekért fordulj az IKEA áruházak Vevőszolgálatához.A mellékelt LED-es fényforrás cserélhető.LED-es fényforrás, IP44-es szabvány szerint.Speciális hulladékkezelési eljárásra lehet szükség. Kérjük vedd fel a kapcsolatot a helyi önkormányzattal, ha további információra van szükséged.Vezetékes installáció.Csavarok külön kaphatóak.IKEA of Sweden AB SE-343 81 Älmhult, IKEA.comAnyagok és ápolásAnyagAlap/ Búra/ Cső:Acél, Porfestett bevonatHuzat:ABS műanyagDiffúzor:Polikarbonát műanyagKezelésEnyhén tisztítószeres vízbe áztatott ronggyal tisztítsd.Tiszta ruhával töröld szárazra.Biztonság és megfelelőségIP44-es szabvány szerint.A szaktanácsadást és a szereléseket csak szakember végezheti.Ez a termék rendelkezik CE jelöléssel.Összeszerelés és dokumentációSzerelési utasításokKABOMBA LED-es mennyezeti lámpa604.852.78Tanácsok és kezelési útmutatókKABOMBA LED-es mennyezeti lámpa604.852.78\nSzórt fényt nyújt, ami megfelelő fényeloszlást biztosít a szobában.Fürdőszobai használatra tesztelt és engedélyezett.A beépített fényforrás hosszú ideig tart, de ha a fényereje csökken, vagy nem működik, lecserélheted.TervezőC Halskov/H Dalsgaard\nSzórt fényt nyújt, ami megfelelő fényeloszlást biztosít a szobában.\nFürdőszobai használatra tesztelt és engedélyezett.\nA beépített fényforrás hosszú ideig tart, de ha a fényereje csökken, vagy nem működik, lecserélheted.\nTervező\nC Halskov/H Dalsgaard\nJó tudniKombinálható bármely KABOMBA fali lámpával.Előre beszerelt izzókkal rendelkezik, melyek szükség esetén kicserélhetők. További információért és alkatrészekért fordulj az IKEA áruházak Vevőszolgálatához.A mellékelt LED-es fényforrás cserélhető.LED-es fényforrás, IP44-es szabvány szerint.Speciális hulladékkezelési eljárásra lehet szükség. Kérjük vedd fel a kapcsolatot a helyi önkormányzattal, ha további információra van szükséged.Vezetékes installáció.Csavarok külön kaphatóak.IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\nJó tudni\nKombinálható bármely KABOMBA fali lámpával.Előre beszerelt izzókkal rendelkezik, melyek szükség esetén kicserélhetők. További információért és alkatrészekért fordulj az IKEA áruházak Vevőszolgálatához.A mellékelt LED-es fényforrás cserélhető.LED-es fényforrás, IP44-es szabvány szerint.Speciális hulladékkezelési eljárásra lehet szükség. Kérjük vedd fel a kapcsolatot a helyi önkormányzattal, ha további információra van szükséged.Vezetékes installáció.Csavarok külön kaphatóak.IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\nKombinálható bármely KABOMBA fali lámpával.Előre beszerelt izzókkal rendelkezik, melyek szükség esetén kicserélhetők. További információért és alkatrészekért fordulj az IKEA áruházak Vevőszolgálatához.A mellékelt LED-es fényforrás cserélhető.LED-es fényforrás, IP44-es szabvány szerint.Speciális hulladékkezelési eljárásra lehet szükség. Kérjük vedd fel a kapcsolatot a helyi önkormányzattal, ha további információra van szükséged.Vezetékes installáció.Csavarok külön kaphatóak.IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\nKombinálható bármely KABOMBA fali lámpával.\nElőre beszerelt izzókkal rendelkezik, melyek szükség esetén kicserélhetők. További információért és alkatrészekért fordulj az IKEA áruházak Vevőszolgálatához.\nA mellékelt LED-es fényforrás cserélhető.\nLED-es fényforrás, IP44-es szabvány szerint.\nSpeciális hulladékkezelési eljárásra lehet szükség. Kérjük vedd fel a kapcsolatot a helyi önkormányzattal, ha további információra van szükséged.\nVezetékes installáció.\nCsavarok külön kaphatóak.\nIKEA of Sweden AB SE-343 81 Älmhult, IKEA.com\nAnyagok és ápolásAnyagAlap/ Búra/ Cső:Acél, Porfestett bevonatHuzat:ABS műanyagDiffúzor:Polikarbonát műanyagKezelésEnyhén tisztítószeres vízbe áztatott ronggyal tisztítsd.Tiszta ruhával töröld szárazra.\nAnyagok és ápolás\nAnyagAlap/ Búra/ Cső:Acél, Porfestett bevonatHuzat:ABS műanyagDiffúzor:Polikarbonát műanyagKezelésEnyhén tisztítószeres vízbe áztatott ronggyal tisztítsd.Tiszta ruhával töröld szárazra.\nAnyag\nAlap/ Búra/ Cső:Acél, Porfestett bevonatHuzat:ABS műanyagDiffúzor:Polikarbonát műanyag\nKezelés\nEnyhén tisztítószeres vízbe áztatott ronggyal tisztítsd.Tiszta ruhával töröld szárazra.\nEnyhén tisztítószeres vízbe áztatott ronggyal tisztítsd.\nTiszta ruhával töröld szárazra.\nBiztonság és megfelelőségIP44-es szabvány szerint.A szaktanácsadást és a szereléseket csak szakember végezheti.Ez a termék rendelkezik CE jelöléssel.\nBiztonság és megfelelőség\nIP44-es szabvány szerint.A szaktanácsadást és a szereléseket csak szakember végezheti.Ez a termék rendelkezik CE jelöléssel.\nIP44-es szabvány szerint.A szaktanácsadást és a szereléseket csak szakember végezheti.Ez a termék rendelkezik CE jelöléssel.\nIP44-es szabvány szerint.\nA szaktanácsadást és a szereléseket csak szakember végezheti.\nEz a termék rendelkezik CE jelöléssel.\nÖsszeszerelés és dokumentációSzerelési utasításokKABOMBA LED-es mennyezeti lámpa604.852.78Tanácsok és kezelési útmutatókKABOMBA LED-es mennyezeti lámpa604.852.78\nÖsszeszerelés és dokumentáció\nSzerelési utasításokKABOMBA LED-es mennyezeti lámpa604.852.78Tanácsok és kezelési útmutatókKABOMBA LED-es mennyezeti lámpa604.852.78\nSzerelési utasításokKABOMBA LED-es mennyezeti lámpa604.852.78\nSzerelési utasítások\nKABOMBA LED-es mennyezeti lámpa604.852.78\nTanácsok és kezelési útmutatókKABOMBA LED-es mennyezeti lámpa604.852.78\nTanácsok és kezelési útmutatók\nKABOMBA LED-es mennyezeti lámpa604.852.78\nMéretekszínhőmérséklet2700 kelvinÁtmérő36 cmMagasság11.4 cmfényáram1600 lumenTeljesítmény21 WLED élettartama25000 óraCsomagolás1 × KABOMBALED-es mennyezeti lámpa604.852.78Szélesség: 36 cmMagasság: 12 cmHosszúság: 39 cmSúly: 2.53 kg\nMéretekszínhőmérséklet2700 kelvinÁtmérő36 cmMagasság11.4 cmfényáram1600 lumenTeljesítmény21 WLED élettartama25000 óraCsomagolás1 × KABOMBALED-es mennyezeti lámpa604.852.78Szélesség: 36 cmMagasság: 12 cmHosszúság: 39 cmSúly: 2.53 kg\nMéretekszínhőmérséklet2700 kelvinÁtmérő36 cmMagasság11.4 cmfényáram1600 lumenTeljesítmény21 WLED élettartama25000 óraCsomagolás1 × KABOMBALED-es mennyezeti lámpa604.852.78Szélesség: 36 cmMagasság: 12 cmHosszúság: 39 cmSúly: 2.53 kg\nMéretekszínhőmérséklet2700 kelvinÁtmérő36 cmMagasság11.4 cmfényáram1600 lumenTeljesítmény21 WLED élettartama25000 óraCsomagolás1 × KABOMBALED-es mennyezeti lámpa604.852.78Szélesség: 36 cmMagasság: 12 cmHosszúság: 39 cmSúly: 2.53 kg\nMéretekszínhőmérséklet2700 kelvinÁtmérő36 cmMagasság11.4 cmfényáram1600 lumenTeljesítmény21 WLED élettartama25000 óra\nMéretek\nszínhőmérséklet2700 kelvinÁtmérő36 cmMagasság11.4 cmfényáram1600 lumenTeljesítmény21 WLED élettartama25000 óra\nszínhőmérséklet2700 kelvinÁtmérő36 cmMagasság11.4 cmfényáram1600 lumenTeljesítmény21 WLED élettartama25000 óra\nszínhőmérséklet2700 kelvin\nszínhőmérséklet\n2700 kelvin\nÁtmérő36 cm\nÁtmérő\n36 cm\nMagasság11.4 cm\nMagasság\n11.4 cm\nfényáram1600 lumen\nfényáram\n1600 lumen\nTeljesítmény21 W\nTeljesítmény\n21 W\nLED élettartama25000 óra\nLED élettartama\n25000 óra\nCsomagolás1 × KABOMBALED-es mennyezeti lámpa604.852.78Szélesség: 36 cmMagasság: 12 cmHosszúság: 39 cmSúly: 2.53 kg\nCsomagolás\n1 × KABOMBALED-es mennyezeti lámpa604.852.78Szélesség: 36 cmMagasság: 12 cmHosszúság: 39 cmSúly: 2.53 kg\n1 × KABOMBALED-es mennyezeti lámpa604.852.78Szélesség: 36 cmMagasság: 12 cmHosszúság: 39 cmSúly: 2.53 kg\n1 × KABOMBALED-es mennyezeti lámpa604.852.78\n1 × KABOMBA\nLED-es mennyezeti lámpa\nSzélesség: 36 cmMagasság: 12 cmHosszúság: 39 cmSúly: 2.53 kg\nSzélesség: 36 cmMagasság: 12 cmHosszúság: 39 cmSúly: 2.53 kg\nSzélesség: 36 cmMagasság: 12 cmHosszúság: 39 cmSúly: 2.53 kg\nSzélesség: 36 cm\nSzélesség:\nMagasság: 12 cm\nMagasság:\nHosszúság: 39 cm\nHosszúság:\nSúly: 2.53 kg\nSúly:\nszínhőmérséklet2700 kelvinÁtmérő36 cmMagasság11.4 cmfényáram1600 lumenTeljesítmény21 WLED élettartama25000 óra\nszínhőmérséklet2700 kelvinÁtmérő36 cmMagasság11.4 cmfényáram1600 lumenTeljesítmény21 WLED élettartama25000 óra\n1 × KABOMBALED-es mennyezeti lámpa604.852.78Szélesség: 36 cmMagasság: 12 cmHosszúság: 39 cmSúly: 2.53 kg\n1 × KABOMBALED-es mennyezeti lámpa604.852.78Szélesség: 36 cmMagasság: 12 cmHosszúság: 39 cmSúly: 2.53 kg\n1 × KABOMBALED-es mennyezeti lámpa604.852.78Szélesség: 36 cmMagasság: 12 cmHosszúság: 39 cmSúly: 2.53 kg",
+  "rows": [
+   [
+    "Alap/ Búra/ Cső:",
+    "Acél, Porfestett bevonat"
+   ],
+   [
+    "Huzat:",
+    "ABS műanyag"
+   ],
+   [
+    "Diffúzor:",
+    "Polikarbonát műanyag"
+   ],
+   [
+    "Enyhén tisztítószeres vízbe áztatott ronggyal tisztítsd.",
+    "Tiszta ruhával töröld szárazra."
+   ],
+   [
+    "színhőmérséklet",
+    "2700 kelvin"
+   ],
+   [
+    "Átmérő",
+    "36 cm"
+   ],
+   [
+    "Magasság",
+    "11.4 cm"
+   ],
+   [
+    "fényáram",
+    "1600 lumen"
+   ],
+   [
+    "Teljesítmény",
+    "21 W"
+   ],
+   [
+    "LED élettartama",
+    "25000 óra"
+   ]
+  ],
+  "features": [
+   "Üzleti használatra alkalmas"
+  ],
+  "descriptionLines": [
+   "Modern lámpa art deco stílusban, fémből és műanyagból."
+  ],
+  "bodyText": "Ugrás a fő tartalomra HUHUmagyar Add meg az irányítószámot Áruház kiválasztása TermékekSzobákAjánlatokDesign & ihletSzolgáltatások A keresési beviteli mező törlése Keresés Keresés Hej! Bejelentkezés Bevásárlólista Kosár Karácsonyi házhoz szállítás Termékek Világítás Fürdőszobai világítás Fürdőszoba mennyezeti lámpák KABOMBA LED-es mennyezeti lámpa 5 KABOMBA kép Képek kihagyása Minden médium KABOMBA LED-es mennyezeti lámpa, matt/fekete, 36 cm 29 990FtÁr 29990Ft Ár, áfával Értékelés: 5 / 5 csillag. Összes vélemény: 3(3) Csavarok külön kaphatóak. Hogyan vásárolhatod meg Elérhetőség ellenőrzése... Az online vásárláshoz engedélyezned kell a JavaScriptet. Teljesen rendben van, ha meggondolod magad. Ha a termék mégsem megfelelő, 365 napod van, hogy visszahozd.* ÁttekintésA termék részletes adataiMéretek KABOMBA 604.852.78 Modern lámpa art deco stílusban, fémből és műanyagból. Termékjellemzők Üzleti használatra alkalmas További információ Anyagok és ápolás Anyag Alap/ Búra/ Cső: Acél, Porfestett bevonat Huzat: ABS műanyag Diffúzor: Polikarbonát műanyag Kezelés Enyhén tisztítószeres vízbe áztatott ronggyal tisztítsd. Tiszta ruhával töröld szárazra. Összeszerelés és dokumentáció Szerelési utasítások KABOMBA LED-es mennyezeti lámpa604.852.78 Tanácsok és kezelési útmutatók KABOMBA LED-es mennyezeti lámpa604.852.78 Értékelések SzuperMargitNagyon jó a fénye, könnyen felszerelhető.5 Világos, kellemesBoglárkaElőszoba-ebédlő helységekbe vásároltuk, erős a fénye, de mégis kellemes.5 Könnyű fel"
+ }
+}
