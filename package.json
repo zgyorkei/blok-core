@@ -1,6 +1,6 @@
 {
   "name": "blok-core",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "The shared core of the BLOK apps: the plan model (floor plans, items, catalogues, sunlight, render prompts, the 3D scene) as TypeScript source, the Electron shell and its modules, the Python floor plan tool and the build scripts.",
   "license": "Apache-2.0",
   "author": "zgyorkei",
@@ -47,6 +47,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "tsc --noEmit",
     "test": "vitest run",
+    "regress": "node build/regress.mjs",
     "sample-plan": "node scripts/make-sample-plan.mjs"
   },
   "devDependencies": {

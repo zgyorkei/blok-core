@@ -1,0 +1,16 @@
+{
+ "kind": "flat",
+ "flat": "A101",
+ "about": "A made-up flat drawn by sample_sheet.py: two bedrooms, a hall, a bathroom, a kitchen open to the living room and a balcony",
+ "added": "2026-12-16",
+ "accepted": {
+  "on": "2026-12-16",
+  "why": "added: read as the drawing it was made from"
+ },
+ "history": [
+  {
+   "on": "2026-12-16",
+   "why": "added: read as the drawing it was made from"
+  }
+ ]
+}

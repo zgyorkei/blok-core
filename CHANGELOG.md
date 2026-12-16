@@ -1,9 +1,20 @@
 # Changelog
 
-## Unreleased
+## 0.4.1
 
-Lint clean-up (AICP.SPLIT.LIB.SKINNER-CLEAN); nothing a running app can tell
-apart.
+The floor plan tool's regression set has a case of its own again, and the
+lint clean-up (AICP.SPLIT.LIB.SKINNER-CLEAN, AICP.SPLIT.LIB4.FIX1); nothing a
+running app can tell apart.
+
+- `python/floorplan/regress/cases/sample-flat`: a flat case made from a
+  made-up sheet that `python/floorplan/regress/sample_sheet.py` draws (flat
+  B204, read as A101: two bedrooms, a hall, a bathroom, a kitchen open to the
+  living room, a balcony; doors, windows and fittings with their tags). No
+  real building, drawing number or address is in it.
+- `npm run regress` in blok-core's own checkout (`build/regress.mjs`).
+  `<PREFIX>_FLOORPLAN_VENV` (`BLOKCORE_FLOORPLAN_VENV` here,
+  `BLOKAI_FLOORPLAN_VENV` in BLOK.AI) names the floor plan tool's Python
+  environment where the per-machine folder has none.
 
 - `tsconfig.json` says `strict` (TypeScript 7 already assumed it) and
   `allowJs` (the specs type what they `require` from `electron/*.cjs`).

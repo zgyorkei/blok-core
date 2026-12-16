@@ -11,16 +11,42 @@ npm run regress -- accept <case> "why"   the reading now taken as the accepted o
 npm run regress -- add-flat <pdf> <page> <flat> <case> "what it is like"
 ```
 
-`npm run regress` is the app's script: blok-core's `build/regress.mjs` runs `regress.py` in the
-tool's Python environment (`python/floorplan/run.ps1` makes it), with `FLOORPLAN_STEPS` naming
-the app's own step folders. Each case is read through `job.py` as the app reads a drawing: a
-flat's from its survey, as a page prepared beforehand is read.
+`npm run regress` is the app's script, and blok-core's own: `build/regress.mjs` runs
+`regress.py` in the tool's Python environment (`python/floorplan/run.ps1` makes it, in the
+per-machine folder), with `FLOORPLAN_STEPS` naming the app's own step folders. Each case is
+read through `job.py` as the app reads a drawing: a flat's from its survey, as a page prepared
+beforehand is read.
+
+blok-core's checkout has no per-machine folder of its own: name an app's environment with
+`BLOKCORE_FLOORPLAN_VENV` (an app's own setting is `<PREFIX>_FLOORPLAN_VENV`, as
+`BLOKAI_FLOORPLAN_VENV`). In PowerShell, from blok-core's root:
+
+```powershell
+$env:BLOKCORE_FLOORPLAN_VENV = "$env:LOCALAPPDATA\blok-ai\floorplan-tools"
+npm run regress
+```
 
 ## The library's cases and the app's
 
-The library's own cases are in `cases/` here. blok-core ships none: every case it had was made
-from a real drawing, so each app keeps its cases in its own step folder's `regress/cases/`,
-and a new case goes there. The harness reads both.
+The library's own cases are in `cases/` here, an app's in its own step folder's
+`regress/cases/`. The harness reads both, and a case added from an app goes to the app's.
+
+The library ships one case, `sample-flat`, made from a sheet nobody drew for a building:
+[sample_sheet.py](sample_sheet.py) draws it, a flat with two bedrooms, a hall, a bathroom, a
+kitchen open to the living room and a balcony, its doors, windows and fittings with their tags,
+in the conventions the steps read. Every code, number and name on it is made up. The library
+keeps no case made from a real drawing: those stay in the app that read them. To make the case
+again, after a change to the sheet:
+
+```powershell
+cd python\floorplan\regress
+python -I -X utf8 sample_sheet.py
+python -I -X utf8 regress.py add-flat work\SMP-00-101_sample-flat.pdf 1 B204 sample-flat "A made-up flat drawn by sample_sheet.py: two bedrooms, a hall, a bathroom, a kitchen open to the living room and a balcony"
+```
+
+with the tool's Python, and with the old `cases/sample-flat` deleted first. A change to the
+steps that changes how the case reads is accepted with `npm run regress -- accept sample-flat
+"why"`, as any case's is.
 
 An app adds kinds of case and commands from `regress/*_cases.py` in its step folder:
 
@@ -40,7 +66,7 @@ use. A kind or a command registered twice is an error.
 
 ## Nothing in a case says which drawing it is
 
-A case is made from a real drawing and keeps only what the tool reads of it.
+An app's case is made from a real drawing and keeps only what the tool reads of it.
 
 - **A flat's sheet** ([flatcase.py](flatcase.py)) is kept as the survey read it: texts, paths,
   layers, and the key plan's paths, cut to the flat and about 9 m round it at 1:50. The title
