@@ -16,7 +16,9 @@
 import {useMemo} from 'react';
 import type {ComponentType, ReactNode} from 'react';
 import type {BlenderSceneInput} from '../blender/builder';
+import type {UseFlooringResult} from '../hooks/useFlooring';
 import type {UseItemsResult} from '../hooks/useItems';
+import type {PlaceState} from '../hooks/usePlace';
 import type {ScenePart} from '../../three/sceneParts';
 import type {CeilingHeights} from '../../types/ceilings';
 import type {Appliance, FloorPlanModel} from '../../types/floorplan';
@@ -35,6 +37,10 @@ export interface WorkspaceStageInput {
   itemMode: ItemMode;
   surroundings: Surroundings;
   balustrade: Balustrade;
+  /** Another project's pieces are shown beside these: the plan is looked at, not changed. */
+  comparing: boolean;
+  /** Opens a view tab by its id. */
+  openTab(id: string): void;
 }
 
 export interface WorkspaceStageResult<V = unknown> {
@@ -44,6 +50,8 @@ export interface WorkspaceStageResult<V = unknown> {
   plan?: FloorPlanModel;
   /** Its fields of the project's content, saved with the rest. */
   content?: Record<string, unknown>;
+  /** Where the building is, for the sun; the first stage's that gives one. */
+  place?: PlaceState;
 }
 
 /** An app part's state in the open project: kept by `use`, passed down by `Provider`. */
@@ -63,19 +71,43 @@ export interface WorkspaceContext {
   project: ProjectDocument;
   registry: UseItemsResult;
   itemMode: ItemMode;
+  /** The pieces shown: this project's, or while comparing, those chosen of both. */
+  items: Item[];
+  /** Another project's pieces are shown beside these: the plan is looked at, not changed. */
+  comparing: boolean;
+  flooring: UseFlooringResult;
+  balustrade: Balustrade;
+  ceilings: CeilingHeights;
+  surroundings: Surroundings;
+  onSurroundingsChange(next: Surroundings): void;
+  /** The plan with every stage's change and the walls as changed here. */
+  plan: FloorPlanModel;
+  /** Opens a view tab by its id. */
+  openTab(id: string): void;
 }
 
+/** A view beside the plan and the 3D view, with its button after theirs. */
 export interface WorkspaceTab {
   id: string;
   label: string;
   icon: ComponentType<{className?: string}>;
   /** Whether this project offers it; always when not given. */
   when?(context: WorkspaceContext): boolean;
+  /** Offered while comparing, as the 3D view is. */
+  whileComparing?: boolean;
   Panel: ComponentType<WorkspaceContext>;
 }
 
+/** A side panel, with its button after the items panel's. */
 export interface WorkspacePanel {
   id: string;
+  label: string;
+  icon: ComponentType<{className?: string}>;
+  /** The classes its button takes while it is open. */
+  accent: string;
+  testId?: string;
+  /** Whether this project offers it; always when not given. */
+  when?(context: WorkspaceContext): boolean;
   Panel: ComponentType<WorkspaceContext>;
 }
 

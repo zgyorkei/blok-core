@@ -23,6 +23,8 @@ import {
   workspaceTabs,
   workspaceToolbarButtons,
   type ProjectListContext,
+  type WorkspaceContext,
+  type WorkspaceStageInput,
 } from './extensions';
 
 /** Sample parts an app might add: a garden shed, with its tools and a potting bench. */
@@ -92,5 +94,25 @@ describe('workspace extensions registry (the contract an app fills)', () => {
     };
     renderToStaticMarkup(createElement(Probe));
     expect(seen).toEqual([{kind: 'sink', fill: '#8b5a2b', attributes: {'data-shed': 'bench'}}, null, [shedPart], [], ['shed']]);
+  });
+});
+
+describe('a second extension, as the workspace reads them (run last: it registers one more)', () => {
+  it('lists its parts after the first extension, each slot in the order registered, and runs the stages', () => {
+    registerWorkspaceExtension({
+      id: 'pond',
+      stage: workspaceStage<number>({phase: 'plan', use: ({plan}) => ({value: 1, plan})}),
+      tabs: [{id: 'pond', label: 'Pond', icon: Icon, whileComparing: true, Panel: ({comparing}: WorkspaceContext) => createElement('p', null, comparing ? 'Two ponds' : 'One pond')}],
+      toolbarButtons: [{id: 'net', Button: () => null}],
+      itemCardSections: [{id: 'algae', place: 'care', Section: () => null}],
+    });
+    expect(workspaceTabs().map(({id, whileComparing}) => `${id}:${Boolean(whileComparing)}`)).toEqual(['tools:false', 'pond:true']);
+    expect(workspaceToolbarButtons().map(({id}) => id)).toEqual(['lock', 'net']);
+    expect(itemCardSections('care').map(({id}) => id)).toEqual(['oil', 'algae']);
+    expect(workspaceStages().map(({id, phase}) => `${id}:${phase}`)).toEqual(['shed:walls', 'pond:plan']);
+    const plan = {rooms: []} as unknown as WorkspaceStageInput['plan'];
+    expect(workspaceStages('plan')[0].use({plan} as WorkspaceStageInput)).toEqual({value: 1, plan});
+    expect(workspaceStages('walls')[0].use({plan} as WorkspaceStageInput)).toEqual({value: {tools: 3}, content: {shed: {tools: 3}}});
+    expect(renderToStaticMarkup(createElement(workspaceTabs()[1].Panel, {comparing: true} as WorkspaceContext))).toBe('<p>Two ponds</p>');
   });
 });

@@ -3,8 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import {describe, expect, it} from 'vitest';
-import {appIdentity, AppIdentity, hasAppIdentity, registerAppIdentity} from './identity';
+import {beforeEach, describe, expect, it, vi} from 'vitest';
+import type {AppIdentity} from './identity';
 
 /** A sample app's identity: a garden planner. */
 const SHED: AppIdentity = {
@@ -18,25 +18,38 @@ const SHED: AppIdentity = {
   tagline: 'Garden Planner',
 };
 
+// Each test imports the registry afresh, with nothing registered.
+const fresh = () => import('./identity');
+
 describe('app identity registry (the contract an app fills)', () => {
-  it('tells an app that registered none so, by name of the call to make', () => {
-    expect(hasAppIdentity()).toBe(false);
-    expect(() => appIdentity()).toThrow(/registerAppIdentity/);
+  beforeEach(() => {
+    vi.resetModules();
   });
 
-  it('gives back the identity registered, every field', () => {
+  it('tells an app that registered none so, by name of the call to make', async () => {
+    const {appIdentity, hasAppIdentity} = await fresh();
+    expect(hasAppIdentity()).toBe(false);
+    expect(() => appIdentity()).toThrow('No app identity is registered (registerAppIdentity from blok-core/app/identity).');
+  });
+
+  it('gives back the identity registered, every field', async () => {
+    const {appIdentity, hasAppIdentity, registerAppIdentity} = await fresh();
     registerAppIdentity(SHED);
     expect(hasAppIdentity()).toBe(true);
     expect(appIdentity()).toEqual(SHED);
   });
 
-  it('replaces an identity registered again', () => {
+  it('replaces an identity registered again', async () => {
+    const {appIdentity, registerAppIdentity} = await fresh();
+    registerAppIdentity(SHED);
     registerAppIdentity({...SHED, title: 'SHED.IO beta', port: 3101});
     expect(appIdentity().title).toBe('SHED.IO beta');
     expect(appIdentity().port).toBe(3101);
   });
 
-  it('is plain data: it survives JSON, as the main process would read it', () => {
-    expect(JSON.parse(JSON.stringify(appIdentity()))).toEqual(appIdentity());
+  it('is plain data: it survives JSON, as the main process would read it', async () => {
+    const {appIdentity, registerAppIdentity} = await fresh();
+    registerAppIdentity(SHED);
+    expect(JSON.parse(JSON.stringify(appIdentity()))).toEqual(SHED);
   });
 });
