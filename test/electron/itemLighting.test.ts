@@ -25,7 +25,7 @@ import {
 } from '../../src/data/itemLighting';
 
 const require = createRequire(import.meta.url);
-const {extractFromHarvest} = require('../../electron/scraper/extract.cjs');
+const {extractFromHarvest} = require('../../electron/scraper/extract.cjs') as typeof import('../../electron/scraper/extract.cjs');
 
 const READ_AT = '2026-12-08T10:00:00.000Z';
 const LATER = '2026-12-09T09:30:00.000Z';
@@ -319,8 +319,8 @@ describe('a lamp added from a page keeps its light', () => {
   });
 
   it('carries what the reader gave for the saved KABOMBA page onto the item, source included', () => {
-    const {url, harvest} = JSON.parse(readFileSync(new URL('./fixtures/lighting/kabomba-en.json', import.meta.url), 'utf8'));
-    const found = extractFromHarvest(harvest, url);
+    const {url, harvest} = JSON.parse(readFileSync(new URL('./fixtures/lighting/kabomba-en.json', import.meta.url), 'utf8')) as {url: string; harvest: object};
+    const found = extractFromHarvest(harvest, url) as {name: string; lighting: CollectedProduct['lighting']};
     const item = itemFromCollected(collectedPage(found.name, url, found.lighting), 'domestic', []);
     expect(item.lighting?.lumen).toEqual({value: 1600, source: 'row: Luminous flux'});
     expect(item.lighting?.kelvin).toEqual({value: 2700, source: 'row: Colour Temperature'});

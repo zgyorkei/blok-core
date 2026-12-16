@@ -27,7 +27,7 @@ describe('project parts registry', () => {
   });
 
   it('gives a new project the part given, or the empty one', () => {
-    expect(newParts({shelf: {boards: 2, photo: null}} as never)).toMatchObject({shelf: {boards: 2}});
+    expect(newParts({shelf: {boards: 2, photo: null}})).toMatchObject({shelf: {boards: 2}});
     expect(newParts()).toMatchObject({shelf: {boards: 0}});
   });
 

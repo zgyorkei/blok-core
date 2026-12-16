@@ -53,7 +53,7 @@ describe('the exports', () => {
   });
 
   it.each(modules.map((file) => [relative(root, file).replace(/\\/g, '/'), file]))('%s loads', async (_name, file) => {
-    const loaded = await import(pathToFileURL(file).href);
+    const loaded: unknown = await import(pathToFileURL(file).href);
     expect(loaded).toBeTypeOf('object');
   });
 
@@ -105,7 +105,7 @@ describe('the Electron side', () => {
   });
 
   it.each(scripts.map((file) => [named(file), file]))('%s loads from CommonJS', (_name, file) => {
-    const loaded = require(file);
+    const loaded: unknown = require(file);
     expect(['object', 'function']).toContain(typeof loaded);
   });
 

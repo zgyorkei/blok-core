@@ -10,7 +10,7 @@ import {createRequire} from 'node:module';
 import {describe, expect, it} from 'vitest';
 
 const require = createRequire(import.meta.url);
-const match = require('../../electron/vendors/match.cjs');
+const match = require('../../electron/vendors/match.cjs') as typeof import('../../electron/vendors/match.cjs');
 
 describe('readQuery', () => {
   it('finds the codes, however they are written, and the words beside them', () => {
@@ -91,7 +91,7 @@ describe('rankLinks', () => {
       {url: 'c', text: 'Makita DHP485Z ütvefúró-csavarozó 18V 50Nm'},
       {url: 'd', text: 'Bosch GSB 120-LI'},
     ];
-    expect(match.rankLinks(links, 'Makita DHP485Z', 3).map((link: {url: string}) => link.url)).toEqual(['c', 'b', 'a']);
+    expect((match.rankLinks(links, 'Makita DHP485Z', 3) as {url: string}[]).map((link) => link.url)).toEqual(['c', 'b', 'a']);
   });
 });
 

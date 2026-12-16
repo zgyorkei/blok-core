@@ -96,7 +96,7 @@ describe('the reference sheet', () => {
     paint(1, 0, 1);
     paint(2, 1, 1);
     paint(3, 2, 2);
-    const found = piecesIn({width, height, data, colorSpace: 'srgb'} as ImageData, [1, 2, 3]);
+    const found = piecesIn({width, height, data, colorSpace: 'srgb'}, [1, 2, 3]);
     expect(found.get(1)).toMatchObject({x0: 1, y0: 0, x1: 2, y1: 1, count: 2});
     expect(found.get(2)).toMatchObject({x0: 3, y0: 2, count: 1});
     expect(found.has(3)).toBe(false);

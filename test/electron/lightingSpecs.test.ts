@@ -20,19 +20,23 @@ import {readFileSync} from 'node:fs';
 import {describe, expect, it} from 'vitest';
 
 const require = createRequire(import.meta.url);
-const {extractFromHarvest} = require('../../electron/scraper/extract.cjs');
-const {readLighting, readQuantity, toNumber, FIELDS} = require('../../electron/scraper/lighting.cjs');
+const {extractFromHarvest} = require('../../electron/scraper/extract.cjs') as typeof import('../../electron/scraper/extract.cjs');
+const {readLighting, readQuantity, toNumber, FIELDS} = require('../../electron/scraper/lighting.cjs') as typeof import('../../electron/scraper/lighting.cjs');
+
+// What the lighting reader gives for one field: a value (with a high end for a range) and where on the page it came from, or null.
+type Reading = {value: unknown; max?: number; source: string} | null;
+type Lighting = Record<string, Reading>;
 
 interface Fixture {
   url: string;
   harvest: Record<string, unknown>;
 }
 
-const fixture = (name: string): Fixture => JSON.parse(readFileSync(new URL(`./fixtures/lighting/${name}.json`, import.meta.url), 'utf8'));
+const fixture = (name: string): Fixture => JSON.parse(readFileSync(new URL(`./fixtures/lighting/${name}.json`, import.meta.url), 'utf8')) as Fixture;
 
 const lightingOf = (name: string) => {
   const {url, harvest} = fixture(name);
-  return extractFromHarvest(harvest, url).lighting;
+  return extractFromHarvest(harvest, url).lighting as Lighting;
 };
 
 /** The kallax page's harvest with its own structured data and text swapped out, to test one signal alone. */
@@ -50,7 +54,7 @@ function pageWith(overrides: Record<string, unknown>) {
     h1: '',
     title: '',
   };
-  return extractFromHarvest({...bare, ...overrides}, url).lighting;
+  return extractFromHarvest({...bare, ...overrides}, url).lighting as Lighting;
 }
 
 const product = (additionalProperty: unknown[]) => [{'@context': 'https://schema.org', '@type': 'Product', name: 'A lamp', additionalProperty}];
@@ -116,7 +120,7 @@ describe('the lighting data of the IKEA pages', () => {
     for (const name of ['kabomba-hu', 'kabomba-en', 'pilskott-hu', 'pilskott-en', 'kallax-hu']) {
       const lighting = lightingOf(name);
       expect(Object.keys(lighting)).toEqual(FIELDS);
-      for (const entry of Object.values(lighting) as Array<{value: unknown; source: string} | null>) {
+      for (const entry of Object.values(lighting)) {
         if (entry) {
           expect(entry.value).not.toBeNull();
           expect(entry.source).toBeTruthy();
@@ -208,8 +212,8 @@ describe('a figure on the page, in a row', () => {
 
   it('reads a figure with a group separator or a decimal comma', () => {
     const lighting = rows(['Luminous flux', '1 600 lm'], ['Power', '16,5 W']);
-    expect(lighting.lumen.value).toBe(1600);
-    expect(lighting.watt.value).toBe(16.5);
+    expect(lighting.lumen!.value).toBe(1600);
+    expect(lighting.watt!.value).toBe(16.5);
   });
 
   it('does not read a figure without its unit in the page (a bare number could be anything)', () => {
@@ -242,8 +246,8 @@ describe('a figure on the page, in a row', () => {
 
   it('reads Hungarian yes and no', () => {
     const lighting = rows(['Szabályozható', 'igen'], ['Okos', 'nem']);
-    expect(lighting.dimmable.value).toBe(true);
-    expect(lighting.smart.value).toBe(false);
+    expect(lighting.dimmable!.value).toBe(true);
+    expect(lighting.smart!.value).toBe(false);
   });
 
   it('leaves a row that names a field but does not state it as not given', () => {

@@ -11,21 +11,32 @@ import {PassThrough} from 'node:stream';
 import {describe, expect, it} from 'vitest';
 
 const require = createRequire(import.meta.url);
-const {serve} = require('../../electron/mcp/protocol.cjs');
+const {serve} = require('../../electron/mcp/protocol.cjs') as typeof import('../../electron/mcp/protocol.cjs');
+
+// A JSON-RPC message, as far as the spec reads one: a reply carries a result or an error, a notification a method.
+type Message = {
+  id?: number | null;
+  method: string;
+  params: unknown;
+  result: {protocolVersion: string; tools: {name: string; annotations: unknown}[]; structuredContent: unknown; content: {text: string}[]};
+  error: {code: number};
+};
+// What a tool's run is handed: a way to report progress and the signal that the client cancelled.
+type Call = {progress: (done: number, total: number, message: string) => void; signal: {aborted: boolean}};
 
 /** A client on a pair of streams: requests answered by id, notifications kept. */
 function connect(tools: unknown[]) {
   const input = new PassThrough();
   const output = new PassThrough();
   serve({input, output, tools, server: {name: 'blok-core', version: 'test'}, instructions: 'Test.'});
-  const waiting = new Map<number, (message: any) => void>();
-  const notes: any[] = [];
+  const waiting = new Map<number, (message: Message) => void>();
+  const notes: Message[] = [];
   let buffer = '';
   output.on('data', (chunk) => {
     buffer += String(chunk);
     let at;
     while ((at = buffer.indexOf('\n')) >= 0) {
-      const message = JSON.parse(buffer.slice(0, at));
+      const message = JSON.parse(buffer.slice(0, at)) as Message;
       buffer = buffer.slice(at + 1);
       if (message.id !== undefined && message.id !== null) waiting.get(message.id)?.(message);
       else notes.push(message);
@@ -33,7 +44,7 @@ function connect(tools: unknown[]) {
   });
   let id = 0;
   const request = (method: string, params?: object) =>
-    new Promise<any>((resolve) => {
+    new Promise<Message>((resolve) => {
       waiting.set(++id, resolve);
       input.write(`${JSON.stringify({jsonrpc: '2.0', id, method, params})}\n`);
     });
@@ -47,7 +58,7 @@ describe('the protocol', () => {
     description: 'Counts to three, slowly.',
     inputSchema: {type: 'object'},
     annotations: {readOnlyHint: true},
-    run: async (_args: object, call: any) => {
+    run: async (_args: object, call: Call) => {
       for (let n = 1; n <= 3; n++) {
         call.progress(n, 3, `step ${n}`);
         await new Promise((r) => setTimeout(r, 30));
@@ -56,7 +67,7 @@ describe('the protocol', () => {
       return {counted: 3};
     },
   };
-  const broken = {name: 'broken', description: 'Fails.', inputSchema: {type: 'object'}, run: async () => { throw new Error('It broke.'); }};
+  const broken = {name: 'broken', description: 'Fails.', inputSchema: {type: 'object'}, run: () => Promise.reject(new Error('It broke.'))};
 
   it('answers initialize with the version asked for, if it speaks it, and lists its tools', async () => {
     const client = connect([slow, broken]);

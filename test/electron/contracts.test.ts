@@ -15,19 +15,21 @@ import path from 'node:path';
 import {afterAll, describe, expect, it} from 'vitest';
 
 const require = createRequire(import.meta.url);
-const {fakeElectron, standard} = require('./fakeElectron.cjs');
+// Electron's fake is a plain object of plain objects: a spec swaps in what it needs, so it is typed loosely.
+type Fake = Record<string, Record<string, unknown>>;
+const {fakeElectron, standard} = require('./fakeElectron.cjs') as {fakeElectron: (fake?: Fake) => Fake; standard: () => Fake};
 
 const home = fs.mkdtempSync(path.join(os.tmpdir(), 'blok-core-contracts-'));
 const electron = standard();
 electron.app.getPath = () => home;
 fakeElectron(electron);
 
-const shell = require('../../electron/shell.cjs');
-const {invoke, listen, send, sendSync, url, isLeaf} = require('../../electron/bridgeSpec.cjs');
-const {createTools, registerToolSet, toolSets} = require('../../electron/mcp/tools.cjs');
-const jobs = require('../../electron/blender/jobs.cjs');
-const blender = require('../../electron/blender/index.cjs');
-const diagnostics = require('../../electron/diagnostics.cjs');
+const shell = require('../../electron/shell.cjs') as typeof import('../../electron/shell.cjs');
+const {invoke, listen, send, sendSync, url, isLeaf} = require('../../electron/bridgeSpec.cjs') as typeof import('../../electron/bridgeSpec.cjs');
+const {createTools, registerToolSet, toolSets} = require('../../electron/mcp/tools.cjs') as typeof import('../../electron/mcp/tools.cjs');
+const jobs = require('../../electron/blender/jobs.cjs') as typeof import('../../electron/blender/jobs.cjs');
+const blender = require('../../electron/blender/index.cjs') as typeof import('../../electron/blender/index.cjs');
+const diagnostics = require('../../electron/diagnostics.cjs') as typeof import('../../electron/diagnostics.cjs');
 
 afterAll(() => {
   fakeElectron();
@@ -35,7 +37,10 @@ afterAll(() => {
 });
 
 describe('the bridge', () => {
-  const library = () => shell.bridgeOf(shell.libraryModules());
+  // A bridge tree: branches of leaves, a leaf being {$: kind, channel}.
+  type Tree = Record<string, Record<string, unknown>>;
+  const libraryModules = () => shell.libraryModules() as object[];
+  const library = () => shell.bridgeOf(libraryModules()) as Tree;
 
   it('merges every library module\'s bridge into one tree, each channel offered once', () => {
     const tree = library();
@@ -50,7 +55,7 @@ describe('the bridge', () => {
     const tree = library();
     const [branch] = Object.keys(tree).filter((key) => !isLeaf(tree[key]));
     const garden = {id: 'garden', bridge: {garden: {plant: invoke('garden:plant'), onGrown: listen('garden:grown')}, [branch]: {gardenNote: send('garden:note')}}};
-    const merged = shell.bridgeOf([...shell.libraryModules(), garden]);
+    const merged = shell.bridgeOf([...libraryModules(), garden]) as Tree;
     expect(merged.garden).toEqual({plant: {$: 'invoke', channel: 'garden:plant'}, onGrown: {$: 'listen', channel: 'garden:grown'}});
     expect(merged[branch].gardenNote).toEqual({$: 'send', channel: 'garden:note'});
     // The library's own leaves under that branch are all still there.
@@ -62,25 +67,38 @@ describe('the bridge', () => {
     const [branch] = Object.keys(tree).filter((key) => !isLeaf(tree[key]) && Object.values(tree[key]).some(isLeaf));
     const [taken] = Object.keys(tree[branch]).filter((key) => isLeaf(tree[branch][key]));
     const clash = {id: 'clash', bridge: {[branch]: {[taken]: invoke('clash:it')}}};
-    expect(() => shell.bridgeOf([...shell.libraryModules(), clash])).toThrow(`desktop.${branch}.${taken} is offered twice.`);
+    expect(() => shell.bridgeOf([...libraryModules(), clash])).toThrow(`desktop.${branch}.${taken} is offered twice.`);
     // A branch where the library has a leaf, or a leaf where it has a branch, is offered twice too.
-    expect(() => shell.mergeBridge({a: {b: invoke('x')}}, {a: invoke('y')})).toThrow('desktop.a is offered twice.');
-    expect(() => shell.mergeBridge({a: invoke('x')}, {a: {b: invoke('y')}})).toThrow('desktop.a is offered twice.');
+    expect(() => {
+      shell.mergeBridge({a: {b: invoke('x')}}, {a: invoke('y')});
+    }).toThrow('desktop.a is offered twice.');
+    expect(() => {
+      shell.mergeBridge({a: invoke('x')}, {a: {b: invoke('y')}});
+    }).toThrow('desktop.a is offered twice.');
   });
 
   it('registers an app module once, with its id, and lists it after the library\'s', () => {
-    expect(() => shell.registerModule({bridge: {}})).toThrow('A module needs its id.');
-    const garden = shell.registerModule({id: 'garden-spec', bridge: {gardenSpec: {ping: invoke('garden-spec:ping')}}});
-    expect(() => shell.registerModule({id: 'garden-spec'})).toThrow('A module garden-spec is registered already.');
+    expect(() => {
+      shell.registerModule({bridge: {}});
+    }).toThrow('A module needs its id.');
+    const garden = shell.registerModule({id: 'garden-spec', bridge: {gardenSpec: {ping: invoke('garden-spec:ping')}}}) as object;
+    expect(() => {
+      shell.registerModule({id: 'garden-spec'});
+    }).toThrow('A module garden-spec is registered already.');
     const all = shell.allModules();
     expect(all.at(-1)).toBe(garden);
-    expect(all.slice(0, -1).map((module: {id: string}) => module.id)).toEqual(shell.libraryModules().map((module: {id: string}) => module.id));
+    expect(all.slice(0, -1).map((module: {id: string}) => module.id)).toEqual((libraryModules() as {id: string}[]).map((module) => module.id));
   });
 
   it('is built by the preload from the tree the main process sends, each leaf its kind of call', async () => {
     const calls: unknown[][] = [];
-    const listeners = new Map<string, Function>();
-    let exposed: Record<string, any> = {};
+    const listeners = new Map<string, (...args: unknown[]) => void>();
+    // What the preload hands the page: a call for each kind of leaf.
+    type Desktop = {
+      garden: {plant: (...args: unknown[]) => Promise<unknown>; note: (...args: unknown[]) => void; now: () => unknown; onGrown: (handler: (...args: unknown[]) => void) => () => void};
+      media: (name: string) => string;
+    };
+    let exposed = {} as Desktop;
     const tree = {
       garden: {plant: invoke('garden:plant'), note: send('garden:note'), now: sendSync('garden:now'), onGrown: listen('garden:grown')},
       media: url('app://local/media/'),
@@ -88,13 +106,13 @@ describe('the bridge', () => {
     };
     const fake = standard();
     fake.ipcRenderer = {
-      invoke: async (...args: unknown[]) => (calls.push(['invoke', ...args]), 'planted'),
+      invoke: (...args: unknown[]) => Promise.resolve((calls.push(['invoke', ...args]), 'planted')),
       send: (...args: unknown[]) => void calls.push(['send', ...args]),
       sendSync: (channel: string, ...args: unknown[]) => (channel === shell.BRIDGE_CHANNEL ? {bridge: tree} : (calls.push(['sendSync', channel, ...args]), 'noon')),
-      on: (channel: string, handler: Function) => void listeners.set(channel, handler),
-      removeListener: (channel: string, handler: Function) => void (listeners.get(channel) === handler && listeners.delete(channel)),
+      on: (channel: string, handler: (...args: unknown[]) => void) => void listeners.set(channel, handler),
+      removeListener: (channel: string, handler: (...args: unknown[]) => void) => void (listeners.get(channel) === handler && listeners.delete(channel)),
     };
-    fake.contextBridge = {exposeInMainWorld: (name: string, api: Record<string, any>) => void (name === 'desktop' && (exposed = api))};
+    fake.contextBridge = {exposeInMainWorld: (name: string, api: Desktop) => void (name === 'desktop' && (exposed = api))};
     fakeElectron(fake);
     try {
       delete require.cache[require.resolve('../../electron/preload.cjs')];
@@ -122,7 +140,7 @@ describe('the bridge', () => {
 });
 
 describe('the MCP server\'s tool sets', () => {
-  const tool = (name: string) => ({name, description: `${name}.`, inputSchema: {type: 'object'}, run: async () => ({})});
+  const tool = (name: string) => ({name, description: `${name}.`, inputSchema: {type: 'object'}, run: () => Promise.resolve({})});
   const names = (tools: {name: string}[]) => tools.map((entry) => entry.name);
 
   it('adds an app\'s tools after the library\'s', () => {
@@ -156,6 +174,9 @@ describe('the MCP server\'s tool sets', () => {
 describe('the Blender job kinds', () => {
   const script = path.join(home, 'garden.py');
   fs.writeFileSync(script, '# A made-up job script for the spec.\n');
+  // The module's own options default to null, which reads as "nothing else", so say what they take.
+  type Options = {keyed: object; files: Record<string, string>; samples?: number; meta?: object};
+  const prepareJob = jobs.prepareJob as (kind: string, options: Options) => {key: string; dir: string; cached: boolean};
 
   it('starts with the render kind, and refuses a kind that is not well formed or is there already', () => {
     expect(() => jobs.registerJobKind({id: 'render', script: 'render.py', marker: 'other.json'})).toThrow('A job kind render is registered already.');
@@ -172,7 +193,7 @@ describe('the Blender job kinds', () => {
     expect(() => jobs.prepareJob('orchard', {keyed: {}, files: {'orchard.json': '{}'}})).toThrow('There is no job kind orchard.');
     expect(() => jobs.prepareJob('garden', {keyed: {}, files: {}})).toThrow('A garden job is marked by its garden.json.');
 
-    const first = jobs.prepareJob('garden', {keyed: {beds: 2}, samples: 16, files: {'garden.json': '{"beds":2}'}, meta: {what: 'two beds'}});
+    const first = prepareJob('garden', {keyed: {beds: 2}, samples: 16, files: {'garden.json': '{"beds":2}'}, meta: {what: 'two beds'}});
     expect(first.cached).toBe(false);
     expect(first.dir).toBe(path.join(home, 'blender-jobs', first.key));
     expect(fs.readdirSync(first.dir).sort()).toEqual(['garden.json', 'meta.json']);
@@ -186,7 +207,9 @@ describe('the Blender job kinds', () => {
     // Something else keyed, or the script changed, is another job.
     expect(jobs.prepareJob('garden', {keyed: {beds: 3}, files: {'garden.json': '{}'}}).key).not.toBe(first.key);
     expect(jobs.scriptHash('garden.py')).toMatch(/^[0-9a-f]{40}$/);
-    expect(() => jobs.scriptHash('orchard.py')).toThrow('There is no script orchard.py.');
+    expect(() => {
+      jobs.scriptHash('orchard.py');
+    }).toThrow('There is no script orchard.py.');
   });
 });
 

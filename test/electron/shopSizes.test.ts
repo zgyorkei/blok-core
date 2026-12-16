@@ -11,7 +11,7 @@ import path from 'node:path';
 import {afterAll, describe, expect, it} from 'vitest';
 
 const require = createRequire(import.meta.url);
-const {sizesFromShop, wantsSizes, available} = require('../../electron/scraper/shopSizes.cjs');
+const {sizesFromShop, wantsSizes, available} = require('../../electron/scraper/shopSizes.cjs') as typeof import('../../electron/scraper/shopSizes.cjs');
 
 const dir = path.resolve('.checks', `test-shop-sizes-${process.pid}`);
 const file = path.join(dir, 'measure.json');
@@ -20,15 +20,23 @@ afterAll(() => fs.rmSync(dir, {recursive: true, force: true}));
 /** A product page as the recipe reader sees it: these texts for these selectors. */
 const page = (url: string, texts: Record<string, string[]>) => ({
   url: () => url,
-  title: async () => 'A product',
-  locator: () => ({first: () => ({isVisible: async () => false, click: async () => undefined}), count: async () => 0}),
-  waitForSelector: async () => undefined,
+  title: () => Promise.resolve('A product'),
+  locator: () => ({first: () => ({isVisible: () => Promise.resolve(false), click: () => Promise.resolve(undefined)}), count: () => Promise.resolve(0)}),
+  waitForSelector: () => Promise.resolve(undefined),
   // Asked with no selectors, it is the page's HTML that is wanted, to teach from.
-  evaluate: async (_fn: unknown, sel?: Record<string, string | null>) =>
-    sel === undefined
-      ? `<div class="dims">${Object.values(texts).flat().join(' ')}</div>`
-      : Object.fromEntries(Object.entries(sel).map(([key, selector]) => [key, selector ? texts[selector] ?? [] : []])),
+  evaluate: (_fn: unknown, sel?: Record<string, string | null>) =>
+    new Promise((resolve) => {
+      resolve(
+        sel === undefined
+          ? `<div class="dims">${Object.values(texts).flat().join(' ')}</div>`
+          : Object.fromEntries(Object.entries(sel).map(([key, selector]) => [key, selector ? texts[selector] ?? [] : []])),
+      );
+    }),
 });
+
+/** The recipe store the collector keeps on disk, as far as the spec reads it. */
+type Store = {shops: Record<string, {recipe: unknown; misses: number}>};
+const stored = () => JSON.parse(fs.readFileSync(file, 'utf8')) as Store;
 
 describe('a shop size recipe in the collector', () => {
   it('is asked for only where the page gives no size it trusts', () => {
@@ -51,11 +59,11 @@ describe('a shop size recipe in the collector', () => {
     // A page the recipe finds nothing on: no size, a miss counted; a second miss and no key, still none, the recipe kept.
     for (const misses of [1, 2]) {
       expect(await sizesFromShop(page('https://shop.example/p/2', {}), {file, name: 'Lamp', apiKey: null})).toBeNull();
-      expect(JSON.parse(fs.readFileSync(file, 'utf8')).shops['shop.example'].misses).toBe(misses);
+      expect(stored().shops['shop.example'].misses).toBe(misses);
     }
     // A shop without a recipe and no key: nothing, and nothing kept.
     expect(await sizesFromShop(page('https://other.example/p', {'.dims': ['1 x 1 x 1 m']}), {file, name: 'X', apiKey: null})).toBeNull();
-    expect(JSON.parse(fs.readFileSync(file, 'utf8')).shops['other.example']).toBeUndefined();
+    expect(stored().shops['other.example']).toBeUndefined();
   });
 });
 
@@ -88,26 +96,28 @@ describe.runIf(available())('who a shop size recipe is asked of', () => {
           on: o.on !== false,
           route: {
             available: () => o.available !== false,
-            ask: async (prompt: {text: string; image?: unknown}, task: string) => {
-              asked.push(`claude-code ${task}${prompt.image ? ' with a picture' : ''}`);
-              expect(prompt.text).toContain('140 x 46 x 84 cm');
-              if (o.claude instanceof Error) throw o.claude;
-              return o.claude ?? RECIPE;
-            },
+            ask: (prompt: {text: string; image?: unknown}, task: string) =>
+              new Promise<string>((resolve) => {
+                asked.push(`claude-code ${task}${prompt.image ? ' with a picture' : ''}`);
+                expect(prompt.text).toContain('140 x 46 x 84 cm');
+                if (o.claude instanceof Error) throw o.claude;
+                resolve(o.claude ?? RECIPE);
+              }),
           },
         },
-        aiLog: (entry: Entry) => logged.push(entry),
-        askGemini: async (prompt: string, options: {apiKey: string; accept: (text: string) => boolean}) => {
-          asked.push('gemini');
-          keys.push(options.apiKey);
-          expect(prompt).toContain('140 x 46 x 84 cm');
-          expect(options.accept(RECIPE)).toBe(true);
-          return o.gemini ?? RECIPE;
-        },
+        aiLog: (entry: object) => logged.push(entry as Entry),
+        askGemini: (prompt: string, options: {apiKey: string; accept: (text: string) => boolean}) =>
+          new Promise<string>((resolve) => {
+            asked.push('gemini');
+            keys.push(options.apiKey);
+            expect(prompt).toContain('140 x 46 x 84 cm');
+            expect(options.accept(RECIPE)).toBe(true);
+            resolve(o.gemini ?? RECIPE);
+          }),
       },
     };
   }
-  const kept = (host: string) => JSON.parse(fs.readFileSync(file, 'utf8')).shops[host];
+  const kept = (host: string) => stored().shops[host];
 
   it("is Claude Code's sign-in first: Gemini is not asked when Claude writes a recipe that works", async () => {
     const a = asking({});

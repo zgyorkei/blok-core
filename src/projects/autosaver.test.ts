@@ -16,21 +16,23 @@ function fakeStore(options: {failSave?: boolean; holdFirst?: boolean} = {}) {
   const syncSaves: unknown[] = [];
   const hold = {release: () => {}};
   let held = options.holdFirst === true;
+  // The mock is kept by itself too: the store's type declares `save` as a method, which a spec must not pick off it.
+  const save = vi.fn(async (_id: string, value: ProjectContent) => {
+    if (options.failSave) throw new Error('disk full');
+    if (held) {
+      held = false;
+      await new Promise<void>((resolve) => (hold.release = resolve));
+    }
+    saves.push(value);
+  });
   const store = {
     kind: 'desktop',
-    save: vi.fn(async (_id: string, value: ProjectContent) => {
-      if (options.failSave) throw new Error('disk full');
-      if (held) {
-        held = false;
-        await new Promise<void>((resolve) => (hold.release = resolve));
-      }
-      saves.push(value);
-    }),
+    save,
     saveSync: vi.fn((_id: string, value: ProjectContent) => {
       syncSaves.push(value);
     }),
   } as unknown as ProjectStore;
-  return {store, saves, syncSaves, hold};
+  return {store, save, saves, syncSaves, hold};
 }
 
 /** The window, as far as the saver goes: an event target whose events carry the buttons held. */
@@ -59,12 +61,12 @@ describe('autosaver', () => {
   });
 
   function setup(options: {failSave?: boolean; holdFirst?: boolean} = {}) {
-    const {store, saves, syncSaves, hold} = fakeStore(options);
+    const {store, save, saves, syncSaves, hold} = fakeStore(options);
     const win = fakeWindow();
     saver = createAutosaver(store, 'p1', content(0));
     stop = saver.start(win.target);
     const status = (): SaveStatus => saver.getState().status;
-    return {store, saves, syncSaves, hold, win, status};
+    return {save, saves, syncSaves, hold, win, status};
   }
 
   it('saves a click-move once, after 10 s of calm, not at once', async () => {
@@ -232,7 +234,7 @@ describe('autosaver', () => {
   });
 
   it('writes nothing for a project that was only opened, or changed and put back', async () => {
-    const {store, saves, win} = setup();
+    const {save, saves, win} = setup();
     saver.update(content(0));
     await seconds(30);
     saver.update(content(5));
@@ -240,7 +242,7 @@ describe('autosaver', () => {
     // A new object that serialises the same is not a change either.
     await saver.flush();
     expect(saves).toHaveLength(0);
-    expect(store.save).not.toHaveBeenCalled();
+    expect(save).not.toHaveBeenCalled();
     win.send('beforeunload');
   });
 
@@ -271,13 +273,13 @@ describe('autosaver', () => {
   });
 
   it('shows a failed save as an error, tries again for no one, and takes the next change', async () => {
-    const {store, status} = setup({failSave: true});
+    const {save, status} = setup({failSave: true});
     saver.update(content(1));
     await seconds(10.5);
     expect(status()).toBe('error');
     expect(saver.getState().error).toBe('disk full');
     await seconds(60);
-    expect(store.save).toHaveBeenCalledTimes(1);
+    expect(save).toHaveBeenCalledTimes(1);
     await expect(saver.flush()).rejects.toThrow('disk full');
   });
 
@@ -292,7 +294,7 @@ describe('autosaver', () => {
     expect(seen).toEqual(['pending', 'saving', 'saved']);
   });
 
-  it('stops watching when it is stopped', async () => {
+  it('stops watching when it is stopped', () => {
     const {win, saves, syncSaves} = setup();
     stop();
     saver.update(content(1));

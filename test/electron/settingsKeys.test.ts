@@ -14,7 +14,7 @@ import path from 'node:path';
 import {afterAll, afterEach, beforeAll, beforeEach, describe, expect, it} from 'vitest';
 
 const require = createRequire(import.meta.url);
-const {fakeElectron} = require('./fakeElectron.cjs') as {fakeElectron(fake?: object): object};
+const {fakeElectron} = require('./fakeElectron.cjs') as {fakeElectron: (fake?: object) => object};
 const SETTINGS = require.resolve('../../electron/settings.cjs');
 const VARIABLES = ['GEMINI_API_KEY', 'GOOGLE_MAPS_API_KEY'] as const;
 

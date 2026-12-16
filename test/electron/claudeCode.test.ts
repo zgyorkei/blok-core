@@ -12,7 +12,7 @@ import path from 'node:path';
 import {describe, expect, it, vi} from 'vitest';
 
 const require = createRequire(import.meta.url);
-const claudeCode = require('../../electron/ai/claudeCode.cjs');
+const claudeCode = require('../../electron/ai/claudeCode.cjs') as typeof import('../../electron/ai/claudeCode.cjs');
 const {
   CLAUDE_MODELS,
   LIGHT_MS,
@@ -40,7 +40,7 @@ const env = (more: Record<string, string> = {}) => ({Path: `C:\\Windows;"${BIN}"
 /** A file system that has these files and no others, and remembers what it was asked. */
 const files = (...there: string[]) => {
   const asked: string[] = [];
-  return {asked, exists: (p: string) => (asked.push(p), there.includes(p))};
+  return {asked, exists: ((p: string) => (asked.push(p), there.includes(p))) as typeof fs.existsSync};
 };
 const ok = (result: string) => ({code: 0, stdout: JSON.stringify({type: 'result', subtype: 'success', is_error: false, result}), stderr: '', timedOut: false});
 const failureOf = (act: () => unknown): {kind: string; message: string} => {
@@ -123,7 +123,9 @@ describe("Claude Code's sign-in: how it is started", () => {
   it('keeps light models, one a task, in one map', () => {
     expect(CLAUDE_MODELS).toMatchObject({'size-recipe': 'haiku', 'scan-reading': 'sonnet'});
     expect(Object.values(CLAUDE_MODELS)).not.toContain('opus');
-    expect(() => claudeCodeArgs({text: 'A question'}, 'no-such-task')).toThrow(/no model/);
+    expect(() => {
+      claudeCodeArgs({text: 'A question'}, 'no-such-task');
+    }).toThrow(/no model/);
   });
 
   it('sends a picture as one stream-json message on stdin, and asks for the answer as a stream', () => {
@@ -131,7 +133,7 @@ describe("Claude Code's sign-in: how it is started", () => {
     const args = claudeCodeArgs(prompt, 'scan-reading');
     expect(args.slice(0, 8)).toEqual(['-p', '--input-format', 'stream-json', '--output-format', 'stream-json', '--verbose', '--model', CLAUDE_MODELS['scan-reading']]);
     expect(args).not.toContain('QUJD');
-    const input = claudeCodeInput(prompt);
+    const input = claudeCodeInput(prompt) as string;
     expect(input.endsWith('\n')).toBe(true);
     expect(JSON.parse(input)).toEqual({
       type: 'user',
@@ -159,9 +161,9 @@ describe("Claude Code's sign-in: how it is started", () => {
       platform: 'win32',
       exists: files(`${BIN}\\claude.exe`, SIGN_IN).exists,
       workDir: 'C:\\Temp\\empty',
-      run: async (cmd: string, args: string[], o: (typeof calls)[number]['o']) => {
+      run: (cmd: string, args: string[], o: (typeof calls)[number]['o']) => {
         calls.push({cmd, args, o});
-        return ok(' {"sizeSelector": ".dims"} \n');
+        return Promise.resolve(ok(' {"sizeSelector": ".dims"} \n'));
       },
     });
     expect(await route.ask({text: 'Where is the size? <html>…</html>'}, 'size-recipe')).toBe('{"sizeSelector": ".dims"}');
@@ -187,10 +189,11 @@ describe("Claude Code's sign-in: how it is started", () => {
       env: env(),
       platform: 'win32',
       exists: files(`${BIN}\\claude.exe`, SIGN_IN).exists,
-      run: async (_cmd: string, _args: string[], o: {cwd: string}) => {
-        ran.push({cwd: o.cwd, wasThere: fs.statSync(o.cwd).isDirectory(), contents: fs.readdirSync(o.cwd)});
-        return ok('x');
-      },
+      run: (_cmd: string, _args: string[], o: {cwd: string}) =>
+        new Promise((resolve) => {
+          ran.push({cwd: o.cwd, wasThere: fs.statSync(o.cwd).isDirectory(), contents: fs.readdirSync(o.cwd)});
+          resolve(ok('x'));
+        }),
     });
     await route.ask({text: 'One'}, 'size-recipe');
     await route.ask({text: 'Two'}, 'size-recipe');
@@ -216,9 +219,9 @@ describe("Claude Code's sign-in: how it is started", () => {
       env: env(),
       platform: 'win32',
       exists: files(`${BIN}\\claude.exe`, SIGN_IN).exists,
-      run: async (_cmd: string, _args: string[], o: {cwd: string}) => {
+      run: (_cmd: string, _args: string[], o: {cwd: string}) => {
         cwd = o.cwd;
-        return {code: 1, stdout: '', stderr: 'Not logged in', timedOut: false};
+        return Promise.resolve({code: 1, stdout: '', stderr: 'Not logged in', timedOut: false});
       },
     });
     await expect(failing.ask({text: 'A question'}, 'size-recipe')).rejects.toMatchObject({kind: 'no-answer'});
@@ -234,7 +237,7 @@ describe("Claude Code's sign-in: how it is started", () => {
         env: env(),
         platform: 'win32',
         exists: files(`${BIN}\\claude.exe`, SIGN_IN).exists,
-        run: async (_cmd: string, _args: string[], o: {cwd: string}) => ((cwd = o.cwd), ok('The answer.')),
+        run: (_cmd: string, _args: string[], o: {cwd: string}) => Promise.resolve(((cwd = o.cwd), ok('The answer.'))),
       });
       await expect(stuck.ask({text: 'A question'}, 'size-recipe')).resolves.toBe('The answer.');
       expect(remove).toHaveBeenCalledWith(cwd, {recursive: true, force: true});
@@ -251,9 +254,9 @@ describe("Claude Code's sign-in: how it is started", () => {
       platform: 'win32',
       exists: files(`${BIN}\\claude.exe`, SIGN_IN).exists,
       workDir: 'C:\\Temp\\empty',
-      run: async (_cmd: string, _args: string[], o: {timeoutMs: number}) => {
+      run: (_cmd: string, _args: string[], o: {timeoutMs: number}) => {
         timeout = o.timeoutMs;
-        return ok('{}');
+        return Promise.resolve(ok('{}'));
       },
     });
     await route.ask({text: 'Read it', image: {mediaType: 'image/png', data: 'QUJD'}}, 'scan-reading');
@@ -261,7 +264,7 @@ describe("Claude Code's sign-in: how it is started", () => {
     expect(timeout).toBeGreaterThan(LIGHT_MS);
 
     let started = false;
-    const none = claudeCodeRoute({env: env(), platform: 'win32', exists: files().exists, workDir: 'C:\\Temp\\empty', run: async () => ((started = true), ok('x'))});
+    const none = claudeCodeRoute({env: env(), platform: 'win32', exists: files().exists, workDir: 'C:\\Temp\\empty', run: () => Promise.resolve(((started = true), ok('x')))});
     await expect(none.ask({text: 'A question'}, 'size-recipe')).rejects.toMatchObject({kind: 'unavailable'});
     expect(started).toBe(false);
   });

@@ -11,7 +11,7 @@ import {describe, expect, it} from 'vitest';
 import type {PageReading, ReaderInfo} from '../../src/types/planDocuments';
 
 const require = createRequire(import.meta.url);
-const {describe: describeReader, read, readingFrom, NOT_YET, PROMPT, TASK} = require('../../electron/ai/visionReader.cjs');
+const {describe: describeReader, read, readingFrom, NOT_YET, PROMPT, TASK} = require('../../electron/ai/visionReader.cjs') as typeof import('../../electron/ai/visionReader.cjs');
 
 interface Entry {
   task: string;
@@ -52,15 +52,16 @@ function ai(o: {answer?: string | Error; available?: boolean; on?: boolean} = {}
         route: {
           available: () => o.available !== false,
           modelFor: (task: string) => (task === 'scan-reading' ? 'sonnet' : null),
-          ask: async (prompt: {text: string; image?: {mediaType: string; data: string}}, task: string) => {
-            asked.push({prompt, task});
-            clock += 12_340;
-            if (o.answer instanceof Error) throw o.answer;
-            return o.answer ?? ANSWER;
-          },
+          ask: (prompt: {text: string; image?: {mediaType: string; data: string}}, task: string) =>
+            new Promise<string>((resolve) => {
+              asked.push({prompt, task});
+              clock += 12_340;
+              if (o.answer instanceof Error) throw o.answer;
+              resolve(o.answer ?? ANSWER);
+            }),
         },
       },
-      log: (entry: Entry) => logged.push(entry),
+      log: (entry: object) => logged.push(entry as Entry),
       picture: (file: string) => (pictures.push(file), {mediaType: 'image/jpeg', data: 'QUJD'}),
       now: () => clock,
     },
@@ -69,14 +70,14 @@ function ai(o: {answer?: string | Error; available?: boolean; on?: boolean} = {}
 
 describe('the scanned-plan reader\'s AI vision model', () => {
   it('can be chosen where Claude Code is signed in and the setting is on, and says where the scan goes', () => {
-    const info: ReaderInfo = describeReader(ai().ai);
+    const info = describeReader(ai().ai) as ReaderInfo;
     expect(info).toMatchObject({id: 'vision', label: 'AI vision model (Claude)', available: true});
     expect(info.note).toMatch(/sent to Anthropic.*Claude Code's sign-in.*each time.*Claude plan/);
   });
 
   it('cannot be chosen without Claude Code, or with the setting off, and says the scan is sent nowhere', () => {
     for (const without of [ai({available: false}).ai, ai({on: false}).ai, {}, undefined]) {
-      const info: ReaderInfo = describeReader(without);
+      const info = describeReader(without) as ReaderInfo;
       expect(info).toMatchObject({id: 'vision', available: false});
       expect(info.note).toMatch(/never sent anywhere: it is read on this computer/);
     }
@@ -97,7 +98,7 @@ describe('the scanned-plan reader\'s AI vision model', () => {
 
   it('with Claude sends the scan\'s picture with its request, once, and gives a reading in the scan\'s pixels', async () => {
     const stub = ai();
-    const reading: PageReading = await read(REQUEST, stub.ai);
+    const reading = (await read(REQUEST, stub.ai)) as PageReading;
     expect(stub.pictures).toEqual([REQUEST.image]);
     expect(stub.asked).toEqual([{prompt: {text: PROMPT, image: {mediaType: 'image/jpeg', data: 'QUJD'}}, task: TASK}]);
     expect(TASK).toBe('scan-reading');
@@ -122,12 +123,12 @@ describe('the scanned-plan reader\'s AI vision model', () => {
 
   it('suggests no scale where the paper\'s size is not known, or the answer states none it can use', () => {
     const size = {width: 1000, height: 500};
-    expect(readingFrom(ANSWER, {...size, paper: null}).scale).toEqual({paper: null, dimensions: null, mPerPx: null, how: null});
-    expect(readingFrom(ANSWER, {...size, paper: {pxPerPt: 2, from: 'image'}}).scale.how).toBeNull();
-    expect(readingFrom(JSON.stringify({rooms: [], scale: 5000}), {...size, paper: {pxPerPt: 2, from: 'pdf'}}).scale.mPerPx).toBeNull();
-    expect(readingFrom(JSON.stringify({rooms: [], flat: 'not a flat code!'}), {...size, paper: null}).flat).toBeNull();
+    expect(readingFrom(ANSWER, {...size, paper: null})?.scale).toEqual({paper: null, dimensions: null, mPerPx: null, how: null});
+    expect(readingFrom(ANSWER, {...size, paper: {pxPerPt: 2, from: 'image'}})?.scale.how).toBeNull();
+    expect(readingFrom(JSON.stringify({rooms: [], scale: 5000}), {...size, paper: {pxPerPt: 2, from: 'pdf'}})?.scale.mPerPx).toBeNull();
+    expect(readingFrom(JSON.stringify({rooms: [], flat: 'not a flat code!'}), {...size, paper: null})?.flat).toBeNull();
     // Words round the object are left out; an answer that is no such object is no reading.
-    expect(readingFrom(`Here it is:\n\`\`\`json\n${ANSWER}\n\`\`\``, {...size, paper: null}).rooms).toHaveLength(3);
+    expect(readingFrom(`Here it is:\n\`\`\`json\n${ANSWER}\n\`\`\``, {...size, paper: null})?.rooms).toHaveLength(3);
     expect(readingFrom('I cannot read this picture.', {...size, paper: null})).toBeNull();
     expect(readingFrom('{"rooms": "none"}', {...size, paper: null})).toBeNull();
   });

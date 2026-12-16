@@ -44,7 +44,7 @@ registerWorkspaceExtension({
   usePlanFixtures: () => (fixture) => (fixture.id === 'bench' ? {kind: 'sink', fill: '#8b5a2b', attributes: {'data-shed': 'bench'}} : null),
   useScene: () => ({parts: [shedPart], blender: {frame: undefined}}),
   useProjectList: ({busy}) => ({tile: createElement('button', {disabled: busy !== null}, 'New shed'), covering: false}),
-  rebuildDesign: () => async (id, version) => rebuilt.push(`${id}@${version}`),
+  rebuildDesign: () => (id, version) => Promise.resolve(rebuilt.push(`${id}@${version}`)),
 });
 registerWorkspaceExtension({id: 'bench', inspectorCards: [{id: 'bench-card', Card: ({roomId}) => createElement('p', null, `Bench in ${roomId}`)}]});
 

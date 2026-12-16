@@ -12,11 +12,17 @@ import {afterAll, describe, expect, it} from 'vitest';
 import {claudeCodeInUse, claudeCodeState, taskLabel} from '../../src/data/aiRoutes';
 
 const require = createRequire(import.meta.url);
-const {textAsker, claudeSkipped, kindOf} = require('../../electron/ai/routes.cjs');
-const {aiLog, routeLine, firstLine, scrub, LOG_MAX} = require('../../electron/ai/aiLog.cjs');
-const {readAiSettings, writeAiSettings, FILE_NAME} = require('../../electron/ai/aiSettings.cjs');
-const {ClaudeCodeFailed, CLAUDE_MODELS} = require('../../electron/ai/claudeCode.cjs');
-const {createAppAi, LOG_NAME} = require('../../electron/ai/appAi.cjs');
+const {textAsker, claudeSkipped, kindOf} = require('../../electron/ai/routes.cjs') as typeof import('../../electron/ai/routes.cjs');
+const aiLogModule = require('../../electron/ai/aiLog.cjs') as typeof import('../../electron/ai/aiLog.cjs');
+const {aiLog, firstLine, scrub, LOG_MAX} = aiLogModule;
+// The module reads its entry by destructuring, so it types the detail as required: it is optional.
+const routeLine = aiLogModule.routeLine as (entry: Entry) => string;
+const {readAiSettings, writeAiSettings, FILE_NAME} = require('../../electron/ai/aiSettings.cjs') as typeof import('../../electron/ai/aiSettings.cjs');
+const {ClaudeCodeFailed, CLAUDE_MODELS} = require('../../electron/ai/claudeCode.cjs') as typeof import('../../electron/ai/claudeCode.cjs');
+const appAi = require('../../electron/ai/appAi.cjs') as typeof import('../../electron/ai/appAi.cjs');
+const {LOG_NAME} = appAi;
+// The module types its stand-in route as the real one; the spec passes a double with what the config reads.
+const createAppAi = appAi.createAppAi as (dataFolder: () => string, o?: {route?: object}) => ReturnType<typeof appAi.createAppAi>;
 
 const dir = path.resolve('.checks', `test-ai-routes-${process.pid}`);
 afterAll(() => fs.rmSync(dir, {recursive: true, force: true}));
@@ -34,20 +40,22 @@ function routes(o: {claude?: string | Error; available?: boolean; gemini?: strin
   const logged: Entry[] = [];
   const route = {
     available: () => o.available !== false,
-    ask: async (prompt: {text: string}, task: string) => {
-      asked.push(`claude-code ${task}: ${prompt.text}`);
-      if (o.claude instanceof Error) throw o.claude;
-      return o.claude ?? '';
-    },
+    ask: (prompt: {text: string}, task: string) =>
+      new Promise<string>((resolve) => {
+        asked.push(`claude-code ${task}: ${prompt.text}`);
+        if (o.claude instanceof Error) throw o.claude;
+        resolve(o.claude ?? '');
+      }),
   };
   const gemini =
     o.gemini === null
       ? null
-      : async (prompt: string) => {
-          asked.push(`gemini: ${prompt}`);
-          if (o.gemini instanceof Error) throw o.gemini;
-          return o.gemini ?? '{"from": "gemini"}';
-        };
+      : (prompt: string) =>
+          new Promise<string>((resolve) => {
+            asked.push(`gemini: ${prompt}`);
+            if (o.gemini instanceof Error) throw o.gemini;
+            resolve(o.gemini ?? '{"from": "gemini"}');
+          });
   const asker = textAsker({
     task: 'size-recipe',
     claude: {route, on: o.on !== false},

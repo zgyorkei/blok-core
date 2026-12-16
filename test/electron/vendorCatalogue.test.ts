@@ -12,8 +12,8 @@ import {createRequire} from 'node:module';
 import {afterAll, describe, expect, it} from 'vitest';
 
 const require = createRequire(import.meta.url);
-const catalogue = require('../../electron/vendors/catalogue.cjs');
-const {zipSync, strToU8} = require('fflate');
+const catalogue = require('../../electron/vendors/catalogue.cjs') as typeof import('../../electron/vendors/catalogue.cjs');
+const {zipSync, strToU8} = require('fflate') as typeof import('fflate');
 
 /** PDF.js is the app's to install (an optional peer of blok-core); where it is not, the PDF reader is not tried. */
 const hasPdfJs = (() => {
