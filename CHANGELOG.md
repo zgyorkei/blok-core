@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.4.3
+
+Electron 45 (AICP.SPLIT.AUDIT): the Electron 33 an app ran on had high and
+moderate advisories (npm audit), the last of them fixed in 39.8.1; 45 is the
+supported line now.
+
+- The `electron` peer is `^45.7.0` (was `^33.3.1`). An app raises its own
+  `electron` with it.
+- `ai:copyImage` puts the render on the clipboard as a W3C-style item
+  (`clipboard.write` with one `ClipboardItem` of `image/png`): Electron 44 took
+  `clipboard.writeImage` away. A data URL that is not a PNG, or does not read
+  as a picture, is still refused, and nothing is written.
+- `diagnostics.watchWindow` reads a page's console message from the one
+  details object Electron 35 passes (`level` is a word now, `'error'` for an
+  error); the old positional arguments are deprecated.
+- The specs' fake Electron (`test/electron/fakeElectron.cjs`) has the new
+  clipboard (`write`, `writeText`, both promises) and `ClipboardItem`;
+  `test/electron/electron45.test.ts` covers the two changes above.
+- Checked against Electron 34 to 45's breaking changes and found unchanged:
+  the shell's `app://` protocol handler, the sandboxed preload (it uses only
+  `contextBridge` and `ipcRenderer`, none of the Buffer, timers or url shims
+  45 took away), window opening (all denied; https goes to the browser),
+  `net.fetch`, `session.fetch`, `nativeImage`, the MCP server, and the
+  scraper (Playwright with Edge or Chrome over a pipe, not Electron windows).
+- Since Electron 43 a file dialog with no `defaultPath` starts in Downloads,
+  not in the folder last used; Electron 44 has no 32-bit Windows build, and
+  since 42 the `electron` package fetches its binary on first run, not when
+  it installs.
+
 ## 0.4.2
 
 0.4.1 broke the type check of an app that fills in `ProjectParts`

@@ -146,10 +146,11 @@ let pageErrors = 0;
 /** The window's errors and crashes, logged. */
 function watchWindow(win) {
   const contents = win.webContents;
-  contents.on('console-message', (_event, level, message, line, source) => {
-    if (level < 3 || pageErrors >= MAX_PAGE_ERRORS) return;
+  // Since Electron 35 the message comes as one details object, its level a word.
+  contents.on('console-message', (details) => {
+    if (details?.level !== 'error' || pageErrors >= MAX_PAGE_ERRORS) return;
     pageErrors++;
-    log('window', {event: 'error', message, at: `${path.basename(String(source ?? ''))}:${line}`});
+    log('window', {event: 'error', message: details.message, at: `${path.basename(String(details.sourceId ?? ''))}:${details.lineNumber}`});
   });
   contents.on('render-process-gone', (_event, details) => log('window', {event: 'gone', reason: details?.reason, exitCode: details?.exitCode}));
   win.on('unresponsive', () => log('window', {event: 'unresponsive'}));

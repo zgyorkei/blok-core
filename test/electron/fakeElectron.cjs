@@ -35,7 +35,10 @@ function standard() {
       quit: noop,
     },
     BrowserWindow: Object.assign(function BrowserWindow() {}, {getAllWindows: () => [], fromWebContents: () => null}),
-    clipboard: {writeImage: noop, writeText: noop},
+    clipboard: {write: async () => {}, writeText: async () => {}},
+    ClipboardItem: class ClipboardItem {
+      constructor(items) { this.types = Object.keys(items ?? {}); }
+    },
     contextBridge: {exposeInMainWorld: noop},
     dialog: {showOpenDialog: async () => ({canceled: true, filePaths: []}), showSaveDialog: async () => ({canceled: true}), showMessageBox: async () => ({response: 0})},
     ipcMain: {handle: noop, on: noop, removeHandler: noop},

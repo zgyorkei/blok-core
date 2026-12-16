@@ -51,13 +51,15 @@ module.exports = {
 
     // The 3D render a prompt is written for, as a picture on the clipboard: the
     // renderer's own clipboard takes text only, not without focus and a permission.
-    ctx.handle('ai:copyImage', (_event, dataUrl) => {
-      const {clipboard, nativeImage} = require('electron');
+    ctx.handle('ai:copyImage', async (_event, dataUrl) => {
+      const {clipboard, ClipboardItem, nativeImage} = require('electron');
       // From the PNG's bytes: a reference sheet's data URL is megabytes long.
       const png = typeof dataUrl === 'string' && /^data:image\/png;base64,/.test(dataUrl) ? Buffer.from(dataUrl.slice(dataUrl.indexOf(',') + 1), 'base64') : null;
+      // Read as a picture first, so only a real PNG reaches the clipboard.
       const image = png ? nativeImage.createFromBuffer(png) : null;
       if (!image || image.isEmpty()) return false;
-      clipboard.writeImage(image);
+      // Electron 44 took writeImage away: the clipboard takes W3C-style items now.
+      await clipboard.write([new ClipboardItem({'image/png': new Blob([png], {type: 'image/png'})})]);
       return true;
     });
 
