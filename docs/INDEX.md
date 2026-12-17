@@ -7,7 +7,8 @@ with the orchestrator, `aao docs find <words>`, then `aao docs get <id>#<section
 
 ## Live documents
 
-- [CHANGELOG.md](../CHANGELOG.md) (4.2k): An app can fix the kind of project (BLOKCORE.ITEMMODE-SWITCH).
+- [CHANGELOG.md](../CHANGELOG.md) (4.5k): RS Bútor (rs.hu) is a store items are added from (BLOK.STORES.HU-FURNITURE.MAKE, released by BLOK.STORES.HU-FURNITURE.CORE-RELEASE).
+  - [0.5.1](../CHANGELOG.md#051) 310
   - [0.5.0](../CHANGELOG.md#050) 430
   - [0.4.3](../CHANGELOG.md#043) 420
   - [0.4.2](../CHANGELOG.md#042) 100

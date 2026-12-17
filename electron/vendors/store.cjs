@@ -14,7 +14,8 @@
  *
  * A website may be link only (`linkOnly`, why): it is never searched, and
  * its products are added by their link. DIEGO is, as its robots.txt forbids
- * its search pages to every robot (BLOK.STORES.HU-FURNITURE.MAKE).
+ * its search pages to every robot, and so is RS Bútor, whose search and lists
+ * are drawn by script with no address of their own (BLOK.STORES.HU-FURNITURE.MAKE).
  *
  * A shop added to the presets later reaches a list made before it once: the
  * list keeps which presets it was offered (`offered`), so one removed by
@@ -37,6 +38,10 @@ const PRESETS = [
   // Flooring, carpets, curtains, wallpaper and some furniture; its pages are read for name, price, photo and size
   // (scraper/shops.cjs), its search never (robots.txt disallows /catalogsearch/, /luigisbox/, /plpsearch/, /*?q=).
   {name: 'DIEGO', url: 'https://www.diego.hu/', search: null, product: null, linkOnly: 'its robots.txt forbids its search pages to every robot', modes: ['domestic']},
+  // Furniture and kitchens; its pages are read for name, price, photo and size (scraper/shops.cjs). Its search box asks
+  // the shop's data service from the page's script and its lists are drawn the same way: no search address, no
+  // product link on a list page the collector renders, so nothing to search.
+  {name: 'RS Bútor', url: 'https://www.rs.hu/', search: null, product: null, linkOnly: 'its search and lists are drawn by script, with no address of their own', modes: ['domestic']},
 ];
 
 /** The presets a vendor list made before `offered` was kept had been given. */

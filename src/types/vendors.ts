@@ -30,7 +30,10 @@ export interface Vendor {
   vatRate: number;
   /** One of the shops the app already knows. */
   preset?: boolean;
-  /** Never searched, and why (DIEGO: its robots.txt forbids its search pages); its products are added by their link. */
+  /**
+   * Never searched, and why (DIEGO: its robots.txt forbids its search pages; RS Bútor: its search and lists are drawn by
+   * script, with no address of their own); its products are added by their link.
+   */
   linkOnly?: string | null;
   catalogue: {format: 'csv' | 'xlsx' | 'bmecat' | 'pdf'; file: string; rows: number; importedAt: string; columns: Record<string, string> | null; warnings: string[]} | null;
 }

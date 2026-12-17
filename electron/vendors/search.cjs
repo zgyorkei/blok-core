@@ -131,7 +131,8 @@ async function findProduct(query, vendors, deps, basis = 'net') {
           progress('done', `${offers.length} in the catalogue`);
           return {id: vendor.id, name: vendor.name, kind: vendor.kind, status: 'done', error: null, looked: deps.catalogueRows(vendor.id).length, offers};
         }
-        // Never searched (DIEGO: its robots.txt forbids its search pages): its products are added by their link.
+        // Never searched (DIEGO: its robots.txt forbids its search pages; RS Bútor: its search has no address): its
+        // products are added by their link.
         if (vendor.linkOnly) {
           const note = `${vendor.name} is not searched: ${vendor.linkOnly}. Add its products by pasting their link.`;
           progress('link-only', note);
