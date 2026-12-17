@@ -18,10 +18,16 @@ const crypto = require('node:crypto');
 const {mkdir, writeFile} = require('node:fs/promises');
 const path = require('node:path');
 
-const {withPage, close, getChannel} = require('./browser.cjs');
+const {withPage, close, getChannel, letUserPass, PASS_TIMEOUT_MS} = require('./browser.cjs');
 const {extractProduct} = require('./extract.cjs');
 const {sizesFromShop, wantsSizes} = require('./shopSizes.cjs');
-const {shopFor, applyShopReading, isBotCheck, botCheckMessage, isSiteDown, siteDownMessage} = require('./shops.cjs');
+const {shopFor, applyShopReading, isBotCheck, botCheckMessage, botCheckNotPassedMessage, isSiteDown, siteDownMessage} = require('./shops.cjs');
+
+/** What a page shows: its title and the start of its text. */
+const readShown = (page) => page.evaluate(() => ({title: document.title || '', text: (document.body?.innerText || '').slice(0, 4000)}));
+
+/** Whether a page put on screen for its bot check still shows it: the check itself, or nothing drawn yet. */
+const stillChecking = (shown) => !String(shown?.text ?? '').trim() || isBotCheck(shown);
 
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
 
@@ -57,22 +63,34 @@ async function downloadImage(page, imageUrl) {
 
 /**
  * @param {string} url product page to read
- * @param {{userDataDir: string, mediaDir: string, headless?: boolean, skipImage?: boolean,
+ * @param {{userDataDir: string, mediaDir: string, headless?: boolean, skipImage?: boolean, showBotCheck?: boolean,
  *   sizes?: {file: string, apiKey: string | null, claude?: object | null, aiLog?: Function} | null}} options
  *   `sizes`, where a product's size the page's own data does not give is to be read with the shop's
  *   learnt recipe (shopSizes.cjs), learnt now if it has none and an AI can be asked: Claude Code's
- *   sign-in (`claude`) first, then Gemini with `apiKey`
+ *   sign-in (`claude`) first, then Gemini with `apiKey`. `showBotCheck`, where the user asked for this
+ *   page just now (pasted its link): a bot check of a shop whose check the user passes himself is put
+ *   on screen for him to pass, rather than said and given up on
  * @returns {Promise<object>} the collected record
  */
 async function fetchItem(url, options) {
-  const {userDataDir, mediaDir, headless = false, skipImage = false, sizes = null} = options;
+  const {userDataDir, mediaDir, headless = false, skipImage = false, showBotCheck = false, sizes = null} = options;
 
   const collected = await withPage(
     url,
     async (page) => {
-      // A bot check (Cloudflare's "Just a moment...") is no product page: said plainly, never read as one.
-      const shown = await page.evaluate(() => ({title: document.title || '', text: (document.body?.innerText || '').slice(0, 4000)})).catch(() => null);
-      if (shown && isBotCheck(shown)) throw new Error(botCheckMessage(page.url() || url));
+      // A bot check (Cloudflare's "Just a moment...") is no product page: said plainly, never read as one. Where the
+      // user pasted the link (`showBotCheck`) and the shop's check is one he passes himself (shops.cjs, the XXXLutz
+      // group's), its window is put on screen for him to pass it, and the page read once he has.
+      let shown = await readShown(page).catch(() => null);
+      if (shown && isBotCheck(shown)) {
+        const shop = shopFor(page.url() || url);
+        const offer = showBotCheck && !headless && shop?.botCheck === 'user';
+        const outcome = offer ? await letUserPass(page, async (open) => stillChecking(await readShown(open))) : null;
+        if (!outcome?.passed) {
+          throw new Error(outcome?.shown ? botCheckNotPassedMessage(page.isClosed() ? url : page.url() || url, PASS_TIMEOUT_MS / 60_000) : botCheckMessage(page.url() || url));
+        }
+        shown = await readShown(page).catch(() => null);
+      }
       // Nor is the shop's own "the site is being updated" notice (RS Bútor's, while it updates).
       if (shown && isSiteDown(shown)) throw new Error(siteDownMessage(page.url() || url));
 

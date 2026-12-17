@@ -15,7 +15,9 @@
  * A website may be link only (`linkOnly`, why): it is never searched, and
  * its products are added by their link. DIEGO is, as its robots.txt forbids
  * its search pages to every robot, and so is RS Bútor, whose search and lists
- * are drawn by script with no address of their own (BLOK.STORES.HU-FURNITURE.MAKE).
+ * are drawn by script with no address of their own (BLOK.STORES.HU-FURNITURE.MAKE),
+ * and so are XXXLutz, Mömax and Möbelix, whose robots.txt forbids their search
+ * (/s/) to every robot (BLOK.STORES.HU-FURNITURE.XXXL-GROUP).
  *
  * A shop added to the presets later reaches a list made before it once: the
  * list keeps which presets it was offered (`offered`), so one removed by
@@ -28,6 +30,9 @@
 const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
+
+/** Why the XXXLutz group's shops are link only. */
+const XXXL_LINK_ONLY = 'its robots.txt forbids its search pages to every robot';
 
 /** The shops the app already knows how to search: their results address and their product pages' shape. */
 const PRESETS = [
@@ -42,6 +47,11 @@ const PRESETS = [
   // the shop's data service from the page's script and its lists are drawn the same way: no search address, no
   // product link on a list page the collector renders, so nothing to search.
   {name: 'RS Bútor', url: 'https://www.rs.hu/', search: null, product: null, linkOnly: 'its search and lists are drawn by script, with no address of their own', modes: ['domestic']},
+  // The XXXLutz group's three shops, one platform: their product pages (/p/) are read for name, price, photo and size
+  // (scraper/shops.cjs), their search never (each robots.txt disallows /s/, the search, to every robot).
+  {name: 'XXXLutz', url: 'https://www.xxxlutz.hu/', search: null, product: null, linkOnly: XXXL_LINK_ONLY, modes: ['domestic']},
+  {name: 'Mömax', url: 'https://www.moemax.hu/', search: null, product: null, linkOnly: XXXL_LINK_ONLY, modes: ['domestic']},
+  {name: 'Möbelix', url: 'https://www.moebelix.hu/', search: null, product: null, linkOnly: XXXL_LINK_ONLY, modes: ['domestic']},
 ];
 
 /** The presets a vendor list made before `offered` was kept had been given. */

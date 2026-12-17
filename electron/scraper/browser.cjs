@@ -21,6 +21,12 @@
  * furnishing a room with, not a crawler: requests to a shop are queued one at a
  * time and spaced at least four seconds apart; different shops' pages may load
  * side by side, as the pot finder's searches across shops do.
+ *
+ * Where a shop puts a bot check before the page the user pasted, and the shop
+ * is one whose check the user passes himself (shops.cjs, the XXXLutz group),
+ * the parked window is brought on screen with the check in it, the user
+ * passes it, and the window is parked again (letUserPass). Nothing here
+ * touches the check, and no check-solving service is used.
  */
 
 'use strict';
@@ -34,6 +40,11 @@ const CHANNELS = ['msedge', 'chrome', 'chrome-beta', 'msedge-beta'];
 const MIN_HOST_INTERVAL_MS = 4000;
 const IDLE_SHUTDOWN_MS = 120_000;
 const NAVIGATION_TIMEOUT_MS = 45_000;
+/** How long a bot check put on screen waits for the user to pass it, and how often it looks. */
+const PASS_TIMEOUT_MS = 180_000;
+const PASS_POLL_MS = 1500;
+/** Where a parked window sits: off every screen. */
+const PARKED = {left: -32000, top: -32000};
 
 const LAUNCH_ARGS = [
   // Chromium advertises that it is under automation control unless this is
@@ -52,6 +63,9 @@ const LAUNCH_ARGS = [
 const state = {
   context: null,
   channel: null,
+  /** How the running browser was started: headless (no window to show), or headed with its window parked off-screen. */
+  headless: false,
+  parked: false,
   launching: null,
   idleTimer: null,
   /** Each shop's requests, one after another: one page at a time per host, the hosts side by side. */
@@ -127,6 +141,8 @@ async function getContext(options) {
     const {context, channel} = await launch(options);
     state.context = context;
     state.channel = channel;
+    state.headless = options.headless === true;
+    state.parked = !options.headless && !options.visible;
 
     context.on('close', () => {
       state.context = null;
@@ -223,6 +239,96 @@ async function dismissConsent(page) {
 }
 
 /**
+ * Moves the window that holds `page` to `bounds`, through the page's own DevTools session over the pipe Playwright
+ * started the browser with (no debugging port is opened).
+ */
+async function placeWindow(page, bounds) {
+  const session = await page.context().newCDPSession(page);
+  try {
+    const {windowId} = await session.send('Browser.getWindowForTarget');
+    await session.send('Browser.setWindowBounds', {windowId, bounds: {windowState: 'normal'}});
+    await session.send('Browser.setWindowBounds', {windowId, bounds});
+  } finally {
+    await session.detach().catch(() => {});
+  }
+}
+
+/** Brings the window that holds `page` onto the screen it would be nearest, in front, sized to show the page. */
+async function showWindow(page) {
+  const screen = await page
+    .evaluate(() => ({left: window.screen.availLeft ?? 0, top: window.screen.availTop ?? 0, width: window.screen.availWidth, height: window.screen.availHeight}))
+    .catch(() => null);
+  const area = screen && screen.width > 0 && screen.height > 0 ? screen : {left: 0, top: 0, width: 1536, height: 864};
+  await placeWindow(page, {
+    left: Math.round(area.left + 40),
+    top: Math.round(area.top + 20),
+    width: Math.round(Math.min(1480, area.width - 80)),
+    height: Math.round(Math.min(1000, area.height - 40)),
+  });
+  await page.bringToFront();
+}
+
+/** Puts the window that holds `page` back off-screen, where the browser was started parked. */
+async function parkWindow(page) {
+  if (!state.parked || page.isClosed()) return;
+  await placeWindow(page, PARKED);
+}
+
+/**
+ * Waits until `isBlocked` answers false twice running (the page past its check and drawn), looking every `pollMs`;
+ * true then, false once `timeoutMs` has gone by or `gone` says the page was closed. A look that fails (the page
+ * between two addresses) counts as still blocked.
+ *
+ * @param {{isBlocked: () => Promise<boolean>, gone?: () => boolean, sleep?: (ms: number) => Promise<void>, now?: () => number, timeoutMs?: number, pollMs?: number}} options
+ */
+async function waitForPass({isBlocked, gone = () => false, sleep: wait = sleep, now = Date.now, timeoutMs = PASS_TIMEOUT_MS, pollMs = PASS_POLL_MS}) {
+  const until = now() + timeoutMs;
+  let clear = 0;
+  while (now() < until) {
+    await wait(pollMs);
+    if (gone()) return false;
+    let blocked = true;
+    try {
+      blocked = await isBlocked();
+    } catch {
+      blocked = true;
+    }
+    clear = blocked ? 0 : clear + 1;
+    if (clear >= 2) return true;
+  }
+  return false;
+}
+
+/**
+ * Puts a page that shows a bot check on screen for the user to pass himself, waits until it is passed, lets the page
+ * it leads to draw, and parks the window again. Nothing on the check is touched here. `shown` is false where the
+ * browser runs headless, so there is no window to show.
+ *
+ * @param {import('playwright-core').Page} page
+ * @param {(page: import('playwright-core').Page) => Promise<boolean>} isBlocked whether the page still shows the check
+ * @returns {Promise<{shown: boolean, passed: boolean}>}
+ */
+async function letUserPass(page, isBlocked, {timeoutMs = PASS_TIMEOUT_MS} = {}) {
+  if (state.headless) return {shown: false, passed: false};
+  try {
+    try {
+      await showWindow(page);
+    } catch {
+      // No window could be put up (the page closed, or the browser would not move it): as with no window at all.
+      return {shown: false, passed: false};
+    }
+    const passed = await waitForPass({isBlocked: () => isBlocked(page), gone: () => page.isClosed(), timeoutMs});
+    if (passed) {
+      await dismissConsent(page);
+      await settle(page);
+    }
+    return {shown: true, passed};
+  } finally {
+    await parkWindow(page).catch(() => {});
+  }
+}
+
+/**
  * Runs `work` against a loaded page, serialised behind every other request to
  * the same host: one page at a time per shop, spaced as throttleHost spaces
  * them, while pages of other shops load beside it.
@@ -295,4 +401,4 @@ async function close() {
   if (context) await context.close().catch(() => {});
 }
 
-module.exports = {withPage, close, getChannel: () => state.channel};
+module.exports = {withPage, close, letUserPass, waitForPass, PASS_TIMEOUT_MS, getChannel: () => state.channel};

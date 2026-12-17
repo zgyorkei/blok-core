@@ -20,6 +20,42 @@ RS Bútor (rs.hu) is a store items are added from (BLOK.STORES.HU-FURNITURE.MAKE
   own. A vendor list made before it gets it once.
 - `test/electron/shopRs.test.ts`, on four saved and trimmed product pages.
 
+XXXLutz (xxxlutz.hu), Mömax (moemax.hu) and Möbelix (moebelix.hu), one
+platform, are stores items are added from, and their bot check is put on
+screen for the user to pass himself (BLOK.STORES.HU-FURNITURE.XXXL-GROUP).
+
+- `electron/scraper/shops.cjs`: `XXXLUTZ`, `MOMAX` and `MOBELIX`, one reader
+  for the group. It gives the page's heading as the name (a group's JSON-LD
+  may name it "undefined ..."), the price shown for the page's own product
+  (never the struck-through one), and the whole piece's size from the size
+  line of its "Általános leírás", "Általános jellemzők" or "Méret" section
+  ("szélesség/magasság/mélység: 188,8/86,5/44 cm"; Mömax's "hosszúság/
+  szélesség/magasság" gives the length as the depth), else a corner sofa's
+  "sarokméret" (the longer side as the width), else a size line elsewhere on
+  the page that names two measures or more, else the width, height and depth
+  its JSON-LD gives the page's own variant. A part's size ("ülés szélessége")
+  and a package's ("Csomag 1: ...") are never read. `xxxlSizeLine` reads one
+  line. `applyShopReading` puts a shop's name over the ladder's, and a sale
+  price over any. Each reader may say `botCheck: 'user'`.
+- `botCheckNotPassedMessage`: what is said when the check put on screen was
+  not passed within its time, or its window was closed.
+- `electron/scraper/browser.cjs`: `letUserPass` brings the collector's parked
+  window on screen over a page that shows a bot check, waits up to three
+  minutes (`PASS_TIMEOUT_MS`) until the page has been clear twice running
+  (`waitForPass`), and parks the window again. Nothing on the check is
+  touched; a headless collector has no window, so it says the bot check as
+  before.
+- `electron/scraper/index.cjs`: `fetchItem` takes `showBotCheck`; with it, a
+  bot check from a shop whose reader says `botCheck: 'user'` is put on screen
+  rather than failed, and the page is read once it is passed.
+- `electron/modules/items.cjs`, `src/types/bridge.ts`: `items.collect` passes
+  `showBotCheck` on (never on a size refresh). The items panel's paste-add and
+  the flooring card ask for it.
+- `electron/vendors/store.cjs`: the three among the presets, for a home, link
+  only: each one's robots.txt forbids its search pages (`/s/`) to every robot.
+  A vendor list made before them gets them once.
+- `test/electron/shopXxxl.test.ts`, on six saved and trimmed product pages.
+
 ## 0.4.2
 
 0.4.1 broke the type check of an app that fills in `ProjectParts`

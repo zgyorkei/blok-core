@@ -56,7 +56,7 @@ export const RoomFlooringCard: React.FC<RoomFlooringCardProps> = ({room, floorin
     setBusy(true);
     setError(null);
     try {
-      const collected = await bridge.collect(target);
+      const collected = await bridge.collect(target, {showBotCheck: true});
       flooring.setFromCollected(room.id, collected);
       setUrl('');
       setEditing(false);

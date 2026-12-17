@@ -249,10 +249,10 @@ describe('DIEGO among the vendors', () => {
     const old = PRESETS.filter((preset: {name: string}) => FIRST_PRESETS.includes(preset.name)).map((preset: {name: string; url: string}) => ({id: `${preset.name.toLowerCase()}-domestic`, name: preset.name, kind: 'website', mode: 'domestic', url: preset.url}));
     fs.writeFileSync(path.join(dir, 'vendors.json'), JSON.stringify({version: 1, vendors: old}));
     const store = createVendorStore(dir);
-    // RS Bútor, listed after it, reaches the list too (shopRs.test.ts)
-    expect(store.list('domestic').map((vendor: {name: string}) => vendor.name)).toEqual([...FIRST_PRESETS, 'DIEGO', 'RS Bútor']);
+    // RS Bútor and the XXXLutz group, listed after it, reach the list too (shopRs.test.ts, shopXxxl.test.ts)
+    expect(store.list('domestic').map((vendor: {name: string}) => vendor.name)).toEqual([...FIRST_PRESETS, 'DIEGO', 'RS Bútor', 'XXXLutz', 'Mömax', 'Möbelix']);
     store.remove('diego-domestic');
-    expect(createVendorStore(dir).list('domestic').map((vendor: {name: string}) => vendor.name)).toEqual([...FIRST_PRESETS, 'RS Bútor']);
+    expect(createVendorStore(dir).list('domestic').map((vendor: {name: string}) => vendor.name)).toEqual([...FIRST_PRESETS, 'RS Bútor', 'XXXLutz', 'Mömax', 'Möbelix']);
     const kept = JSON.parse(fs.readFileSync(path.join(dir, 'vendors.json'), 'utf8')) as {offered: string[]};
     expect(kept.offered).toEqual(PRESETS.map((preset: {name: string}) => preset.name));
   });
@@ -261,8 +261,8 @@ describe('DIEGO among the vendors', () => {
     const dir = folder();
     fs.mkdirSync(dir, {recursive: true});
     fs.writeFileSync(path.join(dir, 'vendors.json'), JSON.stringify({version: 1, vendors: [{id: 'diego-abc', name: 'Diego', kind: 'website', mode: 'domestic', url: 'https://diego.hu/'}]}));
-    // RS Bútor, at another address, is added beside it
-    expect(createVendorStore(dir).list('domestic').map((vendor: {id: string}) => vendor.id)).toEqual(['diego-abc', 'rs-butor-domestic']);
+    // RS Bútor and the XXXLutz group's shops, at other addresses, are added beside it
+    expect(createVendorStore(dir).list('domestic').map((vendor: {id: string}) => vendor.id)).toEqual(['diego-abc', 'rs-butor-domestic', 'xxxlutz-domestic', 'momax-domestic', 'mobelix-domestic']);
   });
 
   it('is never searched: the finder says to add its products by their link', async () => {
