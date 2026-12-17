@@ -36,10 +36,13 @@ try {
 /**
  * Recipes the app comes with, for a shop whose pages are known (BLOK.STORES.HU-FURNITURE.MAKE): used until the
  * shop has one of its own in the store, so no AI is asked for it. DIEGO gives its size in one row of its
- * Tulajdonságok table ("Méret / Kiszerelés: 54 x 46 x 80 cm/doboz"); shops.cjs reads the same row first.
+ * Tulajdonságok table ("Méret / Kiszerelés: 54 x 46 x 80 cm/doboz"); shops.cjs reads the same row first. RS Bútor
+ * gives it in the first column under its line, "Méretek", one named measure a row ("Szélesség: 160 cm"); shops.cjs
+ * reads the same rows first, and its "Méret:" line, which is written wide × high × deep, is left to it.
  */
 const BUNDLED = {
   'diego.hu': {recipe: {version: 1, unit: 'cm', sizeSelector: '#product-attribute-specs-table td[data-th="Méret / Kiszerelés"]'}, bundled: true},
+  'rs.hu': {recipe: {version: 1, unit: 'cm', sizeSelector: '.grid-2-2 > div:first-child > .heavy + div'}, bundled: true},
 };
 
 /** A recipe that has failed this many pages in a row is learnt again. */

@@ -1,5 +1,25 @@
 # Changelog
 
+## Unreleased
+
+RS Bútor (rs.hu) is a store items are added from (BLOK.STORES.HU-FURNITURE.MAKE).
+
+- `electron/scraper/shops.cjs`: `RS`, its product page's reader. Name and
+  photo come from its og tags through the general ladder; the reader adds the
+  sale price in large type (never the struck-through one) and the size of its
+  "Méretek" rows, each measure named ("Szélesség: 160 cm"; a bed's
+  "Hosszúság" beside a width is its depth), else its "Méret:" line, which the
+  shop writes wide × high × deep. Both stand over a size the ladder parsed.
+  `applyShopReading` puts a shop's price where the ladder found none or only
+  guessed one off the layout.
+- `isSiteDown` and `siteDownMessage`: a shop's own "the site is being updated"
+  page in place of the product is said plainly, as a bot check is.
+- `electron/scraper/shopSizes.cjs`: a bundled size recipe for `rs.hu`.
+- `electron/vendors/store.cjs`: RS Bútor among the presets, for a home, link
+  only: its search and lists are drawn by script, with no address of their
+  own. A vendor list made before it gets it once.
+- `test/electron/shopRs.test.ts`, on four saved and trimmed product pages.
+
 ## 0.4.2
 
 0.4.1 broke the type check of an app that fills in `ProjectParts`

@@ -21,7 +21,7 @@ const path = require('node:path');
 const {withPage, close, getChannel} = require('./browser.cjs');
 const {extractProduct} = require('./extract.cjs');
 const {sizesFromShop, wantsSizes} = require('./shopSizes.cjs');
-const {shopFor, applyShopReading, isBotCheck, botCheckMessage} = require('./shops.cjs');
+const {shopFor, applyShopReading, isBotCheck, botCheckMessage, isSiteDown, siteDownMessage} = require('./shops.cjs');
 
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
 
@@ -73,10 +73,12 @@ async function fetchItem(url, options) {
       // A bot check (Cloudflare's "Just a moment...") is no product page: said plainly, never read as one.
       const shown = await page.evaluate(() => ({title: document.title || '', text: (document.body?.innerText || '').slice(0, 4000)})).catch(() => null);
       if (shown && isBotCheck(shown)) throw new Error(botCheckMessage(page.url() || url));
+      // Nor is the shop's own "the site is being updated" notice (RS Bútor's, while it updates).
+      if (shown && isSiteDown(shown)) throw new Error(siteDownMessage(page.url() || url));
 
       const product = await extractProduct(page, url);
 
-      // A shop with a reader of its own (shops.cjs): what its page says beyond the general ladder, its size row.
+      // A shop with a reader of its own (shops.cjs): what its page says beyond the general ladder, its size and price.
       const shop = shopFor(page.url() || url);
       if (shop) applyShopReading(product, shop.read(await page.content()));
 
