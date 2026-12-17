@@ -4,6 +4,7 @@
  */
 
 import {Factory, Home} from 'lucide-react';
+import {choosesItemMode} from '../../app/itemModes';
 import {ItemMode} from '../../types/items';
 
 /** The two kinds of project, and what each offers. */
@@ -25,9 +26,11 @@ interface ItemModeSwitchProps {
 /**
  * Domestic or industrial: which item lists and functions a project has. Chosen
  * on the project list, when a project is made or on its card, and fixed while
- * it is open.
+ * it is open. An app whose identity offers one kind only (`itemModes`) has
+ * nothing to choose: the switch is left out.
  */
 export function ItemModeSwitch({value, onChange, disabled = false, label = 'Project type'}: ItemModeSwitchProps) {
+  if (!choosesItemMode()) return null;
   return (
     <div role="radiogroup" aria-label={label} className="inline-flex items-center p-0.5 bg-slate-950 border border-slate-800 rounded-lg text-[11px] font-medium">
       {ITEM_MODES.map(({mode, label: name, Icon, hint}) => (

@@ -19,6 +19,7 @@ import {
   ProjectContent,
   ProjectDocument,
 } from '../types/project';
+import {startingItemMode} from '../app/itemModes';
 import {defaultCeilings} from '../data/ceilings';
 import {DEFAULT_SURROUNDINGS} from '../data/environments';
 import {newParts, pickParts} from './parts';
@@ -121,6 +122,8 @@ function update(id: string, patch: Partial<Pick<ProjectDocument, 'name'> & Proje
 function create(input: CreateProjectInput): ProjectDocument {
   const now = new Date().toISOString();
   const {floorplan, plan} = withPlan(input);
+  // Domestic when nothing says; the one kind an app offers, when it offers one.
+  const itemMode = input.content?.itemMode ?? startingItemMode();
   const document: ProjectDocument = {
     format: PROJECT_FORMAT,
     version: PROJECT_VERSION,
@@ -131,14 +134,14 @@ function create(input: CreateProjectInput): ProjectDocument {
     floorplan,
     plan,
     items: input.content?.items ?? [],
-    itemMode: input.content?.itemMode ?? 'domestic',
+    itemMode,
     flooring: input.content?.flooring ?? {},
     balustrade: input.content?.balustrade ?? DEFAULT_BALUSTRADE,
     surroundings: input.content?.surroundings ?? DEFAULT_SURROUNDINGS,
     ceilings: input.content?.ceilings ?? defaultCeilings(plan),
     guides: input.content?.guides ?? [],
     editedWalls: input.content?.editedWalls ?? null,
-    vendorChoice: input.content?.vendorChoice ?? {ids: null, basis: (input.content?.itemMode ?? 'domestic') === 'industrial' ? 'net' : 'gross'},
+    vendorChoice: input.content?.vendorChoice ?? {ids: null, basis: itemMode === 'industrial' ? 'net' : 'gross'},
     ...newParts(input.content),
     ...(input.migratedFrom ? {migratedFrom: input.migratedFrom} : {}),
   };

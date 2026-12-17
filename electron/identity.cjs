@@ -23,6 +23,9 @@
  *               by default the name in capitals, letters and digits only
  *   legacy      {folders, envPrefixes}: the data folders and setting prefixes it had under
  *               earlier names, newest first, moved in from and still read
+ *   itemModes   the kinds of project the app offers, ['industrial'], ['domestic'] or both: the page
+ *               leaves out the Domestic or Industrial switch when only one is named (the main
+ *               process does not read it, but fails here on a list the page would refuse)
  */
 
 'use strict';
@@ -30,6 +33,7 @@
 let identity = null;
 
 const REQUIRED = ['name', 'appId', 'dataFolder', 'title', 'mcpName'];
+const ITEM_MODES = ['domestic', 'industrial'];
 
 /** Registers the app's identity; a second registration replaces the first. */
 function registerAppIdentity(app) {
@@ -38,6 +42,9 @@ function registerAppIdentity(app) {
     if (typeof app[key] !== 'string' || !app[key].trim()) throw new TypeError(`An app identity needs its ${key}.`);
   }
   if (/[\\/]/.test(app.dataFolder)) throw new TypeError('An app identity\'s dataFolder is a folder name, not a path.');
+  if (app.itemModes !== undefined && (!Array.isArray(app.itemModes) || app.itemModes.length === 0 || app.itemModes.some((mode) => !ITEM_MODES.includes(mode)))) {
+    throw new TypeError(`An app identity's itemModes lists 'domestic', 'industrial' or both, not ${JSON.stringify(app.itemModes)}.`);
+  }
   identity = Object.freeze({...app, legacy: Object.freeze({folders: [], envPrefixes: [], ...(app.legacy ?? {})})});
   return identity;
 }

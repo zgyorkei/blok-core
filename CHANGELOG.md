@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.5.0
+
+An app can fix the kind of project (BLOKCORE.ITEMMODE-SWITCH). An app that
+keeps one kind only (AICP, and the BLOK.AI trim) hid the Domestic or Industrial
+switch with CSS; the library leaves it out now. Nothing changes for an app that
+sets nothing. Built on 0.4.3 (Electron 45).
+
+- `AppIdentity.itemModes` (`app/identity`, and `electron/identity.json` for
+  the main process, which shares the file): `['industrial']`, `['domestic']`
+  or both. Absent is both, as before. An empty list or a kind that is neither
+  is refused when the identity is registered, on the page and in the main
+  process.
+- With one kind named: the switch is left out of the project list's empty
+  state, of a project's card (with its `project-item-mode` wrapper) and of a new
+  project from plan documents; a new project starts as that kind (the list's
+  and the plan documents' choice, the first project and the migrated one of
+  `projects/bootstrap`, a project the browser store creates with none named);
+  and the sample gallery shows that kind's samples only.
+- `app/itemModes`: `allowedItemModes`, `offersItemMode`, `fixedItemMode`,
+  `choosesItemMode` and `startingItemMode`, for an app's own views that draw a
+  choice of their own.
+- Not changed: what the stores keep. A project of the other kind, imported by
+  hand or put in the data folder, still opens as it is stored, and the
+  desktop's project store (`electron/projects.cjs`) still starts a project
+  with no kind given as domestic. An app that must guard its data keeps its
+  store wrapper for that; it no longer needs CSS for the view.
+- Specs: `src/app/itemModes.test.ts` (the options, and the switch and a card
+  rendered with each), `test/electron/identity.test.ts`.
+
 ## 0.4.3
 
 Electron 45 (AICP.SPLIT.AUDIT): the Electron 33 an app ran on had high and

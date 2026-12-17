@@ -13,6 +13,7 @@
  * here, nothing has been lost.
  */
 
+import {startingItemMode} from '../app/itemModes';
 import {reviveFlooring} from '../ui/hooks/useFlooring';
 import {reviveItems} from '../ui/hooks/useItems';
 import {Item} from '../types/items';
@@ -68,10 +69,11 @@ async function run(store: ProjectStore): Promise<void> {
   const alreadyMigrated = entries.some((entry) => entry.ok && entry.summary.migratedFrom === origin);
 
   if (hasLegacy && !alreadyMigrated) {
-    await store.create({name: migratedName(), content: {items: ontoStartingPlan(items), itemMode: 'domestic', flooring}, migratedFrom: origin});
+    // The old storage held a home's items: domestic, unless the app offers no such kind.
+    await store.create({name: migratedName(), content: {items: ontoStartingPlan(items), itemMode: startingItemMode(), flooring}, migratedFrom: origin});
   } else if (!hasLegacy && entries.length === 0) {
     // A first run with nothing to bring over still starts somewhere.
-    await store.create({name: STARTING_NAME, content: {items: [], itemMode: 'domestic', flooring: {}}});
+    await store.create({name: STARTING_NAME, content: {items: [], itemMode: startingItemMode(), flooring: {}}});
   }
 
   window.localStorage.setItem(

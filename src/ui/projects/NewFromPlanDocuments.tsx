@@ -32,6 +32,7 @@ import {basePageOf, buildRequest, floorPlanPage, needsPreparing, PageRoles, prep
 import {PreparePage} from './prepare/PreparePage';
 import {applyRevisions, ceilingKey, ceilingsFrom, changeKey, describeSheet, suggestedChoices} from '../../projects/planRevision';
 import {PlanThumbnail} from './PlanThumbnail';
+import {startingItemMode} from '../../app/itemModes';
 import {ItemModeSwitch} from './ItemModeSwitch';
 import {ItemMode, ReportRequest} from '../../types/items';
 import {ReportDialog} from '../diagnostics/ReportDialog';
@@ -76,8 +77,8 @@ export const NewFromPlanDocuments: React.FC<Props> = ({onClose, onCreated}) => {
   const [roles, setRoles] = useState<PageRoles>({});
   const [flat, setFlat] = useState<string | null>(null);
   const [name, setName] = useState('');
-  // Domestic or industrial: chosen with the name, as on the project list.
-  const [itemMode, setItemMode] = useState<ItemMode>('domestic');
+  // Domestic or industrial: chosen with the name, as on the project list; the one kind an app offers, when it offers one.
+  const [itemMode, setItemMode] = useState<ItemMode>(startingItemMode);
   const [nameTouched, setNameTouched] = useState(false);
   const [phase, setPhase] = useState<Phase>('documents');
   const [adding, setAdding] = useState(false);

@@ -163,8 +163,19 @@ registerAppIdentity({
   mcpName: 'my-planner',       // its MCP server's name
   port: 3000,                  // the page's port while developed
   tagline: 'Planner',          // optional: a line under the name
+  itemModes: ['industrial'],   // optional: the kinds of project it offers (see below)
 });
 ```
+
+The project list offers two kinds of project, domestic and industrial, with a
+Domestic or Industrial switch on the list, on a project's card and when a
+project is made from plan documents. An app of one kind names it in its
+identity's `itemModes` (`['industrial']` or `['domestic']`): the switch is left
+out in all three places, a new project starts as that kind (also the first
+project of a browser store) and the sample gallery shows only its samples.
+Naming both, or nothing, keeps the switch. The stored projects are not
+touched: an app that must also guard the data it reads (a project file of the
+other kind, imported by hand) does that in its own store, as before.
 
 The workspace (`ui/Workspace`) draws the plan, the 3D view, the items panel
 and the room inspector of an open project. What an app adds of its own to it
@@ -262,8 +273,10 @@ shell.start({appDir: path.join(__dirname, '..')});
 `app/identity`): `name`, `appId`, `dataFolder`, `icon`, `title`, `mcpName`,
 `port`, and optionally `about` (texts people read), `envPrefix` (what its
 environment settings start with: `env('USER_DATA')` reads
-`<PREFIX>_USER_DATA`) and `legacy` (`{folders, envPrefixes}` it had under
-earlier names, moved in from and still read). Register it first, before any
+`<PREFIX>_USER_DATA`), `legacy` (`{folders, envPrefixes}` it had under
+earlier names, moved in from and still read) and `itemModes` (the kinds of
+project it offers; the page reads it, this side refuses a list the page would
+refuse). Register it first, before any
 other `blok-core/electron` module is required.
 
 **The shell** (`shell.cjs`): `registerModule(module)` and

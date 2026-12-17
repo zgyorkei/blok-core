@@ -11,6 +11,7 @@
 
 import React, {useEffect, useState} from 'react';
 import {Factory, Home, Loader2, X} from 'lucide-react';
+import {offersItemMode} from '../../app/itemModes';
 import {listSamples, loadSample, projectFromSample, SampleEntry} from '../../data/samples';
 import {CreateProjectInput} from '../../projects/store';
 import {PlanThumbnail} from './PlanThumbnail';
@@ -44,7 +45,8 @@ export const SampleGallery: React.FC<SampleGalleryProps> = ({onCreate, onClose})
     }
   };
 
-  const group = (kind: 'domestic' | 'industrial') => (samples ?? []).filter((sample) => sample.kind === kind);
+  // An app that offers one kind of project offers only its samples.
+  const group = (kind: 'domestic' | 'industrial') => (samples ?? []).filter((sample) => sample.kind === kind && offersItemMode(kind));
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4" role="dialog" aria-label="Start from a sample" data-testid="sample-gallery">
