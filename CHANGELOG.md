@@ -1,5 +1,68 @@
 # Changelog
 
+## 0.6.0
+
+An app's own AI keys, typed into Settings (AICP.AI-KEYS.CORE, choice B of
+AICP.AI-KEYS). Beside Claude Code's sign-in, which stays first and goes
+through Claude Code itself, an AI call can go to Gemini, the Anthropic API,
+Azure OpenAI, GitHub Models, an OpenAI-compatible endpoint (presets for
+OpenAI, OpenRouter, Mistral and Groq) or a local Ollama, in the order Settings
+lists them, which the user can change; the Street View key sits beside them.
+A key is write-only: Settings says it is set and the last four characters of
+a saved one, never the key. The keys are kept in the app's own locked file,
+opened with a passphrase typed once per start; no OS key store is used. A
+variable set before the app starts still wins. Nothing changes for an app
+that sets nothing new: its keys' variables take its `envPrefix`, and
+`GEMINI_API_KEY` and `GOOGLE_MAPS_API_KEY` are read as before. Built on
+0.5.1.
+
+- `electron/ai/keyStore.cjs`: `keys.locked` in the data folder. scrypt
+  (N 2^15, r 8, p 1) makes the key from the passphrase, AES-256-GCM seals the
+  entries, the plain header (which entries are saved) is bound to it, and it
+  is written whole (a temporary file, then a rename). Only `node:crypto`,
+  `node:fs` and `node:path`. A wrong passphrase, a short one and a file that
+  cannot be read are each said plainly; a forgotten passphrase is got over by
+  deleting all keys.
+- `electron/ai/providers.cjs`: the services, their fields, their variables,
+  where a key is made, a note on what each does with what is sent to it, one
+  call per route and a Test per entry (one small call, its answer said, never
+  the key). A message from a service has any key in it struck out.
+- `electron/ai/keys.cjs`: `createAiKeys({envPrefix, ...})`, the variables over
+  the file over nothing, the order (kept in `ai-settings.json` with the plain
+  fields; a key only in `keys.locked`), save, delete, delete all, Test, and
+  the routes a call is given. A call that needs a key from the file while it
+  is locked asks the page once (`ai:keysWanted`); "Not now" goes on with the
+  sign-in and the variables until the app is closed.
+- The prefix is a parameter: `AppIdentity.aiEnvPrefix` (`app/identity`,
+  `electron/identity.cjs`, refused unless capitals, digits and underscores),
+  else the app's `envPrefix`. `<PREFIX>_ANTHROPIC_API_KEY`, `_GEMINI_API_KEY`,
+  `_GOOGLE_MAPS_API_KEY`, `_AZURE_OPENAI_ENDPOINT`, `_AZURE_OPENAI_DEPLOYMENT`,
+  `_AZURE_OPENAI_API_KEY`, `_GITHUB_MODELS_TOKEN`, `_AI_BASE_URL`,
+  `_AI_MODEL`, `_AI_API_KEY`, `_OLLAMA_URL`, `_OLLAMA_MODEL`.
+- `electron/ai/routes.cjs`: `textAsker` takes `routes` (the own keys' routes in
+  their order) and tries each, a skipped or failed one leaving a line in the
+  AI log; a caller that passes only `gemini` works as before. `NO_ROUTE`.
+- `electron/ai/appAi.cjs`: `keys()` and `keyRoutes(task, overrides)`;
+  `electron/ai/aiSettings.cjs` keeps the order and the plain fields;
+  `electron/ai/aiLog.cjs` strikes out one more shape of key.
+- `electron/settings.cjs` and `electron/modules/streetview.cjs` take the Gemini
+  and Street View keys from the own keys; `electron/modules/ai.cjs` answers
+  `getKeys`, `unlockKeys`, `lockKeys`, `saveKey`, `deleteKey`,
+  `deleteAllKeys`, `testKey`, `setKeyOrder`, `keysNotNow` and sends
+  `onKeysWanted`, and its room images take the Gemini key from them;
+  `electron/scraper/shopSizes.cjs` and `electron/modules/items.cjs` ask a size
+  recipe through the routes.
+- The page: `ui/projects/AiKeysSettings` (in Settings, under the sign-in:
+  Unlock or make the file, Lock now, Delete all keys, each entry with its
+  fields, Save, Test and Delete, and the order with up and down),
+  `ui/AiKeysPrompt` (the passphrase, asked by the shell, `ui/App`), the types
+  in `types/items` and `types/bridge`, and `data/aiRoutes` wording.
+- Left as they were: the vision reader (Claude Code only), and the
+  assistant's MCP server, a process of its own, which reads the variables
+  only.
+- `test/electron/aiKeys.test.ts` and `ui/projects/aiKeysView.test.ts`, with
+  made-up keys only.
+
 ## 0.5.1
 
 RS Bútor (rs.hu) is a store items are added from (BLOK.STORES.HU-FURNITURE.MAKE,

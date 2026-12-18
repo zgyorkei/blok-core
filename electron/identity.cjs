@@ -21,7 +21,9 @@
  *   port        the page's port while developed
  *   envPrefix   what its environment settings start with ('BLOKAI' reads BLOKAI_USER_DATA);
  *               by default the name in capitals, letters and digits only
- *   legacy      {folders, envPrefixes}: the data folders and setting prefixes it had under
+ *   aiEnvPrefix what the own AI keys' variables start with ('AICP' reads AICP_ANTHROPIC_API_KEY;
+ *               AICP.AI-KEYS, electron/ai/keys.cjs); by default its envPrefix
+ *   legacy     {folders, envPrefixes}: the data folders and setting prefixes it had under
  *               earlier names, newest first, moved in from and still read
  *   itemModes   the kinds of project the app offers, ['industrial'], ['domestic'] or both: the page
  *               leaves out the Domestic or Industrial switch when only one is named (the main
@@ -44,6 +46,9 @@ function registerAppIdentity(app) {
   if (/[\\/]/.test(app.dataFolder)) throw new TypeError('An app identity\'s dataFolder is a folder name, not a path.');
   if (app.itemModes !== undefined && (!Array.isArray(app.itemModes) || app.itemModes.length === 0 || app.itemModes.some((mode) => !ITEM_MODES.includes(mode)))) {
     throw new TypeError(`An app identity's itemModes lists 'domestic', 'industrial' or both, not ${JSON.stringify(app.itemModes)}.`);
+  }
+  if (app.aiEnvPrefix !== undefined && (typeof app.aiEnvPrefix !== 'string' || !/^[A-Z][A-Z0-9_]*$/.test(app.aiEnvPrefix.replace(/_+$/, '')))) {
+    throw new TypeError(`An app identity's aiEnvPrefix is in capitals, letters, digits and underscores ('AICP'), not ${JSON.stringify(app.aiEnvPrefix)}.`);
   }
   identity = Object.freeze({...app, legacy: Object.freeze({folders: [], envPrefixes: [], ...(app.legacy ?? {})})});
   return identity;

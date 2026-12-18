@@ -82,20 +82,25 @@ function wantsSizes(product) {
 
 /**
  * Who a recipe is asked of (BLOK.CLAUDE-ROUTE): Claude Code's own sign-in
- * first, where the setting allows it and it is here, then Gemini with the key
- * as before. Each route that is skipped or fails leaves a line in the AI log.
+ * first, where the setting allows it and it is here, then (AICP.AI-KEYS) the
+ * own keys' routes in the order Settings lists them, Gemini's through
+ * shop-teacher as before; without `keyRoutes`, Gemini with `apiKey`. Each route
+ * that is skipped or fails leaves a line in the AI log.
  *
  * @param {{apiKey?: string | null, claude?: {route: object | null, on: boolean} | null,
- *   aiLog?: (entry: object) => void, askGemini?: Function}} options `askGemini` stands in for
- *   shop-teacher's, for tests
+ *   keyRoutes?: ((task: string, overrides: object) => Array<object>) | null,
+ *   aiLog?: (entry: object) => void, askGemini?: Function}} options `keyRoutes`: ai/appAi.cjs's;
+ *   `askGemini` stands in for shop-teacher's, for tests
  */
 function sizeAsker(options) {
   const {textAsker} = require('../ai/routes.cjs');
   const askGemini = options.askGemini ?? gemini.askGemini;
+  const viaTeacher = (apiKey) => (prompt) => askGemini(prompt, {apiKey, accept: teacher.hasJsonObject});
   return textAsker({
     task: 'size-recipe',
     claude: options.claude ?? null,
-    gemini: options.apiKey ? (prompt) => askGemini(prompt, {apiKey: options.apiKey, accept: teacher.hasJsonObject}) : null,
+    routes: options.keyRoutes ? options.keyRoutes('size-recipe', {gemini: (prompt, values) => viaTeacher(values.apiKey)(prompt)}) : null,
+    gemini: options.apiKey ? viaTeacher(options.apiKey) : null,
     accept: teacher.hasJsonObject,
     log: options.aiLog,
   });
@@ -108,8 +113,10 @@ function sizeAsker(options) {
  *
  * @param {import('playwright-core').Page} page the product page, open
  * @param {{file: string, name: string | null, apiKey: string | null, claude?: {route: object | null, on: boolean} | null,
+ *   keyRoutes?: ((task: string, overrides: object) => Array<object>) | null,
  *   aiLog?: (entry: object) => void, log?: (message: string) => void}} options `claude`: Claude Code's route
- *   and whether the setting allows it; `apiKey`: the Gemini key, asked after it
+ *   and whether the setting allows it; `keyRoutes`: the own keys' routes after it (AICP.AI-KEYS); `apiKey`:
+ *   without them, the Gemini key
  */
 async function sizesFromShop(page, options) {
   if (!measure) return null;

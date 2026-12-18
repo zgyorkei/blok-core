@@ -273,7 +273,9 @@ shell.start({appDir: path.join(__dirname, '..')});
 `app/identity`): `name`, `appId`, `dataFolder`, `icon`, `title`, `mcpName`,
 `port`, and optionally `about` (texts people read), `envPrefix` (what its
 environment settings start with: `env('USER_DATA')` reads
-`<PREFIX>_USER_DATA`), `legacy` (`{folders, envPrefixes}` it had under
+`<PREFIX>_USER_DATA`), `aiEnvPrefix` (what its own AI keys' variables start
+with, `AICP` reads `AICP_ANTHROPIC_API_KEY`; by default its `envPrefix`),
+`legacy` (`{folders, envPrefixes}` it had under
 earlier names, moved in from and still read) and `itemModes` (the kinds of
 project it offers; the page reads it, this side refuses a list the page would
 refuse). Register it first, before any
@@ -305,6 +307,25 @@ server needs when its file is loaded.
 
 `mcp/stdio.cjs` `launch({root, name})` is what an assistant starts: the app's
 own `electron/mcp/stdio.cjs` is one line that calls it.
+
+**The AI routes and the own keys** (`ai/appAi.cjs`, `ai/keys.cjs`): an AI
+call goes to Claude Code's sign-in first (through Claude Code itself, while
+Settings has it on), then to the own keys in the order Settings lists them,
+which the user can change. The routes are Gemini, the Anthropic API, Azure
+OpenAI, GitHub Models, an OpenAI-compatible endpoint (presets for OpenAI,
+OpenRouter, Mistral and Groq) and a local Ollama; the Street View key sits
+beside them. A key is typed into Settings and never shown back: it is kept in
+`keys.locked` in the data folder, AES-256-GCM with its key made from a
+passphrase by scrypt (`node:crypto`), typed once per start, and no OS key
+store is used. A variable set before the app starts wins over a saved key:
+`<aiEnvPrefix>_ANTHROPIC_API_KEY`, `_GEMINI_API_KEY`,
+`_GOOGLE_MAPS_API_KEY`, `_AZURE_OPENAI_ENDPOINT`, `_AZURE_OPENAI_DEPLOYMENT`,
+`_AZURE_OPENAI_API_KEY`, `_GITHUB_MODELS_TOKEN`, `_AI_BASE_URL`,
+`_AI_MODEL`, `_AI_API_KEY`, `_OLLAMA_URL` and `_OLLAMA_MODEL`, with
+`GEMINI_API_KEY` and `GOOGLE_MAPS_API_KEY` still read after the prefixed ones.
+Each entry has a Test button and a note on what the service does with what is
+sent to it. The assistant's MCP server (`--mcp`) is a process of its own and
+reads the variables only.
 
 ## The floor plan tool and the model tool
 

@@ -32,6 +32,11 @@ export interface AppIdentity {
   about?: string;
   /** What its environment settings start with ('BLOKAI' reads BLOKAI_USER_DATA); the name in capitals when absent. */
   envPrefix?: string;
+  /**
+   * AICP.AI-KEYS: what the own AI keys' variables start with ('AICP' reads AICP_ANTHROPIC_API_KEY); its envPrefix
+   * when absent. GEMINI_API_KEY and GOOGLE_MAPS_API_KEY are read after them, as before.
+   */
+  aiEnvPrefix?: string;
   /** The data folders and setting prefixes it had under earlier names, newest first: moved in from and still read. */
   legacy?: {folders?: string[]; envPrefixes?: string[]};
   /**

@@ -7,7 +7,8 @@ with the orchestrator, `aao docs find <words>`, then `aao docs get <id>#<section
 
 ## Live documents
 
-- [CHANGELOG.md](../CHANGELOG.md) (4.5k): RS Bútor (rs.hu) is a store items are added from (BLOK.STORES.HU-FURNITURE.MAKE, released by BLOK.STORES.HU-FURNITURE.CORE-RELEASE).
+- [CHANGELOG.md](../CHANGELOG.md) (5.5k): An app's own AI keys, typed into Settings (AICP.AI-KEYS.CORE, choice B of AICP.AI-KEYS).
+  - [0.6.0](../CHANGELOG.md#060) 1k
   - [0.5.1](../CHANGELOG.md#051) 310
   - [0.5.0](../CHANGELOG.md#050) 430
   - [0.4.3](../CHANGELOG.md#043) 420
@@ -19,9 +20,9 @@ with the orchestrator, `aao docs find <words>`, then `aao docs get <id>#<section
   - [0.2.1](../CHANGELOG.md#021) 120
   - [0.2.0](../CHANGELOG.md#020) 370
   - [0.1.0](../CHANGELOG.md#010) 200
-- [README.md](../README.md) (4.5k): The shared plan model of BLOK.AI, a building planner:
+- [README.md](../README.md) (4.9k): The shared plan model of BLOK.AI, a building planner:
   - [Using it](../README.md#using-it) 2.7k
-  - [The desktop app's main process](../README.md#the-desktop-apps-main-process) 820
+  - [The desktop app's main process](../README.md#the-desktop-apps-main-process) 1.2k
   - [The floor plan tool and the model tool](../README.md#the-floor-plan-tool-and-the-model-tool) 210
   - [The build scripts](../README.md#the-build-scripts) 340
   - [The sample plan](../README.md#the-sample-plan) 70

@@ -206,8 +206,8 @@ describe('the setting "Use Claude Code\'s sign-in"', () => {
     const routes = (useClaudeCode: boolean, program: boolean, signIn: boolean) => ({useClaudeCode, claudeCode: {program, signIn}, models: {}, log: 'logs\\ai.log'});
     expect(claudeCodeState(routes(true, true, true))).toMatch(/installed and signed in.*go through it first/);
     expect(claudeCodeState(routes(false, true, true))).toMatch(/not used while this is off/);
-    expect(claudeCodeState(routes(true, true, false))).toMatch(/not signed in.*go to Gemini/);
-    expect(claudeCodeState(routes(true, false, false))).toMatch(/not installed.*go to Gemini/);
+    expect(claudeCodeState(routes(true, true, false))).toMatch(/not signed in.*go to your own keys/);
+    expect(claudeCodeState(routes(true, false, false))).toMatch(/not installed.*go to your own keys/);
     expect([routes(true, true, true), routes(false, true, true), routes(true, false, true), routes(true, true, false)].map(claudeCodeInUse)).toEqual([true, false, false, false]);
     // Every task Claude Code has a model for has its name in the settings view.
     for (const task of Object.keys(CLAUDE_MODELS)) expect(taskLabel(task)).not.toBe(task);

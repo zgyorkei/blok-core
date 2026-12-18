@@ -8,8 +8,9 @@
  * Drive client file the viewer is published with lies (viewer/google.cjs).
  *
  * No key is kept here. The Gemini key comes from the GEMINI_API_KEY environment variable and the Google Maps
- * Platform key for Street View from GOOGLE_MAPS_API_KEY, both set in the user's environment before the app starts.
- * Nothing is encrypted or decrypted, and no OS credential store is asked.
+ * Platform key for Street View from GOOGLE_MAPS_API_KEY, both set in the user's environment before the app starts,
+ * or (AICP.AI-KEYS) from the app's own variables and its locked keys' file once it is unlocked (ai/keys.cjs, through
+ * ai/appAi.cjs): a variable still wins. This file encrypts and decrypts nothing, and no OS credential store is asked.
  *
  * Keys and sign-ins an earlier version saved in this file, encrypted or in the clear, are never read: they are
  * dropped from it the next time it is saved.
@@ -46,19 +47,17 @@ function writeRaw(data) {
   writeFileSync(FILE(), JSON.stringify(kept, null, 2), {mode: 0o600});
 }
 
-function fromEnvironment(variable) {
-  const value = process.env[variable];
-  return typeof value === 'string' && value.trim() ? value.trim() : null;
-}
+/** The own keys (ai/keys.cjs): the variables first, then the locked file while it is open. Loaded when first asked. */
+const ownKeys = () => require('./ai/appAi.cjs').keys();
 
-/** The Gemini key: for the shops' recipes, the item designer, and the images. */
-const getApiKey = () => fromEnvironment(GEMINI_KEY_VARIABLE);
+/** The Gemini key: for the shops' recipes, the item designer, and the images. Null while it is only in the locked file, locked. */
+const getApiKey = () => ownKeys().valueNow('gemini', 'apiKey');
 
 /** The key images are made with: the same Gemini key. */
 const getImageKey = getApiKey;
 
-/** The Google Maps Platform key, for Street View. */
-const getStreetViewKey = () => fromEnvironment(STREET_VIEW_KEY_VARIABLE);
+/** The Google Maps Platform key, for Street View. Null while it is only in the locked file, locked. */
+const getStreetViewKey = () => ownKeys().valueNow('street-view', 'apiKey');
 
 function getStreetViewConfig() {
   return {hasKey: Boolean(getStreetViewKey()), keyVariable: STREET_VIEW_KEY_VARIABLE};
