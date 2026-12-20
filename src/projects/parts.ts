@@ -79,6 +79,18 @@ export function sentParts(source: Partial<ProjectParts> | undefined, on: 'create
   return out;
 }
 
+/**
+ * The parts a desktop store does not send as named fields when it makes a
+ * project (sentOnCreate: false) and the source has, by key: the main process
+ * writes each as it is, so a project made from one that has them keeps them.
+ */
+export function carriedParts(source: Partial<ProjectParts> | undefined): Record<string, unknown> {
+  const given = (source ?? {}) as Record<string, unknown>;
+  const out: Record<string, unknown> = {};
+  for (const part of parts.values()) if (part.sentOnCreate === false && given[part.key] !== undefined) out[part.key] = given[part.key];
+  return out;
+}
+
 /** Media files the registered parts of a document point at. */
 export function partsMedia(source: Partial<ProjectParts>): string[] {
   const given = source as Record<string, unknown>;

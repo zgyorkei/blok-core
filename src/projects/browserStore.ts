@@ -114,8 +114,11 @@ function assertWritable(document: Record<string, unknown>): void {
 function update(id: string, patch: Partial<Pick<ProjectDocument, 'name'> & ProjectContent>): void {
   const current = readRaw(id);
   assertWritable(current);
+  // A field the patch leaves undefined is left as it was, as on the desktop: a
+  // part the page does not hold (an app's switches) must not be written away.
+  const given = Object.fromEntries(Object.entries(patch).filter(([, value]) => value !== undefined));
   // Written by this build, so marked as needing at least this build to read it.
-  const next = {...upgrade(current), ...patch, id, version: PROJECT_VERSION, updatedAt: new Date().toISOString()};
+  const next = {...upgrade(current), ...given, id, version: PROJECT_VERSION, updatedAt: new Date().toISOString()};
   write(next);
 }
 

@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.6.1
+
+An app's own part of a project that a desktop save does not send (BLOK.AI's
+wall switches, registered with `sentOnCreate: false` and a `toSave` that gives
+undefined) now survives every path that handles a whole project
+(BLOK.CORE.SWITCHES-PERSIST). Built on 0.6.0, which carries no tag of its own.
+
+- `electron/projects.cjs`: `create()` writes the parts it is given as `carried`
+  as they are, and an import takes every field of the project that is not one
+  the main process writes itself (`carriedParts`), so an exported project's
+  parts come back. The key must be a plain name (letters and digits, up to
+  40), not one of the project's own fields and not a name that means
+  something to an object; a part is at most 2 MB and all together 8 MB. What is
+  left out is counted in the import's answer (`partsSkipped`). An export, a
+  copy and a save already kept such a field (they spread the stored document);
+  specs now say so.
+- `projects/parts`: `carriedParts(source)`, the registered parts with
+  `sentOnCreate: false` that a source has; the desktop store sends them as
+  `carried` on create (`DesktopBridge['projects'].create`).
+- `projects/browserStore`: a save no longer overwrites a stored field with one
+  the page leaves `undefined` (the desktop already ignores it), so a part the
+  page does not hold is not written away.
+- Specs: `test/electron/projects.test.ts` (create, a save, a copy, an export
+  and its import, with made-up rooms), `src/projects/browserStore.test.ts`
+  (create, a save with and without the part, a copy, an export and its
+  import), and `carriedParts` in `src/projects/parts.test.ts`.
+- Not here: the published viewer (BLOK.AI's `src/viewer`) is the app's, not the
+  library's.
+
 ## 0.6.0
 
 An app's own AI keys, typed into Settings (AICP.AI-KEYS.CORE, choice B of

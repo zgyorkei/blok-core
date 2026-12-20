@@ -6,7 +6,7 @@
 /** Projects as files in the desktop app's data folder, through the preload bridge. */
 
 import {DesktopBridge} from '../types/bridge';
-import {sentParts} from './parts';
+import {carriedParts, sentParts} from './parts';
 import {ProjectDocument} from '../types/project';
 import {listEntryFor, parseProjectDocument} from './format';
 import {ProjectStore, withPlan} from './store';
@@ -64,6 +64,7 @@ export function createDesktopStore(bridge: Bridge): ProjectStore {
             ceilings: content?.ceilings,
             guides: content?.guides,
             ...sentParts(content, 'create'),
+            carried: carriedParts(content),
             migratedFrom,
             floorplan,
             plan,

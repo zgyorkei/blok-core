@@ -125,8 +125,18 @@ registerProjectPart<Kitchen>({
   media: kitchenMedia,            // optional
   toSave: (kitchen) => ...,       // optional: what a desktop save sends
   plan: withKitchen,              // optional: the plan as the part changes it
+  sentOnCreate: false,            // optional: not sent as a field when a project is made
 });
 ```
+
+A part the desktop main process has no field of its own for (any key it does
+not write itself, such as a list of wall switches) is kept as it is in
+`project.json` by a save, a copy, an export and an import, and by a create
+that is given it (`carriedParts` in `projects/parts`, sent as `carried` for
+the parts with `sentOnCreate: false`). The main process cannot see the
+registry, so it takes such a field only under a plain name (letters and
+digits, up to 40), up to 2 MB each and 8 MB in all; an import says how many it
+left out (`partsSkipped`).
 
 The shell (`ui/App`) opens the app's list at launch and a project in the
 view of its kind; it knows no kind of its own. The app registers each kind

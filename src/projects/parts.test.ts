@@ -4,7 +4,7 @@
  */
 
 import {describe, expect, it} from 'vitest';
-import {newParts, partsMedia, pickParts, registerProjectPart, reviveParts, sentParts} from './parts';
+import {carriedParts, newParts, partsMedia, pickParts, registerProjectPart, reviveParts, sentParts} from './parts';
 
 type Shelf = {boards: number; photo: string | null};
 
@@ -37,5 +37,13 @@ describe('project parts registry', () => {
     expect(sentParts(doc, 'save')).toEqual({shelf: {boards: 4}});
     expect(sentParts(doc, 'create')).toEqual({});
     expect(partsMedia(doc)).toEqual(['b.jpg']);
+  });
+
+  it('carries, on create, the parts that are not sent as named fields, as the source has them', () => {
+    const shelf = {boards: 4, photo: 'b.jpg'};
+    // Whole, not as a save would send it: the main process keeps what it is given as it is.
+    expect(carriedParts({shelf} as never)).toEqual({shelf});
+    expect(carriedParts({} as never)).toEqual({});
+    expect(carriedParts(undefined)).toEqual({});
   });
 });

@@ -138,6 +138,12 @@ export interface DesktopBridge {
       guides?: unknown;
       /** An app's own parts of a project (ProjectParts), by key. */
       [part: string]: unknown;
+      /**
+       * An app's own parts that are not sent as named fields (sentOnCreate: false),
+       * by key: the main process writes each as it is, so none is lost when a
+       * project is made from another.
+       */
+      carried?: Record<string, unknown>;
       migratedFrom?: string;
       floorplan?: unknown;
       plan?: unknown;
@@ -190,6 +196,8 @@ export interface DesktopBridge {
           mediaSkipped: number;
           documents?: number;
           documentsSkipped?: number;
+          /** Own parts of the project left out because their key was not a name or they were too large. */
+          partsSkipped?: number;
         }
     >;
     /** Opens one of the plan documents the project was derived from. */

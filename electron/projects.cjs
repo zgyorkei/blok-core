@@ -127,6 +127,55 @@ function upgrade(document) {
   return next;
 }
 
+// --- an app's own parts -----------------------------------------------------
+
+/**
+ * What this file writes itself, field by field, each cleaned. Any other field
+ * of a project is one of an app's own parts (registerProjectPart in
+ * src/projects/parts.ts, such as BLOK.AI's switches): this process cannot see
+ * the registry, so it carries them as they are, in every path that makes a
+ * project from another (create, import), as update() and duplicate() already
+ * do for the file they are given.
+ */
+const OWN_FIELDS = new Set([
+  'format', 'version', 'id', 'name', 'createdAt', 'updatedAt', 'floorplan', 'plan', 'items', 'furniture', 'itemMode', 'flooring',
+  'balustrade', 'surroundings', 'ceilings', 'guides', 'editedWalls', 'vendorChoice', 'kitchen', 'doors', 'lamps', 'documents', 'migratedFrom',
+]);
+// A part's key is a name in code: letters and digits, and not one that means something to an object.
+const PART_KEY = /^[A-Za-z][A-Za-z0-9]{0,39}$/;
+const PART_KEY_RESERVED = new Set(['constructor', 'prototype', 'toString', 'valueOf', 'hasOwnProperty']);
+const MAX_PART_BYTES = 2 * MB;
+const MAX_PARTS_BYTES = 8 * MB;
+
+/**
+ * The own parts of `source` (a project's fields, or the bag a create is given),
+ * as plain JSON, and the keys left out: one that is not a part's name, or too
+ * large, or what would take the parts past the total allowed.
+ */
+function carriedParts(source) {
+  const parts = {};
+  const skipped = [];
+  if (!source || typeof source !== 'object' || Array.isArray(source)) return {parts, skipped};
+
+  let total = 0;
+  for (const key of Object.keys(source)) {
+    if (OWN_FIELDS.has(key) || source[key] === undefined) continue;
+    let json;
+    try {
+      json = JSON.stringify(source[key]);
+    } catch {
+      json = undefined;
+    }
+    if (!PART_KEY.test(key) || PART_KEY_RESERVED.has(key) || json === undefined || json.length > MAX_PART_BYTES || total + json.length > MAX_PARTS_BYTES) {
+      skipped.push(key);
+      continue;
+    }
+    total += json.length;
+    parts[key] = JSON.parse(json);
+  }
+  return {parts, skipped};
+}
+
 // --- writing ----------------------------------------------------------------
 
 let tmpSequence = 0;
@@ -799,6 +848,8 @@ function create(input) {
   // creates the project with them, the plan documents' import or an import.
   if (input?.documents !== undefined) document.documents = cleanDocuments(input.documents);
   if (typeof input?.migratedFrom === 'string') document.migratedFrom = input.migratedFrom.slice(0, 200);
+  // An app's own parts that are not sent as named fields (sentOnCreate: false), as they are.
+  Object.assign(document, carriedParts(input?.carried).parts);
 
   writeAtomic(fileFor(id), document);
   return document;
@@ -1268,6 +1319,10 @@ async function importProject(win, {mediaDir}) {
     lamps = undefined;
   }
 
+  // An app's own parts (its switches, say) come with it as they were written.
+  const own = carriedParts(project);
+  counts.partsSkipped = own.skipped.length;
+
   // The plan's derivation pictures land where their files did, too.
   const plan =
     project.plan && typeof project.plan === 'object' && planStages(project.plan).length
@@ -1309,6 +1364,7 @@ async function importProject(win, {mediaDir}) {
       kitchen,
       doors,
       lamps,
+      carried: own.parts,
       // The vendors are this computer's: an imported project searches all of its kind's, by the price it chose.
       ...(project.vendorChoice && typeof project.vendorChoice === 'object' ? {vendorChoice: {ids: null, basis: cleanVendorChoice(project.vendorChoice).basis}} : {}),
     },
@@ -1336,6 +1392,7 @@ module.exports = {
   cleanKitchen,
   // For putting door types into a project's file with the app closed (scripts/install-door-types.mjs).
   cleanDoors,
+  carriedParts,
   doorsAfter,
   assertWritable,
   isSafeMediaName,
