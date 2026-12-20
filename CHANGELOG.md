@@ -54,7 +54,10 @@ screen for the user to pass himself (BLOK.STORES.HU-FURNITURE.XXXL-GROUP).
 - `electron/vendors/store.cjs`: the three among the presets, for a home, link
   only: each one's robots.txt forbids its search pages (`/s/`) to every robot.
   A vendor list made before them gets them once.
-- `test/electron/shopXxxl.test.ts`, on six saved and trimmed product pages.
+- `test/electron/shopXxxl.test.ts`, on seven saved and trimmed product pages:
+  six of XXXLutz and Mömax saved on 17 Dec, and a Möbelix chest of drawers
+  saved in the live check of 20 Dec, which read one product page of each shop
+  through the collector's browser with no bot check shown.
 
 ## 0.4.2
 
