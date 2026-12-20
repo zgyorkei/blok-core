@@ -15,7 +15,7 @@ import {ProjectContent} from '../types/project';
 
 registerProjectPart<unknown[]>({
   key: 'switches',
-  revive: (raw) => (Array.isArray(raw) ? raw : []),
+  revive: (raw) => (Array.isArray(raw) ? (raw as unknown[]) : []),
   empty: () => [],
   toSave: () => undefined,
   sentOnCreate: false,
@@ -94,7 +94,7 @@ describe('the web store', () => {
     const created = await browserStore.create({name: 'Test flat', content: withSwitches()});
     const content = await browserStore.open(created.id);
     // The page's content without the part, and with it left undefined as a desktop save leaves it.
-    const {switches: _held, ...without} = content as unknown as Record<string, unknown>;
+    const without = Object.fromEntries(Object.entries(content).filter(([key]) => key !== 'switches'));
     await browserStore.save(created.id, without as unknown as ProjectContent);
     expect((await opened(created.id)).raw.switches).toEqual(switches);
 

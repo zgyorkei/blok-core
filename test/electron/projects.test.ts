@@ -53,8 +53,8 @@ const made = (extra: Record<string, unknown> = {}) => projects.create({name: 'Te
 
 /** The next export or import dialog answers with this file. */
 function pointDialogsAt(file: string) {
-  electron.dialog.showSaveDialog = async () => ({canceled: false, filePath: file});
-  electron.dialog.showOpenDialog = async () => ({canceled: false, filePaths: [file]});
+  electron.dialog.showSaveDialog = () => Promise.resolve({canceled: false, filePath: file});
+  electron.dialog.showOpenDialog = () => Promise.resolve({canceled: false, filePaths: [file]});
 }
 
 beforeEach(() => {

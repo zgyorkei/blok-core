@@ -42,8 +42,8 @@ describe('project parts registry', () => {
   it('carries, on create, the parts that are not sent as named fields, as the source has them', () => {
     const shelf = {boards: 4, photo: 'b.jpg'};
     // Whole, not as a save would send it: the main process keeps what it is given as it is.
-    expect(carriedParts({shelf} as never)).toEqual({shelf});
-    expect(carriedParts({} as never)).toEqual({});
+    expect(carriedParts({shelf})).toEqual({shelf});
+    expect(carriedParts({})).toEqual({});
     expect(carriedParts(undefined)).toEqual({});
   });
 });
