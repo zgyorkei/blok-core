@@ -11,7 +11,7 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import {describe, expect, it} from 'vitest';
 import {AiKeyField, AiKeysState} from '../../types/items';
 import {AiKeysPromptView} from '../AiKeysPrompt';
-import {AiKeysView, AiKeysViewProps, entryStateText, listedEntries, moved, secretPlaceholder} from './AiKeysSettings';
+import {AiKeysView, AiKeysViewProps, entryStateText, listedEntries, moved, secretPlaceholder, without} from './AiKeysSettings';
 
 const field = (o: Partial<AiKeyField> & {name: string}): AiKeyField => ({
   label: o.name,
@@ -107,6 +107,14 @@ describe('the own keys in Settings (AiKeysSettings.tsx)', () => {
     expect(moved(['a', 'b', 'c'], 'b', -1)).toEqual(['b', 'a', 'c']);
     expect(moved(['a', 'b', 'c'], 'c', 1)).toEqual(['a', 'b', 'c']);
     expect(moved(['a', 'b', 'c'], 'x', 1)).toEqual(['a', 'b', 'c']);
+  });
+
+  it('drops one entry from a record of drafts or test results, on a copy', () => {
+    const drafts = {gemini: {apiKey: 'typed'}, anthropic: {apiKey: 'other'}};
+    expect(without(drafts, 'gemini')).toEqual({anthropic: {apiKey: 'other'}});
+    expect(drafts).toEqual({gemini: {apiKey: 'typed'}, anthropic: {apiKey: 'other'}});
+    expect(without(drafts, 'missing')).toEqual(drafts);
+    expect(without({}, 'gemini')).toEqual({});
   });
 
   it('says an entry\'s state and where its key comes from, never the key', () => {

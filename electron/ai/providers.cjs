@@ -237,7 +237,7 @@ async function call(fetchFn, url, init, {secrets, timeout, what}) {
     throw new ProviderError(timedOut ? 'timeout' : 'unreachable', timedOut ? `${what} took too long` : `${what} could not be reached: ${clean(error?.cause?.code ?? error?.message, secrets)}`);
   }
   const text = await response.text().catch(() => '');
-  let body = null;
+  let body;
   try {
     body = text ? JSON.parse(text) : null;
   } catch {

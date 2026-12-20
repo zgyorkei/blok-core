@@ -61,6 +61,13 @@ export function moved(order: string[], id: string, by: -1 | 1): string[] {
   return next;
 }
 
+/** A copy of the record without one id (the rest of it is kept as it is). */
+export function without<T>(record: Record<string, T>, id: string): Record<string, T> {
+  const next = {...record};
+  delete next[id];
+  return next;
+}
+
 const STATE_TONE: Record<AiKeyEntry['state'], string> = {
   ready: 'text-emerald-300',
   locked: 'text-sky-300',
@@ -364,8 +371,8 @@ export const AiKeysSettings: React.FC<{useClaudeCode: boolean}> = ({useClaudeCod
         const values = drafts[id] ?? {};
         void run(() => bridge.saveKey?.({id, values})).then((done) => {
           if (!done) return;
-          setDrafts(({[id]: _saved, ...rest}) => rest);
-          setTests(({[id]: _old, ...rest}) => rest);
+          setDrafts((now) => without(now, id));
+          setTests((now) => without(now, id));
         });
       }}
       onTest={(id) => {
@@ -379,8 +386,8 @@ export const AiKeysSettings: React.FC<{useClaudeCode: boolean}> = ({useClaudeCod
       onDelete={(id) => {
         void run(() => bridge.deleteKey?.(id)).then((done) => {
           if (!done) return;
-          setDrafts(({[id]: _gone, ...rest}) => rest);
-          setTests(({[id]: _old, ...rest}) => rest);
+          setDrafts((now) => without(now, id));
+          setTests((now) => without(now, id));
         });
       }}
       onMove={(id, by) => void run(() => bridge.setKeyOrder?.(moved(state.order, id, by)))}
