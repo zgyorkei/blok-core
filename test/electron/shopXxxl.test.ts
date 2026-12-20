@@ -4,7 +4,7 @@
  */
 
 // The XXXLutz group (XXXLutz, Mömax, Möbelix: one platform) in the collector and the vendors
-// (BLOK.STORES.HU-FURNITURE.XXXL-GROUP), on six of their product pages saved as the shops drew them and trimmed
+// (BLOK.STORES.HU-FURNITURE.XXXL-GROUP), on seven of their product pages saved as the shops drew them and trimmed
 // (test/electron/fixtures/xxxl/, each saying where it came from), never the live shops: the page's heading as its
 // name, the sale price shown for its own product and not the struck-through one, the whole piece's size from its size
 // line (never a part's or a package's), a corner sofa's two sides, no search, and a bot check put on screen for the
@@ -250,6 +250,18 @@ const PAGES = [
     old: null,
     size: {width: 0.7, height: 1.79, depth: 0.34},
     line: 'Méret: szélesség/magasság/mélység: 70/179/34 cm',
+  },
+  {
+    // A group of three widths whose JSON-LD names it "undefined Komód"; the page is the narrowest one's.
+    file: 'moebelix-komod',
+    url: 'https://www.moebelix.hu/p/komod-christian-new-60-85-cm-000588000701',
+    shop: MOBELIX,
+    name: 'Komód Christian New 60/85 Cm',
+    image: /\/PIsXG5Ml-ta1klvZOd6Vaw8Q/,
+    price: 49990,
+    old: '149&nbsp;900,‒&nbsp;Ft** helyett',
+    size: {width: 0.6, height: 0.85, depth: 0.35},
+    line: 'Méret: szélesség/magasság/mélység: 60/85/35 cm',
   },
 ];
 
