@@ -7,30 +7,38 @@ with the orchestrator, `aao docs find <words>`, then `aao docs get <id>#<section
 
 ## Live documents
 
-- [CHANGELOG.md](../CHANGELOG.md) (2.8k): The desktop app, moved out of BLOK.AI:
+- [CHANGELOG.md](../CHANGELOG.md) (5.5k): An app's own AI keys, typed into Settings (AICP.AI-KEYS.CORE, choice B of AICP.AI-KEYS).
+  - [0.6.0](../CHANGELOG.md#060) 1k
+  - [0.5.1](../CHANGELOG.md#051) 310
+  - [0.5.0](../CHANGELOG.md#050) 430
+  - [0.4.3](../CHANGELOG.md#043) 420
+  - [0.4.2](../CHANGELOG.md#042) 100
+  - [0.4.1](../CHANGELOG.md#041) 390
   - [0.4.0](../CHANGELOG.md#040) 950
   - [0.3.1](../CHANGELOG.md#031) 710
   - [0.3.0](../CHANGELOG.md#030) 490
   - [0.2.1](../CHANGELOG.md#021) 120
   - [0.2.0](../CHANGELOG.md#020) 370
   - [0.1.0](../CHANGELOG.md#010) 200
-- [README.md](../README.md) (4.3k): The shared plan model of BLOK.AI, a building planner:
-  - [Using it](../README.md#using-it) 2.5k
-  - [The desktop app's main process](../README.md#the-desktop-apps-main-process) 790
+- [README.md](../README.md) (4.9k): The shared plan model of BLOK.AI, a building planner:
+  - [Using it](../README.md#using-it) 2.7k
+  - [The desktop app's main process](../README.md#the-desktop-apps-main-process) 1.2k
   - [The floor plan tool and the model tool](../README.md#the-floor-plan-tool-and-the-model-tool) 210
   - [The build scripts](../README.md#the-build-scripts) 340
   - [The sample plan](../README.md#the-sample-plan) 70
   - [Working on it](../README.md#working-on-it) 70
   - [Versions](../README.md#versions) 50
   - [Licence](../README.md#licence) 10
+- [docs/DECISIONS.md](DECISIONS.md) (260): The user's decisions on blok-core, each with the user's own words verbatim, the decision in one line, where it applies and its status.
+  - [Left out](DECISIONS.md#left-out) 40
 - [python/floorplan/README.md](../python/floorplan/README.md) (3.7k): Derives one flat's floor plan, in the app's FloorPlanModel shape, from an architect's floor plan sheet exported from CAD as a PDF.
   - [In the app](../python/floorplan/README.md#in-the-app) 800
   - [An app's own steps](../python/floorplan/README.md#an-apps-own-steps) 310
   - [Steps](../python/floorplan/README.md#steps) 1.3k
   - [Pictures of each stage](../python/floorplan/README.md#pictures-of-each-stage) 580
   - [What it does not do yet](../python/floorplan/README.md#what-it-does-not-do-yet) 370
-- [python/floorplan/regress/README.md](../python/floorplan/regress/README.md) (1k): Drawings the floor plan tool has read, each with the reading accepted for it.
-  - [The library's cases and the app's](../python/floorplan/regress/README.md#the-librarys-cases-and-the-apps) 200
+- [python/floorplan/regress/README.md](../python/floorplan/regress/README.md) (1.3k): Drawings the floor plan tool has read, each with the reading accepted for it.
+  - [The library's cases and the app's](../python/floorplan/regress/README.md#the-librarys-cases-and-the-apps) 440
   - [Nothing in a case says which drawing it is](../python/floorplan/regress/README.md#nothing-in-a-case-says-which-drawing-it-is) 290
   - [A case](../python/floorplan/regress/README.md#a-case) 190
   - [With a report's prompt](../python/floorplan/regress/README.md#with-a-reports-prompt) 110

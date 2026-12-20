@@ -2,24 +2,6 @@
 
 ## Unreleased
 
-RS Bútor (rs.hu) is a store items are added from (BLOK.STORES.HU-FURNITURE.MAKE).
-
-- `electron/scraper/shops.cjs`: `RS`, its product page's reader. Name and
-  photo come from its og tags through the general ladder; the reader adds the
-  sale price in large type (never the struck-through one) and the size of its
-  "Méretek" rows, each measure named ("Szélesség: 160 cm"; a bed's
-  "Hosszúság" beside a width is its depth), else its "Méret:" line, which the
-  shop writes wide × high × deep. Both stand over a size the ladder parsed.
-  `applyShopReading` puts a shop's price where the ladder found none or only
-  guessed one off the layout.
-- `isSiteDown` and `siteDownMessage`: a shop's own "the site is being updated"
-  page in place of the product is said plainly, as a bot check is.
-- `electron/scraper/shopSizes.cjs`: a bundled size recipe for `rs.hu`.
-- `electron/vendors/store.cjs`: RS Bútor among the presets, for a home, link
-  only: its search and lists are drawn by script, with no address of their
-  own. A vendor list made before it gets it once.
-- `test/electron/shopRs.test.ts`, on four saved and trimmed product pages.
-
 XXXLutz (xxxlutz.hu), Mömax (moemax.hu) and Möbelix (moebelix.hu), one
 platform, are stores items are added from, and their bot check is put on
 screen for the user to pass himself (BLOK.STORES.HU-FURNITURE.XXXL-GROUP).
@@ -58,6 +40,148 @@ screen for the user to pass himself (BLOK.STORES.HU-FURNITURE.XXXL-GROUP).
   six of XXXLutz and Mömax saved on 17 Dec, and a Möbelix chest of drawers
   saved in the live check of 20 Dec, which read one product page of each shop
   through the collector's browser with no bot check shown.
+
+## 0.6.0
+
+An app's own AI keys, typed into Settings (AICP.AI-KEYS.CORE, choice B of
+AICP.AI-KEYS). Beside Claude Code's sign-in, which stays first and goes
+through Claude Code itself, an AI call can go to Gemini, the Anthropic API,
+Azure OpenAI, GitHub Models, an OpenAI-compatible endpoint (presets for
+OpenAI, OpenRouter, Mistral and Groq) or a local Ollama, in the order Settings
+lists them, which the user can change; the Street View key sits beside them.
+A key is write-only: Settings says it is set and the last four characters of
+a saved one, never the key. The keys are kept in the app's own locked file,
+opened with a passphrase typed once per start; no OS key store is used. A
+variable set before the app starts still wins. Nothing changes for an app
+that sets nothing new: its keys' variables take its `envPrefix`, and
+`GEMINI_API_KEY` and `GOOGLE_MAPS_API_KEY` are read as before. Built on
+0.5.1.
+
+- `electron/ai/keyStore.cjs`: `keys.locked` in the data folder. scrypt
+  (N 2^15, r 8, p 1) makes the key from the passphrase, AES-256-GCM seals the
+  entries, the plain header (which entries are saved) is bound to it, and it
+  is written whole (a temporary file, then a rename). Only `node:crypto`,
+  `node:fs` and `node:path`. A wrong passphrase, a short one and a file that
+  cannot be read are each said plainly; a forgotten passphrase is got over by
+  deleting all keys.
+- `electron/ai/providers.cjs`: the services, their fields, their variables,
+  where a key is made, a note on what each does with what is sent to it, one
+  call per route and a Test per entry (one small call, its answer said, never
+  the key). A message from a service has any key in it struck out.
+- `electron/ai/keys.cjs`: `createAiKeys({envPrefix, ...})`, the variables over
+  the file over nothing, the order (kept in `ai-settings.json` with the plain
+  fields; a key only in `keys.locked`), save, delete, delete all, Test, and
+  the routes a call is given. A call that needs a key from the file while it
+  is locked asks the page once (`ai:keysWanted`); "Not now" goes on with the
+  sign-in and the variables until the app is closed.
+- The prefix is a parameter: `AppIdentity.aiEnvPrefix` (`app/identity`,
+  `electron/identity.cjs`, refused unless capitals, digits and underscores),
+  else the app's `envPrefix`. `<PREFIX>_ANTHROPIC_API_KEY`, `_GEMINI_API_KEY`,
+  `_GOOGLE_MAPS_API_KEY`, `_AZURE_OPENAI_ENDPOINT`, `_AZURE_OPENAI_DEPLOYMENT`,
+  `_AZURE_OPENAI_API_KEY`, `_GITHUB_MODELS_TOKEN`, `_AI_BASE_URL`,
+  `_AI_MODEL`, `_AI_API_KEY`, `_OLLAMA_URL`, `_OLLAMA_MODEL`.
+- `electron/ai/routes.cjs`: `textAsker` takes `routes` (the own keys' routes in
+  their order) and tries each, a skipped or failed one leaving a line in the
+  AI log; a caller that passes only `gemini` works as before. `NO_ROUTE`.
+- `electron/ai/appAi.cjs`: `keys()` and `keyRoutes(task, overrides)`;
+  `electron/ai/aiSettings.cjs` keeps the order and the plain fields;
+  `electron/ai/aiLog.cjs` strikes out one more shape of key.
+- `electron/settings.cjs` and `electron/modules/streetview.cjs` take the Gemini
+  and Street View keys from the own keys; `electron/modules/ai.cjs` answers
+  `getKeys`, `unlockKeys`, `lockKeys`, `saveKey`, `deleteKey`,
+  `deleteAllKeys`, `testKey`, `setKeyOrder`, `keysNotNow` and sends
+  `onKeysWanted`, and its room images take the Gemini key from them;
+  `electron/scraper/shopSizes.cjs` and `electron/modules/items.cjs` ask a size
+  recipe through the routes.
+- The page: `ui/projects/AiKeysSettings` (in Settings, under the sign-in:
+  Unlock or make the file, Lock now, Delete all keys, each entry with its
+  fields, Save, Test and Delete, and the order with up and down),
+  `ui/AiKeysPrompt` (the passphrase, asked by the shell, `ui/App`), the types
+  in `types/items` and `types/bridge`, and `data/aiRoutes` wording.
+- Left as they were: the vision reader (Claude Code only), and the
+  assistant's MCP server, a process of its own, which reads the variables
+  only.
+- `test/electron/aiKeys.test.ts` and `ui/projects/aiKeysView.test.ts`, with
+  made-up keys only.
+
+## 0.5.1
+
+RS Bútor (rs.hu) is a store items are added from (BLOK.STORES.HU-FURNITURE.MAKE,
+released by BLOK.STORES.HU-FURNITURE.CORE-RELEASE). Built on 0.5.0.
+
+- `electron/scraper/shops.cjs`: `RS`, its product page's reader. Name and
+  photo come from its og tags through the general ladder; the reader adds the
+  sale price in large type (never the struck-through one) and the size of its
+  "Méretek" rows, each measure named ("Szélesség: 160 cm"; a bed's
+  "Hosszúság" beside a width is its depth), else its "Méret:" line, which the
+  shop writes wide × high × deep. Both stand over a size the ladder parsed.
+  `applyShopReading` puts a shop's price where the ladder found none or only
+  guessed one off the layout.
+- `isSiteDown` and `siteDownMessage`: a shop's own "the site is being updated"
+  page in place of the product is said plainly, as a bot check is.
+- `electron/scraper/shopSizes.cjs`: a bundled size recipe for `rs.hu`.
+- `electron/vendors/store.cjs`: RS Bútor among the presets, for a home, link
+  only: its search and lists are drawn by script, with no address of their
+  own. A vendor list made before it gets it once.
+- `test/electron/shopRs.test.ts`, on four saved and trimmed product pages.
+
+## 0.5.0
+
+An app can fix the kind of project (BLOKCORE.ITEMMODE-SWITCH). An app that
+keeps one kind only (AICP, and the BLOK.AI trim) hid the Domestic or Industrial
+switch with CSS; the library leaves it out now. Nothing changes for an app that
+sets nothing. Built on 0.4.3 (Electron 45).
+
+- `AppIdentity.itemModes` (`app/identity`, and `electron/identity.json` for
+  the main process, which shares the file): `['industrial']`, `['domestic']`
+  or both. Absent is both, as before. An empty list or a kind that is neither
+  is refused when the identity is registered, on the page and in the main
+  process.
+- With one kind named: the switch is left out of the project list's empty
+  state, of a project's card (with its `project-item-mode` wrapper) and of a new
+  project from plan documents; a new project starts as that kind (the list's
+  and the plan documents' choice, the first project and the migrated one of
+  `projects/bootstrap`, a project the browser store creates with none named);
+  and the sample gallery shows that kind's samples only.
+- `app/itemModes`: `allowedItemModes`, `offersItemMode`, `fixedItemMode`,
+  `choosesItemMode` and `startingItemMode`, for an app's own views that draw a
+  choice of their own.
+- Not changed: what the stores keep. A project of the other kind, imported by
+  hand or put in the data folder, still opens as it is stored, and the
+  desktop's project store (`electron/projects.cjs`) still starts a project
+  with no kind given as domestic. An app that must guard its data keeps its
+  store wrapper for that; it no longer needs CSS for the view.
+- Specs: `src/app/itemModes.test.ts` (the options, and the switch and a card
+  rendered with each), `test/electron/identity.test.ts`.
+
+## 0.4.3
+
+Electron 45 (AICP.SPLIT.AUDIT): the Electron 33 an app ran on had high and
+moderate advisories (npm audit), the last of them fixed in 39.8.1; 45 is the
+supported line now.
+
+- The `electron` peer is `^45.7.0` (was `^33.3.1`). An app raises its own
+  `electron` with it.
+- `ai:copyImage` puts the render on the clipboard as a W3C-style item
+  (`clipboard.write` with one `ClipboardItem` of `image/png`): Electron 44 took
+  `clipboard.writeImage` away. A data URL that is not a PNG, or does not read
+  as a picture, is still refused, and nothing is written.
+- `diagnostics.watchWindow` reads a page's console message from the one
+  details object Electron 35 passes (`level` is a word now, `'error'` for an
+  error); the old positional arguments are deprecated.
+- The specs' fake Electron (`test/electron/fakeElectron.cjs`) has the new
+  clipboard (`write`, `writeText`, both promises) and `ClipboardItem`;
+  `test/electron/electron45.test.ts` covers the two changes above.
+- Checked against Electron 34 to 45's breaking changes and found unchanged:
+  the shell's `app://` protocol handler, the sandboxed preload (it uses only
+  `contextBridge` and `ipcRenderer`, none of the Buffer, timers or url shims
+  45 took away), window opening (all denied; https goes to the browser),
+  `net.fetch`, `session.fetch`, `nativeImage`, the MCP server, and the
+  scraper (Playwright with Edge or Chrome over a pipe, not Electron windows).
+- Since Electron 43 a file dialog with no `defaultPath` starts in Downloads,
+  not in the folder last used; Electron 44 has no 32-bit Windows build, and
+  since 42 the `electron` package fetches its binary on first run, not when
+  it installs.
 
 ## 0.4.2
 

@@ -6,12 +6,13 @@
 /**
  * BLOK.CLAUDE-ROUTE: the order an AI call's routes are tried in. Claude Code's
  * own sign-in first (claudeCode.cjs), where the setting "Use Claude Code's
- * sign-in" is on and it is here; then the route the call had before, Gemini
- * with its key. A route that is skipped or fails leaves one line in the AI log
- * (aiLog.cjs) and the next is tried.
+ * sign-in" is on and it is here; then (AICP.AI-KEYS) the own keys' routes in
+ * the order Settings lists them (keys.cjs), or, for a caller that passes none,
+ * the route it had before, Gemini with its key. A route that is skipped or
+ * fails leaves one line in the AI log (aiLog.cjs) and the next is tried.
  *
- * Nothing here knows a key: the Gemini route comes in as a function that has
- * its key already, or as null where there is none.
+ * Nothing here knows a key: each route comes in as a function that has its key
+ * already, or as the reason it cannot be asked.
  */
 
 'use strict';
@@ -25,6 +26,9 @@ function kindOf(error) {
   const name = error && typeof error.name === 'string' ? error.name : 'error';
   return error && Number.isFinite(error.status) ? `${name}-${error.status}` : name;
 }
+
+/** What a call that found no route at all is told. */
+const NO_ROUTE = 'No AI can be asked: Claude Code is not signed in here, and no key is set for another route (Settings, or a variable).';
 
 const messageOf = (error) => (error instanceof Error ? error.message : String(error ?? ''));
 
@@ -41,21 +45,29 @@ function claudeSkipped(claude) {
 }
 
 /**
- * A text question's routes, in order.
+ * A text question's routes, in order: Claude Code's sign-in, then the own keys' routes (keys.cjs's routes(task),
+ * in the order Settings lists them), each skipped or failed one leaving a line in the log. A caller that passes
+ * no `routes` has the one route it had before, Gemini, as `gemini`.
  *
  * @param {object} o
  * @param {string} o.task the task's name: a key of claudeCode.cjs's CLAUDE_MODELS
  * @param {{route: {available(): boolean, ask(prompt: {text: string}, task: string): Promise<string>} | null, on: boolean} | null} [o.claude]
  *   Claude Code's route and whether the setting allows it
- * @param {((prompt: string) => Promise<string>) | null} [o.gemini] the Gemini call, its key in it; null without a key
+ * @param {Array<{route: string, ask?: (prompt: string) => Promise<string>, skipped?: {kind: string, detail: string}}> | null} [o.routes]
+ *   the own keys' routes after it (AICP.AI-KEYS)
+ * @param {((prompt: string) => Promise<string>) | null} [o.gemini] without `routes`: the Gemini call, its key in it; null without a key
  * @param {(text: string) => boolean} [o.accept] an answer that fails it is as good as none: the next route is tried
  * @param {(entry: {task: string, route: string, kind: string, detail?: string}) => void} [o.log]
  * @returns {{canAsk(): boolean, ask(prompt: string): Promise<string>}}
  */
-function textAsker({task, claude = null, gemini = null, accept = (text) => text.length > 0, log = () => {}}) {
+function textAsker({task, claude = null, routes = null, gemini = null, accept = (text) => text.length > 0, log = () => {}}) {
+  const own = () =>
+    Array.isArray(routes)
+      ? routes
+      : [gemini ? {route: GEMINI, ask: gemini} : {route: GEMINI, skipped: {kind: 'no-key', detail: 'no Gemini key for Google\'s own endpoint'}}];
   return {
     /** Whether any route can be asked now. */
-    canAsk: () => !claudeSkipped(claude) || Boolean(gemini),
+    canAsk: () => !claudeSkipped(claude) || own().some((route) => typeof route.ask === 'function'),
     async ask(prompt) {
       const skipped = claudeSkipped(claude);
       let last = null;
@@ -72,18 +84,27 @@ function textAsker({task, claude = null, gemini = null, accept = (text) => text.
           log({task, route: CLAUDE_CODE, kind: kindOf(error), detail: messageOf(error)});
         }
       }
-      if (!gemini) {
-        log({task, route: GEMINI, kind: 'no-key', detail: 'no Gemini key for Google\'s own endpoint'});
-        throw last ?? new Error('No AI can be asked: Claude Code is not signed in here, and no Gemini key is set.');
+      const rest = own();
+      if (rest.length === 0) log({task, route: 'own-keys', kind: 'no-key', detail: 'no own key is set'});
+      for (const [at, route] of rest.entries()) {
+        if (typeof route.ask !== 'function') {
+          log({task, route: route.route, kind: route.skipped?.kind ?? 'skipped', detail: route.skipped?.detail});
+          continue;
+        }
+        try {
+          const text = await route.ask(prompt);
+          // Without own routes, Gemini's answer is the caller's to judge, as it always was.
+          if (accept(text) || (at === rest.length - 1 && !Array.isArray(routes))) return text;
+          last = new Error(`${route.route} gave an answer that could not be used`);
+          log({task, route: route.route, kind: 'not-usable', detail: last.message});
+        } catch (error) {
+          last = error;
+          log({task, route: route.route, kind: kindOf(error), detail: messageOf(error)});
+        }
       }
-      try {
-        return await gemini(prompt);
-      } catch (error) {
-        log({task, route: GEMINI, kind: kindOf(error), detail: messageOf(error)});
-        throw error;
-      }
+      throw last ?? new Error(Array.isArray(routes) ? NO_ROUTE : 'No AI can be asked: Claude Code is not signed in here, and no Gemini key is set.');
     },
   };
 }
 
-module.exports = {textAsker, claudeSkipped, kindOf, CLAUDE_CODE, GEMINI};
+module.exports = {textAsker, claudeSkipped, kindOf, CLAUDE_CODE, GEMINI, NO_ROUTE};

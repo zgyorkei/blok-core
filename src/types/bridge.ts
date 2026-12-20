@@ -26,6 +26,9 @@ import type {
 } from './planDocuments';
 import type {
   AiKeyConfig,
+  AiKeysAnswer,
+  AiKeysState,
+  AiKeysWanted,
   AiRoutes,
   BlenderBridge,
   CollectedProduct,
@@ -79,7 +82,7 @@ export interface DesktopBridge {
   };
   ai?: {
     getConfig: () => Promise<AiKeyConfig>;
-    /** The model and the endpoint; the key is not set here, it comes from the environment. */
+    /** The model and the endpoint; the key is not set here: it comes from the environment or the own keys. */
     setConfig: (patch: {model?: string; baseUrl?: string}) => Promise<AiKeyConfig>;
     generateRoomImage: (request: {
       prompt: string;
@@ -103,6 +106,23 @@ export interface DesktopBridge {
     /** Which AI calls go where (electron/ai/appAi.cjs): the setting, and whether Claude Code is here. */
     getRoutes?: () => Promise<AiRoutes>;
     setRoutes?: (patch: {useClaudeCode: boolean}) => Promise<AiRoutes>;
+    /** The own keys (AICP.AI-KEYS, electron/ai/keys.cjs): each entry's state and fields, never a key. */
+    getKeys?: () => Promise<AiKeysState>;
+    /** Opens the locked keys' file with the passphrase, or makes it with that passphrase where there is none. */
+    unlockKeys?: (passphrase: string) => Promise<AiKeysAnswer>;
+    lockKeys?: () => Promise<AiKeysState>;
+    /** An entry's fields: a key goes into the locked file and never comes back (an empty one leaves the saved key). */
+    saveKey?: (request: {id: string; values: Record<string, string>}) => Promise<AiKeysAnswer>;
+    deleteKey?: (id: string) => Promise<AiKeysAnswer>;
+    /** Deletes the locked keys' file: every saved key. */
+    deleteAllKeys?: () => Promise<AiKeysAnswer>;
+    /** One small call to the entry's service: whether it works, never the key. */
+    testKey?: (id: string) => Promise<{ok: boolean; message: string}>;
+    setKeyOrder?: (ids: string[]) => Promise<AiKeysState>;
+    /** "Not now": until the app is closed, calls go on with the sign-in and the variables only. */
+    keysNotNow?: () => Promise<AiKeysState>;
+    /** A call wants the passphrase. Returns the way to stop listening. */
+    onKeysWanted?: (listener: (request: AiKeysWanted) => void) => () => void;
   };
   /**
    * Project files in the app's data folder. Documents come back untyped: the

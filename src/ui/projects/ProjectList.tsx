@@ -12,6 +12,7 @@
 import React, {Fragment, useCallback, useEffect, useRef, useState} from 'react';
 import {AlertTriangle, Bot, Check, FilePlus2, LayoutTemplate, Loader2, Plus, ScrollText, Settings, Upload, X} from 'lucide-react';
 import {appIdentity} from '../../app/identity';
+import {choosesItemMode, startingItemMode} from '../../app/itemModes';
 import type {ProjectListProps as ShellListProps} from '../App';
 import {ProjectListContext, ProjectListSection, useProjectListSections} from '../workspace/extensions';
 import {AppSettings} from './AppSettings';
@@ -125,8 +126,8 @@ export const ProjectList: React.FC<ProjectListProps> = ({store, open: openDocume
   useEffect(() => {
     window.desktop?.appVersion?.().then(setAppVersion).catch(() => {});
   }, []);
-  /** What a new project is made as: domestic or industrial. */
-  const [newMode, setNewMode] = useState<ItemMode>('domestic');
+  /** What a new project is made as: domestic or industrial; the one kind an app offers, when it offers one. */
+  const [newMode, setNewMode] = useState<ItemMode>(startingItemMode);
   const [connecting, setConnecting] = useState(false);
   const [settingUp, setSettingUp] = useState(false);
   const [sampling, setSampling] = useState(false);
@@ -303,9 +304,11 @@ export const ProjectList: React.FC<ProjectListProps> = ({store, open: openDocume
                 <p className="mt-1 text-[11px] text-slate-400 leading-relaxed max-w-[16rem]">
                   Try the app on the sample flat, make a project from your own plan documents, or import a project file.
                 </p>
-                <div className="mt-3">
-                  <ItemModeSwitch value={newMode} onChange={setNewMode} label="Type of the new project" />
-                </div>
+                {choosesItemMode() && (
+                  <div className="mt-3">
+                    <ItemModeSwitch value={newMode} onChange={setNewMode} label="Type of the new project" />
+                  </div>
+                )}
                 <button
                   onClick={() => { void startOnShippedPlan(); }}
                   disabled={busy !== null}

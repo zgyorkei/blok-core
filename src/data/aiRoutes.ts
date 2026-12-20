@@ -15,6 +15,9 @@ export const TASK_LABELS: Record<string, string> = {
   'size-recipe': "Learning where a shop's product pages give the size",
   'scan-reading': "Reading a scanned plan's text (the AI vision model)",
   design: "Writing a designed item's parts description (the item designer)",
+  // AICP.AI-KEYS: what else asks for an own key (the passphrase prompt names it).
+  'room-image': "Making a room's picture (Gemini)",
+  'street-view': 'Street View',
 };
 
 export const taskLabel = (task: string): string => TASK_LABELS[task] ?? task;
@@ -24,8 +27,8 @@ export const claudeCodeInUse = (routes: AiRoutes): boolean => routes.useClaudeCo
 
 /** What is here of Claude Code, in a sentence. */
 export function claudeCodeState(routes: AiRoutes): string {
-  if (!routes.claudeCode.program) return 'Claude Code is not installed on this computer (no claude on PATH), so these calls go to Gemini.';
-  if (!routes.claudeCode.signIn) return 'Claude Code is installed but not signed in on this computer (run claude and sign in), so these calls go to Gemini.';
+  if (!routes.claudeCode.program) return 'Claude Code is not installed on this computer (no claude on PATH), so these calls go to your own keys, in their order.';
+  if (!routes.claudeCode.signIn) return 'Claude Code is installed but not signed in on this computer (run claude and sign in), so these calls go to your own keys, in their order.';
   return routes.useClaudeCode
     ? 'Claude Code is installed and signed in on this computer: these calls go through it first.'
     : 'Claude Code is installed and signed in on this computer, and is not used while this is off.';

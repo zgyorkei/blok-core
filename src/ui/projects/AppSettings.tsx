@@ -8,8 +8,9 @@
  * way the AI calls go. "Use Claude Code's sign-in" is on unless switched off:
  * the calls Claude can answer then go first through the Claude Code installed
  * and signed in on this computer, on the person's Claude plan, and only then
- * to Gemini with its key. The app never reads that sign-in; it only looks
- * whether Claude Code is here (electron/ai/claudeCode.cjs).
+ * to the own keys (AICP.AI-KEYS, AiKeysSettings.tsx), in the order listed. The
+ * app never reads that sign-in; it only looks whether Claude Code is here
+ * (electron/ai/claudeCode.cjs).
  */
 
 import React, {useEffect, useState} from 'react';
@@ -17,6 +18,7 @@ import {Settings, X} from 'lucide-react';
 import {claudeCodeState, taskLabel} from '../../data/aiRoutes';
 import {AiKeyConfig, AiRoutes, StreetViewConfig} from '../../types/items';
 import {appIdentity} from '../../app/identity';
+import {AiKeysSettings} from './AiKeysSettings';
 
 /** The variables the keys are read from when the bridge does not name them (electron/settings.cjs). */
 const GEMINI_KEY_VARIABLE = 'GEMINI_API_KEY';
@@ -84,8 +86,7 @@ export const AppSettings: React.FC<{onClose: () => void}> = ({onClose}) => {
                   <span className="text-slate-100 font-semibold">Use Claude Code&apos;s sign-in</span>
                   <span className="block text-[11px] text-slate-400">
                     The AI calls Claude can answer go first through the Claude Code installed and signed in on this computer, and count against your Claude plan.
-                    When one cannot be answered that way, it goes on as before, to Gemini with the key in <span className="font-mono">{geminiVariable}</span>.
-                    Off, everything goes as before.
+                    When one cannot be answered that way, it goes on to your own keys below, in their order. Off, the calls go to your own keys only.
                   </span>
                 </span>
               </label>
@@ -100,25 +101,27 @@ export const AppSettings: React.FC<{onClose: () => void}> = ({onClose}) => {
                   </div>
                 ))}
                 <div>
-                  Images are still made with Gemini and the key in <span className="font-mono">{geminiVariable}</span>: Claude does not make images.
+                  Images are still made with Gemini, its key saved below or in <span className="font-mono">{geminiVariable}</span>: Claude does not make images.
                 </div>
               </div>
               <div className="text-[11px] text-slate-400 space-y-0.5" data-testid="key-variables">
                 <div className="text-slate-200">Keys</div>
                 <div data-testid="gemini-key-variable">
-                  The Gemini key comes from the environment variable <span className="font-mono text-slate-200">{geminiVariable}</span>
-                  {aiKey ? (aiKey.hasKey ? ' (set)' : ' (not set)') : ''}.
+                  The Gemini key comes from the environment variable <span className="font-mono text-slate-200">{geminiVariable}</span> or is saved below
+                  {aiKey ? (aiKey.hasKey ? ' (set)' : ' (not set, or locked)') : ''}.
                 </div>
                 {streetViewBridge && (
                   <div data-testid="street-view-key-variable">
-                    The Street View key (Google Maps Platform) comes from <span className="font-mono text-slate-200">{streetViewVariable}</span>
-                    {streetViewKey ? (streetViewKey.hasKey ? ' (set)' : ' (not set)') : ''}.
+                    The Street View key (Google Maps Platform) comes from <span className="font-mono text-slate-200">{streetViewVariable}</span> or is saved below
+                    {streetViewKey ? (streetViewKey.hasKey ? ' (set)' : ' (not set, or locked)') : ''}.
                   </div>
                 )}
                 <div>
-                  Neither key is kept by the app or in a project, and none can be typed here: set the variable, then restart the app.
+                  No key is kept in a project. A variable is read when the app starts and wins over a key saved below; a saved key is kept only in the
+                  app&apos;s locked keys&apos; file.
                 </div>
               </div>
+              <AiKeysSettings useClaudeCode={routes.useClaudeCode} />
               <p className="text-[11px] text-slate-500">
                 {appIdentity().name} never reads Claude Code&apos;s sign-in: it starts Claude Code, which signs in itself. A call that fails or is passed over leaves one line
                 in <span className="font-mono">{routes.log}</span> in the data folder: the time, the task, the route and the first line of the error, never a

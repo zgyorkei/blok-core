@@ -715,6 +715,73 @@ export interface AiRoutes {
   log: string;
 }
 
+/** One field of an own key's entry (AICP.AI-KEYS, electron/ai/keys.cjs): never a key, only whether it is set and from where. */
+export interface AiKeyField {
+  name: string;
+  label: string;
+  /** A key: typed in, never shown back. */
+  secret: boolean;
+  required: boolean;
+  placeholder: string | null;
+  /** A choice of fixed values (the OpenAI-compatible presets), each with its label. */
+  choices: {id: string; label: string}[] | null;
+  /** The variables it is read from, in turn: they win over what is saved. */
+  variables: string[];
+  /** The variable it came from now, if one did. */
+  variable: string | null;
+  /** Where its value came from now: a variable, the locked file (a key), the settings (the rest), or nowhere. */
+  source: 'variable' | 'file' | 'settings' | null;
+  /** Whether it has a value now, a key saved in the locked file while it is locked included. */
+  set: boolean;
+  /** A plain field's value; always null for a key. */
+  value: string | null;
+  /** A key saved in the open file: its last four characters, to tell one from another. */
+  ends: string | null;
+}
+
+/** One entry of the own keys: a route the AI calls can take (or Street View's key), as Settings shows it. */
+export interface AiKeyEntry {
+  id: string;
+  label: string;
+  /** Whether it is an AI route in the order; Street View's key is not. */
+  route: boolean;
+  /** Ready, its key in the locked file while that is locked, set but lacking a field, or not set at all. */
+  state: 'ready' | 'locked' | 'incomplete' | 'not-set';
+  /** What an incomplete entry lacks, in words. */
+  lacking: string | null;
+  /** Where its key is made, in words. */
+  keyNote: string;
+  /** What the service does with what is sent to it: for the person to judge before client data goes there. */
+  dataNote: string;
+  fields: AiKeyField[];
+}
+
+/** The own keys, as the page is shown them: never a key. */
+export interface AiKeysState {
+  /** What the app's own variables start with ('AICP' reads AICP_ANTHROPIC_API_KEY). */
+  envPrefix: string;
+  /** The locked file in the data folder: whether it is there, and open now. */
+  file: {exists: boolean; unlocked: boolean};
+  /** "Not now" was chosen: until the app is closed, calls go on without the file. */
+  notNow: boolean;
+  /** The routes' ids in the order they are asked in, after Claude Code's sign-in. */
+  order: string[];
+  entries: AiKeyEntry[];
+}
+
+/** What a change to the own keys answers: their state now, and what went wrong, in words to show. */
+export interface AiKeysAnswer {
+  state: AiKeysState;
+  error?: string;
+}
+
+/** A call that wants the locked file opened: which task, for which route. */
+export interface AiKeysWanted {
+  task: string;
+  route: string;
+  label: string;
+}
+
 /** What a report is about: a project or a site, or a reading in a new one's dialog (the last that failed, without a job). */
 export type ReportRequest = {kind: 'project' | 'site'; id: string} | {kind: 'plan-reading' | 'site-reading'; jobId?: string | null};
 
@@ -751,7 +818,7 @@ export interface RenderUsage {
   outputByKind: Record<string, number>;
 }
 
-/** The Gemini key's state (electron/settings.cjs): never the key, which comes from the environment. */
+/** The Gemini key's state (electron/settings.cjs): never the key, which comes from the environment or the open keys' file. */
 export interface AiKeyConfig {
   hasKey: boolean;
   /** The environment variable the key is read from, for the screens to name. */
@@ -762,7 +829,7 @@ export interface AiKeyConfig {
 
 export interface StreetViewConfig {
   hasKey: boolean;
-  /** The environment variable the Google Maps key is read from, for the screen to name. */
+  /** The environment variable the Google Maps key is read from, for the screen to name; Settings can keep one too. */
   keyVariable: string;
   /** Billable tile requests made since the app started. */
   tileRequests: number;

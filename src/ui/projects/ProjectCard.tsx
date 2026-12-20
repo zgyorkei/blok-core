@@ -5,6 +5,7 @@
 
 import React, {useState} from 'react';
 import {AlertTriangle, ClipboardList, Copy, Download, FolderOpen, Globe, Loader2, Pencil, Trash2} from 'lucide-react';
+import {choosesItemMode} from '../../app/itemModes';
 import {formatTotals} from '../../data/itemGrouping';
 import {MAX_PROJECT_NAME} from '../../projects/format';
 import {ItemMode} from '../../types/items';
@@ -146,10 +147,12 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           />
         )}
 
-        {/* Which item lists and functions it has: chosen here, fixed while it is open. */}
-        <div className="mt-1.5" data-testid="project-item-mode">
-          <ItemModeSwitch value={summary.itemMode} onChange={onItemMode} disabled={busy} label={`Type of `} />
-        </div>
+        {/* Which item lists and functions it has: chosen here, fixed while it is open. An app of one kind has no choice to show. */}
+        {choosesItemMode() && (
+          <div className="mt-1.5" data-testid="project-item-mode">
+            <ItemModeSwitch value={summary.itemMode} onChange={onItemMode} disabled={busy} label={`Type of `} />
+          </div>
+        )}
 
         <div className="mt-1.5 text-[11px] text-slate-400 space-y-0.5">
           <div>

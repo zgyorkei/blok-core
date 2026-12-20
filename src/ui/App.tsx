@@ -16,6 +16,7 @@ import { bootstrapProjects } from '../projects/bootstrap';
 import { projectKind } from '../projects/kinds';
 import { ProjectStore } from '../projects/store';
 import { appIdentity } from '../app/identity';
+import { AiKeysPrompt } from './AiKeysPrompt';
 
 export interface ProjectListProps {
   store: ProjectStore;
@@ -36,7 +37,17 @@ type Screen =
   | { kind: 'list' }
   | { kind: 'open'; type: string; document: unknown };
 
-export function App({ list: List, store = projectStore }: AppProps) {
+/** The app: its screens, and above them the passphrase a call can ask for (AICP.AI-KEYS, AiKeysPrompt.tsx). */
+export function App(props: AppProps) {
+  return (
+    <>
+      <Screens {...props} />
+      <AiKeysPrompt />
+    </>
+  );
+}
+
+function Screens({ list: List, store = projectStore }: AppProps) {
   const [screen, setScreen] = useState<Screen>({ kind: 'loading' });
   const [attempt, setAttempt] = useState(0);
 

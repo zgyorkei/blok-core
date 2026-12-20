@@ -50,10 +50,10 @@ module.exports = {
         showBotCheck: options?.showBotCheck === true && !refresh,
         // A product added, not a price refreshed: a size its page's data lacks is read with the shop's
         // learnt recipe, learnt now where the shop has none: asked of Claude through Claude Code's own
-        // sign-in first, then of Gemini with the key for Google's own endpoint.
+        // sign-in first, then of the own keys' routes in the order Settings lists them (AICP.AI-KEYS).
         sizes: refresh
           ? null
-          : {file: path.join(ctx.userData(), 'shop-recipes', 'measure.json'), apiKey: sizeTeachingKey(), claude: appAi().claude(), aiLog: appAi().log},
+          : {file: path.join(ctx.userData(), 'shop-recipes', 'measure.json'), apiKey: sizeTeachingKey(), claude: appAi().claude(), keyRoutes: appAi().keyRoutes, aiLog: appAi().log},
       });
     });
 

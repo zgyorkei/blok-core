@@ -29,6 +29,8 @@ const MAX_LINE = 200;
 const SECRETS = [
   /sk-ant-[A-Za-z0-9_-]+/g,
   /AIza[A-Za-z0-9_-]{16,}/g,
+  // OpenAI's, OpenRouter's and Groq's keys, GitHub's tokens (AICP.AI-KEYS: the own keys' routes).
+  /\b(sk|gsk|ghp|gho|ghs|github_pat)[-_][A-Za-z0-9_-]{8,}/g,
   /\b(Bearer|Basic)\s+[A-Za-z0-9._~+/=-]+/gi,
   /\b(x-goog-api-key|x-api-key|authorization|api[_-]?key|token|secret|password)\b\s*[:=]\s*\S+/gi,
   /[A-Za-z0-9_+/=-]{40,}/g,

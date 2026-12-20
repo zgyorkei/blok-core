@@ -3,6 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import type {ItemMode} from '../types/items';
+
 /**
  * Who the app is: its name, ids, folders and ports. The app registers it once
  * at start, before anything reads it; the shells, the project list and the
@@ -30,14 +32,32 @@ export interface AppIdentity {
   about?: string;
   /** What its environment settings start with ('BLOKAI' reads BLOKAI_USER_DATA); the name in capitals when absent. */
   envPrefix?: string;
+  /**
+   * AICP.AI-KEYS: what the own AI keys' variables start with ('AICP' reads AICP_ANTHROPIC_API_KEY); its envPrefix
+   * when absent. GEMINI_API_KEY and GOOGLE_MAPS_API_KEY are read after them, as before.
+   */
+  aiEnvPrefix?: string;
   /** The data folders and setting prefixes it had under earlier names, newest first: moved in from and still read. */
   legacy?: {folders?: string[]; envPrefixes?: string[]};
+  /**
+   * The kinds of project the app offers: ['industrial'] for an app of workplaces only, ['domestic'] for homes
+   * only. With one kind the project list leaves out the Domestic or Industrial switch (on the list, a
+   * project's card and a new project from plan documents), starts every new project as that kind and
+   * offers only its samples. With both, or when absent, the switch is shown as it always was.
+   */
+  itemModes?: ItemMode[];
 }
 
 let identity: AppIdentity | null = null;
 
+const KINDS: readonly string[] = ['domestic', 'industrial'];
+
 /** Registers the app's identity; a second registration replaces the first. */
 export function registerAppIdentity(app: AppIdentity): void {
+  const modes: unknown = app.itemModes;
+  if (modes !== undefined && (!Array.isArray(modes) || modes.length === 0 || modes.some((mode) => !KINDS.includes(mode)))) {
+    throw new TypeError(`An app identity's itemModes lists 'domestic', 'industrial' or both, not ${JSON.stringify(modes)}.`);
+  }
   identity = app;
 }
 
