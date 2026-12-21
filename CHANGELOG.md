@@ -1,10 +1,12 @@
 # Changelog
 
-## 0.6.3
+## 0.6.4
 
-The Blender module runs in plain Node, with no Electron, so a local service can
-run the item designer (BLOK.WEB.DESIGNER-NODE). Nothing the desktop app does
-changes.
+The plain-Node Blender module: the Blender module runs in plain Node, with no
+Electron, so a local service can run the item designer (BLOK.WEB.DESIGNER-NODE,
+released by BLOK.CORE.BLENDER-PLAIN-NODE-RELEASE). Nothing the desktop app does
+changes. Built on 0.6.3; the v0.6.3 tag does not hold this change, which was
+merged to main beside it.
 
 - `electron/blender/index.cjs`: `electron` is no longer required as the module
   loads; Electron's `app` and `net` are taken only where needed, and only when
@@ -25,6 +27,8 @@ changes.
 - `choose()` makes the data folder if it is not there yet.
 - `test/electron/blenderPlain.test.ts` runs the module in a Node process whose
   `require('electron')` throws (`blenderPlain.fixture.cjs`).
+
+## 0.6.3
 
 The browser-only build can add an item from a shop's product link through a
 collector service on this computer, which an app sets as the items bridge
