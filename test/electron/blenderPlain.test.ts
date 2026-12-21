@@ -45,7 +45,8 @@ beforeAll(() => {
   fs.mkdirSync(ROOT, {recursive: true});
   const env: NodeJS.ProcessEnv = {...process.env, LOCALAPPDATA: path.join(ROOT, 'local'), APPDATA: path.join(ROOT, 'roaming'), ProgramFiles: path.join(ROOT, 'programs')};
   for (const name of Object.keys(env)) if (/^BLOKAI_|^BLENDER/i.test(name)) delete env[name];
-  out = JSON.parse(execFileSync(process.execPath, [FIXTURE, ROOT], {env, encoding: 'utf8', timeout: 60_000}).trim().split('\n').at(-1) ?? '{}');
+  const parsed: unknown = JSON.parse(execFileSync(process.execPath, [FIXTURE, ROOT], {env, encoding: 'utf8', timeout: 60_000}).trim().split('\n').at(-1) ?? '{}');
+  out = parsed as Out;
 });
 
 afterAll(() => {
