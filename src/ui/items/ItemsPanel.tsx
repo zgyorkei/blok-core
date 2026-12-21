@@ -7,8 +7,10 @@
  * The item registry sidebar: add items from a product URL, inspect what
  * was collected, correct it, and place it on the plan.
  *
- * Collection needs a browser, so it only works in the desktop build. In the
- * browser build the URL form is replaced by manual entry, which is also the
+ * Collection needs a browser: the desktop app's own, or in the browser build
+ * a collector service on this computer, where the app set one
+ * (app/itemsBridge); the panel says what keeps the page from it. Without
+ * either the URL form is replaced by manual entry, which is also the
  * fallback whenever a page does not publish usable dimensions.
  */
 
@@ -63,6 +65,7 @@ import {AttachmentRelation, ItemCategory, Item, ItemMode} from '../../types/item
 import {ParapetPlacement} from '../../types/terrace';
 import {UseItemsResult} from '../hooks/useItems';
 import {UseFlooringResult} from '../hooks/useFlooring';
+import {useItemsBridge} from '../hooks/useItemsBridge';
 import {ItemLightingCard} from './ItemLightingCard';
 import {ItemModelCard} from './ItemModelCard';
 import {ProductFinder} from './ProductFinder';
@@ -418,7 +421,8 @@ export const ItemsPanel: React.FC<ItemsPanelProps> = ({
   vendorChoice,
   onVendorChoice,
 }) => {
-  const bridge = typeof window !== 'undefined' ? window.desktop?.items : undefined;
+  // The desktop app's bridge, or in a browser the collector service an app set, with what keeps the page from it.
+  const {bridge, web, missing, check} = useItemsBridge();
   const canCollect = Boolean(bridge);
   const canFind = Boolean(typeof window !== 'undefined' && window.desktop?.products && vendorChoice && onVendorChoice);
   const [model, setModel] = useState('');
@@ -592,6 +596,8 @@ export const ItemsPanel: React.FC<ItemsPanelProps> = ({
       setError(err instanceof Error ? err.message : String(err));
     } finally {
       setBusy(false);
+      // The collector service may have been started or stopped since the panel asked.
+      if (web) check();
     }
   };
 
@@ -749,6 +755,12 @@ export const ItemsPanel: React.FC<ItemsPanelProps> = ({
           {!canCollect && (
             <p className="text-[11px] text-amber-300/90 leading-relaxed">
               URL import drives a real browser, so it only runs in the desktop app. Use manual entry below.
+            </p>
+          )}
+          {/* In a browser: what keeps the page from the collector service, unless a read just said the same. */}
+          {web && missing && missing !== error && !busy && (
+            <p className="text-[11px] text-amber-300/90 leading-relaxed" data-testid="collector-missing">
+              {missing} Until then, use manual entry below.
             </p>
           )}
           {busy && (

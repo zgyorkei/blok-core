@@ -26,6 +26,7 @@ import {
 import {typedPrice} from '../data/itemGrouping';
 import {RoomData} from '../types/floorplan';
 import {UseFlooringResult} from './hooks/useFlooring';
+import {useItemsBridge} from './hooks/useItemsBridge';
 
 interface RoomFlooringCardProps {
   room: RoomData;
@@ -35,7 +36,8 @@ interface RoomFlooringCardProps {
 }
 
 export const RoomFlooringCard: React.FC<RoomFlooringCardProps> = ({room, flooring, fallbackCurrency}) => {
-  const bridge = typeof window !== 'undefined' ? window.desktop?.items : undefined;
+  // The desktop app's bridge, or in a browser the collector service an app set, with what keeps the page from it.
+  const {bridge, web, missing, check} = useItemsBridge();
   const canCollect = Boolean(bridge);
   const current = flooring.get(room.id);
 
@@ -65,6 +67,8 @@ export const RoomFlooringCard: React.FC<RoomFlooringCardProps> = ({room, floorin
       setError(err instanceof Error ? err.message : String(err));
     } finally {
       setBusy(false);
+      // The collector service may have been started or stopped since the card asked.
+      if (web) check();
     }
   };
 
@@ -242,6 +246,11 @@ export const RoomFlooringCard: React.FC<RoomFlooringCardProps> = ({room, floorin
           {!canCollect && (
             <p className="text-[10px] text-amber-300/90">
               Reading a product page needs the desktop app. Enter the details by hand instead.
+            </p>
+          )}
+          {web && missing && missing !== error && !busy && (
+            <p className="text-[10px] text-amber-300/90" data-testid="flooring-collector-missing">
+              {missing} Until then, enter the details by hand.
             </p>
           )}
           {error && (

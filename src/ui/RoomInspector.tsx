@@ -21,6 +21,7 @@ import { BalustradeCard } from './BalustradeCard';
 import { RoomFlooringCard } from './RoomFlooringCard';
 import { inspectorCards } from './workspace/extensions';
 import { RoomVisualiserModal } from './RoomVisualiserModal';
+import { itemsBridge } from '../app/itemsBridge';
 import {
   DoorOpen,
   Sparkles,
@@ -160,10 +161,7 @@ export const RoomInspector: React.FC<RoomInspectorProps> = ({
               const placed = itemsInRoom(items, room.id);
               const {totals, unpricedCount} = sumPrices(placed);
               const floor = flooring.get(room.id);
-              const floorThumb =
-                floor?.imageFile && typeof window !== 'undefined' && window.desktop?.items
-                  ? window.desktop.items.mediaUrl(floor.imageFile)
-                  : null;
+              const floorThumb = floor?.imageFile ? (itemsBridge()?.mediaUrl(floor.imageFile) ?? null) : null;
 
               return (
                 <button
