@@ -1,10 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.6.2
 
 XXXLutz (xxxlutz.hu), Mömax (moemax.hu) and Möbelix (moebelix.hu), one
 platform, are stores items are added from, and their bot check is put on
-screen for the user to pass himself (BLOK.STORES.HU-FURNITURE.XXXL-GROUP).
+screen for the user to pass himself (BLOK.STORES.HU-FURNITURE.XXXL-GROUP,
+released by BLOK.STORES.HU-FURNITURE.XXXL-RELEASE). Built on 0.6.1.
 
 - `electron/scraper/shops.cjs`: `XXXLUTZ`, `MOMAX` and `MOBELIX`, one reader
   for the group. It gives the page's heading as the name (a group's JSON-LD
