@@ -1,11 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.6.3
 
 The browser-only build can add an item from a shop's product link through a
 collector service on this computer, which an app sets as the items bridge
-(BLOK.WEB.COLLECT-LINK.CORE). The desktop app is unchanged: its own
-`window.desktop.items` stays the bridge.
+(BLOK.WEB.COLLECT-LINK.CORE, released by BLOK.WEB.COLLECT-LINK.PAGE). The
+desktop app is unchanged: its own `window.desktop.items` stays the bridge.
+Built on 0.6.2.
 
 - `src/app/itemsBridge.ts`: `itemsBridge()` is `window.desktop.items` where the
   page runs in the desktop app, else the web bridge an app set with
