@@ -14,6 +14,11 @@
  * against the checksum Blender publishes, and unpacks it with the system's
  * own tar into the app's machine folder (%LOCALAPPDATA%\<its data folder>\blender), where app updates leave it.
  *
+ * It also loads and works in plain Node, with no Electron (a local service, a spec): Electron's app and net are taken
+ * only when needed. There the data folder is <PREFIX>_DATA_FOLDER (BLOKAI_DATA_FOLDER) when set, else
+ * %APPDATA%\<its data folder>; <PREFIX>_BLENDER (BLOKAI_BLENDER), a path to a blender.exe, is the first copy looked for
+ * among those found; and the download refuses with a plain message, since only the desktop app makes it.
+ *
  * A render job is a folder: scene.json, the pieces' models and the room's
  * textures beside it, and render.py, copied out of the app's archive for
  * Blender to read. Blender writes its pictures into the same folder. One job
@@ -22,13 +27,28 @@
 
 'use strict';
 
-const {app, net} = require('electron');
 const crypto = require('node:crypto');
 const {spawn, spawnSync} = require('node:child_process');
 const fs = require('node:fs');
+const os = require('node:os');
 const path = require('node:path');
 const readline = require('node:readline');
-const {machineFolder} = require('../dataFolder.cjs');
+const {folderName, machineFolder} = require('../dataFolder.cjs');
+const {env, envPrefixes, hasAppIdentity} = require('../identity.cjs');
+
+/**
+ * Electron's app and net, when this runs in the desktop app's main process; null in plain Node (a local service,
+ * a spec), where `electron` is missing or is only the npm package's path to the program. Taken when needed, never
+ * as the module loads, so everything here but the download works without it.
+ */
+function electron() {
+  try {
+    const loaded = require('electron');
+    return loaded && typeof loaded === 'object' && loaded.app ? loaded : null;
+  } catch {
+    return null;
+  }
+}
 
 const VERSION = '4.5.15';
 const SERIES = '4.5';
@@ -40,9 +60,40 @@ const DOWNLOAD_BYTES = 398_649_826;
 /** The system's own tar: Windows has had one since 2018; Git's, which may come first on PATH, misreads drive letters. */
 const TAR = process.platform === 'win32' ? path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'tar.exe') : 'tar';
 
-const base = () => path.join(machineFolder(process.env.LOCALAPPDATA || app.getPath('userData')), 'blender');
+/** An environment setting of the app's (BLOKAI_BLENDER, by its identity's prefix), quotes and blanks off; undefined when none or no identity. */
+function setting(name) {
+  const value = hasAppIdentity() ? env(name) : undefined;
+  return value ? value.trim().replace(/^"(.*)"$/, '$1').trim() || undefined : undefined;
+}
+
+/**
+ * The app's data folder, where its choice of Blender is kept: <PREFIX>_DATA_FOLDER (BLOKAI_DATA_FOLDER) when that
+ * is set; else Electron's userData, in the desktop app; else, in plain Node, %APPDATA%\<its data folder>, the
+ * folder the desktop app's userData is.
+ */
+function dataFolder() {
+  const set = setting('DATA_FOLDER');
+  if (set) return path.resolve(set);
+  const desktop = electron();
+  if (desktop) return desktop.app.getPath('userData');
+  return path.join(process.env.APPDATA || path.join(os.homedir(), '.config'), folderName());
+}
+
+// The machine's own folder is %LOCALAPPDATA%'s (where the desktop app fetched Blender to), the data folder only where that is unset.
+const base = () => path.join(machineFolder(process.env.LOCALAPPDATA || dataFolder()), 'blender');
 const ownCopy = () => path.join(base(), `blender-${VERSION}-windows-x64`, 'blender.exe');
-const choiceFile = () => path.join(app.getPath('userData'), 'blender.json');
+const choiceFile = () => path.join(dataFolder(), 'blender.json');
+
+/** Why the download is not made here, for a caller with no Electron: it is the desktop app's to make. */
+const desktopOnly = () =>
+  `Blender is not set up on this machine, and only the desktop app fetches it: set it up there (Settings, Blender), or point ${hasAppIdentity() ? `${envPrefixes()[0]}_BLENDER` : 'BLENDER'} at a blender.exe (4.2 or newer).`;
+
+/** Electron's net, for the download only. */
+function netOf() {
+  const net = electron()?.net;
+  if (!net) throw new Error(desktopOnly());
+  return net;
+}
 
 /** The copy chosen in the app, if one was. */
 function chosen() {
@@ -54,9 +105,11 @@ function chosen() {
   }
 }
 
-/** Copies of Blender already on this machine: another app's portable one, an installed one. */
+/** Copies of Blender already on this machine: the one <PREFIX>_BLENDER names (BLOKAI_BLENDER), another app's portable one, an installed one. */
 function found() {
   const out = [];
+  const named = setting('BLENDER');
+  if (named && fs.existsSync(named)) out.push(path.resolve(named));
   const portable = path.join(process.env.LOCALAPPDATA || '', 'BrickBudgetArt', 'blender');
   for (const root of [portable, path.join(process.env.ProgramFiles || 'C:\\Program Files', 'Blender Foundation')]) {
     let names;
@@ -111,6 +164,7 @@ function status() {
 function choose(exe) {
   const version = versionOf(exe);
   if (!usable(version)) throw new Error(version ? `Blender ${version.text} is not one the app can render with: 4.2 to 4.x are.` : 'That is not a Blender program.');
+  fs.mkdirSync(path.dirname(choiceFile()), {recursive: true});
   fs.writeFileSync(choiceFile(), JSON.stringify({path: exe}, null, 2));
   return {...locate(true), ...status()};
 }
@@ -119,7 +173,7 @@ function choose(exe) {
 async function download(target, onEvent) {
   const part = `${target}.part`;
   const have = fs.existsSync(part) ? fs.statSync(part).size : 0;
-  const response = await net.fetch(`${URL_BASE}/${ZIP}`, {headers: have ? {Range: `bytes=${have}-`} : {}});
+  const response = await netOf().fetch(`${URL_BASE}/${ZIP}`, {headers: have ? {Range: `bytes=${have}-`} : {}});
   if (!response.ok && response.status !== 206) throw new Error(`download.blender.org answered ${response.status}.`);
   const resumed = response.status === 206;
   const total = Number(response.headers.get('content-length') || 0) + (resumed ? have : 0) || DOWNLOAD_BYTES;
@@ -146,7 +200,7 @@ async function download(target, onEvent) {
 
 /** The checksum Blender publishes for the download, from its .sha256 list. */
 async function publishedChecksum() {
-  const response = await net.fetch(`${URL_BASE}/blender-${VERSION}.sha256`);
+  const response = await netOf().fetch(`${URL_BASE}/blender-${VERSION}.sha256`);
   if (!response.ok) throw new Error(`The checksum list could not be read: download.blender.org answered ${response.status}.`);
   const line = (await response.text()).split('\n').find((each) => each.trim().endsWith(ZIP));
   const sum = line?.trim().split(/\s+/)[0];
@@ -169,6 +223,8 @@ function checksumOf(file) {
 async function install(onEvent) {
   const at = locate(true);
   if (at) return status();
+  // Refused before anything is made or fetched: with no Electron there is no download to make.
+  netOf();
   if (current) throw new Error('Blender is busy; it can wait its turn.');
   current = {kind: 'install'};
   try {

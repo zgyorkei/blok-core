@@ -1,5 +1,31 @@
 # Changelog
 
+## Unreleased
+
+The Blender module runs in plain Node, with no Electron, so a local service can
+run the item designer (BLOK.WEB.DESIGNER-NODE). Nothing the desktop app does
+changes.
+
+- `electron/blender/index.cjs`: `electron` is no longer required as the module
+  loads; Electron's `app` and `net` are taken only where needed, and only when
+  `require('electron')` gives the real ones (the npm package's path to the
+  program, or no package at all, is plain Node).
+- The data folder, where the chosen Blender (`blender.json`) is kept, is
+  `<PREFIX>_DATA_FOLDER` when set (BLOKAI_DATA_FOLDER, by the app identity's
+  prefix), else Electron's `userData` in the desktop app, else, in plain Node,
+  `%APPDATA%\<the app's data folder>`, the folder `userData` is. The machine's
+  own folder is still `%LOCALAPPDATA%`'s, where the desktop app fetched Blender
+  to; the data folder stands in for it only where that is unset.
+- `<PREFIX>_BLENDER` (BLOKAI_BLENDER), a path to a blender.exe, is the first
+  copy looked for among those found (source `found`, after the chosen and the
+  app's own); a path that is missing, or is not Blender 4.2 or newer, is passed
+  over like any other.
+- `install()` with no Electron refuses before it makes or fetches anything,
+  saying that only the desktop app fetches Blender and where else to point it.
+- `choose()` makes the data folder if it is not there yet.
+- `test/electron/blenderPlain.test.ts` runs the module in a Node process whose
+  `require('electron')` throws (`blenderPlain.fixture.cjs`).
+
 ## 0.6.2
 
 XXXLutz (xxxlutz.hu), Mömax (moemax.hu) and Möbelix (moebelix.hu), one
