@@ -62,7 +62,11 @@ export interface DesktopBridge {
   };
   versions: {chrome: string; electron: string; node: string};
   items?: {
-    collect: (url: string, options?: {headless?: boolean; skipImage?: boolean}) => Promise<CollectedProduct>;
+    /**
+     * Reads a product page. `showBotCheck`: the user pasted this link just now, so a bot check he can pass himself
+     * (the XXXLutz group's shops) is put on screen for him to pass instead of failing the read.
+     */
+    collect: (url: string, options?: {headless?: boolean; skipImage?: boolean; showBotCheck?: boolean}) => Promise<CollectedProduct>;
     mediaUrl: (file: string) => string;
     /**
      * Stores a picture the page made from a product photo, its cut-out, in the

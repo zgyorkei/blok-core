@@ -379,7 +379,8 @@ describe('RS Bútor among the vendors', () => {
     const before = [...FIRST_PRESETS, 'DIEGO'];
     const vendors = PRESETS.filter((preset) => before.includes(preset.name)).map((preset) => ({id: `${preset.name.toLowerCase()}-domestic`, name: preset.name, kind: 'website', mode: 'domestic', url: preset.url}));
     fs.writeFileSync(path.join(dir, 'vendors.json'), JSON.stringify({version: 1, offered: before, vendors}));
-    expect(createVendorStore(dir).list('domestic').map((vendor) => vendor.name)).toEqual([...before, 'RS Bútor']);
+    // the XXXLutz group, listed after it, reaches the list too (shopXxxl.test.ts)
+    expect(createVendorStore(dir).list('domestic').map((vendor) => vendor.name)).toEqual([...before, 'RS Bútor', 'XXXLutz', 'Mömax', 'Möbelix']);
     const kept = JSON.parse(fs.readFileSync(path.join(dir, 'vendors.json'), 'utf8')) as {offered: string[]};
     expect(kept.offered).toEqual(PRESETS.map((preset) => preset.name));
   });
@@ -389,7 +390,8 @@ describe('RS Bútor among the vendors', () => {
     fs.mkdirSync(dir, {recursive: true});
     const vendors = [{id: 'rs-abc', name: 'RS', kind: 'website', mode: 'domestic', url: 'https://rs.hu/'}];
     fs.writeFileSync(path.join(dir, 'vendors.json'), JSON.stringify({version: 1, offered: [...FIRST_PRESETS, 'DIEGO'], vendors}));
-    expect(createVendorStore(dir).list('domestic').map((vendor) => vendor.id)).toEqual(['rs-abc']);
+    // the XXXLutz group's shops, at other addresses, are added beside it
+    expect(createVendorStore(dir).list('domestic').map((vendor) => vendor.id)).toEqual(['rs-abc', 'xxxlutz-domestic', 'momax-domestic', 'mobelix-domestic']);
   });
 
   it('is never searched: the finder says to add its products by their link', async () => {

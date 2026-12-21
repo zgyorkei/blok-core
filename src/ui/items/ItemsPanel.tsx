@@ -573,7 +573,8 @@ export const ItemsPanel: React.FC<ItemsPanelProps> = ({
     setNotice(null);
 
     try {
-      const collected = await bridge.collect(target);
+      // A link pasted just now: a bot check the user can pass himself is put on screen for him (the XXXLutz group's).
+      const collected = await bridge.collect(target, {showBotCheck: true});
       const created = registry.addFromCollected(collected);
       registry.select(created.id);
       setUrl('');

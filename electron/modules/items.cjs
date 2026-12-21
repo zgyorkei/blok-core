@@ -46,6 +46,8 @@ module.exports = {
         mediaDir: mediaDir(),
         headless: options?.headless === true,
         skipImage: refresh,
+        // A link the user just pasted: a bot check he can pass himself (the XXXLutz group's) is put on screen for him.
+        showBotCheck: options?.showBotCheck === true && !refresh,
         // A product added, not a price refreshed: a size its page's data lacks is read with the shop's
         // learnt recipe, learnt now where the shop has none: asked of Claude through Claude Code's own
         // sign-in first, then of the own keys' routes in the order Settings lists them (AICP.AI-KEYS).
