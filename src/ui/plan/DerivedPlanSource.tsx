@@ -15,12 +15,13 @@ import {APARTMENT_DATA} from '../../data/floorplanData';
 import {isSamplePlan} from '../../data/startingPlan';
 import {PlanStage} from '../../types/floorplan';
 import {PageRole, PlanDocumentRef} from '../../types/planDocuments';
+import {itemsBridge} from '../../app/itemsBridge';
 
 const m2 = (value: number | undefined) => (value === undefined ? '—' : `${value.toFixed(2).replace('.', ',')} m²`);
 
 /** A stage's picture, from the media folder; null where there is none to show. */
 function pictureUrl(stage: PlanStage): string | null {
-  const bridge = typeof window !== 'undefined' ? window.desktop?.items : undefined;
+  const bridge = itemsBridge();
   return stage.imageFile && bridge ? bridge.mediaUrl(stage.imageFile) : null;
 }
 

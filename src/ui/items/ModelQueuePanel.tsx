@@ -19,6 +19,7 @@ import {AlertTriangle, Box, Check, ChevronDown, ChevronUp, Loader2, SkipForward,
 import {describeDuration, ModelProduct, piecesWithoutModelSource, productSeconds} from '../../data/modelQueue';
 import {ModelJob, ModelQueue} from '../hooks/useModelQueue';
 import {Item, ModelToolProgress} from '../../types/items';
+import {itemsBridge} from '../../app/itemsBridge';
 
 const STEPS: Record<string, string> = {
   unpack: 'Unpacking the 3D model tool, the first time only',
@@ -307,7 +308,7 @@ export const ModelsDialog: React.FC<{queue: ModelQueue; items: Item[]; open: boo
   }, [open]);
   if (!open || !queue.available) return null;
 
-  const mediaUrl = window.desktop?.items?.mediaUrl;
+  const mediaUrl = itemsBridge()?.mediaUrl;
   const picked = photos.filter((photo) => chosen.has(photo));
   const none = piecesWithoutModelSource(items);
   const running = Boolean(queue.current) || queue.jobs.some((job) => job.state === 'waiting');

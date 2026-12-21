@@ -18,6 +18,7 @@ import {useEffect, useMemo, useRef} from 'react';
 import {analysePhoto, APPEARANCE_VERSION, PhotoAnalysis} from '../../data/productImage';
 import {Item, ItemAppearance} from '../../types/items';
 import {UseItemsResult} from './useItems';
+import {itemsBridge} from '../../app/itemsBridge';
 
 /** Photos are read at most this big on their longer side: plenty for a mask and the colours. */
 const MAX_SIDE = 800;
@@ -131,7 +132,8 @@ export function useProductAppearance(items: Item[], applyToPhoto: UseItemsResult
   apply.current = applyToPhoto;
 
   useEffect(() => {
-    const bridge = typeof window !== 'undefined' ? window.desktop?.items : undefined;
+    // A cut-out is kept in the media folder: the desktop app's only, as the web bridge has no saveMedia.
+    const bridge = itemsBridge();
     const saveMedia = bridge?.saveMedia;
     if (!bridge || !saveMedia) return undefined;
     const files = key ? key.split('|').filter((file) => !failed.current.has(file)) : [];

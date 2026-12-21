@@ -1,5 +1,34 @@
 # Changelog
 
+## Unreleased
+
+The browser-only build can add an item from a shop's product link through a
+collector service on this computer, which an app sets as the items bridge
+(BLOK.WEB.COLLECT-LINK.CORE). The desktop app is unchanged: its own
+`window.desktop.items` stays the bridge.
+
+- `src/app/itemsBridge.ts`: `itemsBridge()` is `window.desktop.items` where the
+  page runs in the desktop app, else the web bridge an app set with
+  `setWebItemsBridge(bridge)` (or took away with null). A web bridge
+  (`WebItemsBridge`) answers `collect`, `mediaUrl` and `missing()`, a plain
+  sentence of what keeps the page from the collector, or null; the views get
+  its `collect` and `mediaUrl` only, so `saveMedia`, `otherSizes`,
+  `searchShop` and `searchResults` stay absent in a browser. The page never
+  gets a partial `window.desktop`. `checkWebItemsBridge()` asks `missing()`
+  again and keeps the answer for `webItemsMissing()`;
+  `usingWebItemsBridge()`, `onItemsBridgeChange()` and `itemsBridgeVersion()`
+  let a view follow it.
+- `src/ui/hooks/useItemsBridge.ts`: the bridge for a view, whether it is the
+  web one, what it says is missing, and `check()`; it asks as the view mounts.
+- The Items panel and the room flooring card show the link field with a web
+  bridge set, in place of "Desktop app required", and under it the sentence
+  `missing()` gave while the service cannot be reached; they ask again after
+  each read. Every other reader of `window.desktop.items` (the 3D view, the
+  room list's floor thumbnail, the lighting backfill and card, model anatomy,
+  product appearance, the models dialog, the product finder and the plan
+  source picture) goes through `itemsBridge()`; product appearance still keeps
+  cut-outs on the desktop only, as it needs `saveMedia`.
+
 ## 0.6.2
 
 XXXLutz (xxxlutz.hu), Mömax (moemax.hu) and Möbelix (moebelix.hu), one

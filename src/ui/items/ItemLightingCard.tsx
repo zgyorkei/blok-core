@@ -19,11 +19,12 @@ import {Lightbulb, Loader2, RefreshCw} from 'lucide-react';
 import {hasLightingValues, lightingRows} from '../../data/itemLighting';
 import {UseItemsResult} from '../hooks/useItems';
 import {Item} from '../../types/items';
+import {itemsBridge} from '../../app/itemsBridge';
 
 export const ItemLightingCard: React.FC<{item: Item; recordLighting: UseItemsResult['recordLighting']}> = ({item, recordLighting}) => {
   const [busy, setBusy] = React.useState(false);
   const [note, setNote] = React.useState<{id: string; text: string; failed: boolean} | null>(null);
-  const bridge = typeof window !== 'undefined' ? window.desktop?.items : undefined;
+  const bridge = itemsBridge();
   const hasPage = /^https?:\/\//i.test(item.url);
   const rows = lightingRows(item.lighting);
 
