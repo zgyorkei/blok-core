@@ -19,6 +19,7 @@ import {FindProgress, FindResult, Offer, PriceBasis, Vendor, VendorChoice} from 
 import {UseItemsResult} from '../hooks/useItems';
 import {AVAILABILITY_LABEL, collectedFromOffer, MATCH_LABEL, money, priceOn, rankOn, sourcingFrom} from '../../data/offers';
 import {VendorsDialog} from './VendorsDialog';
+import {itemsBridge} from '../../app/itemsBridge';
 
 interface ProductFinderProps {
   mode: ItemMode;
@@ -42,7 +43,7 @@ const cleanError = (err: unknown) => (err instanceof Error ? err.message : Strin
 export const ProductFinder: React.FC<ProductFinderProps> = ({mode, registry, choice, onChoice, initialQuery, onAdded, onClose}) => {
   const products = typeof window !== 'undefined' ? window.desktop?.products : undefined;
   const vendorsBridge = typeof window !== 'undefined' ? window.desktop?.vendors : undefined;
-  const items = typeof window !== 'undefined' ? window.desktop?.items : undefined;
+  const items = itemsBridge();
 
   const [query, setQuery] = useState(initialQuery);
   const [vendors, setVendors] = useState<Vendor[]>([]);

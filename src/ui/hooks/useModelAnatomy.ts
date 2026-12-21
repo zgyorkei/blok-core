@@ -21,6 +21,7 @@ import {modelAnatomy} from '../../three/modelAnatomy';
 import {usesModel} from '../../three/itemObject';
 import {Item} from '../../types/items';
 import {UseItemsResult} from './useItems';
+import {itemsBridge} from '../../app/itemsBridge';
 
 /**
  * The products whose models are still to be read, each by the first piece
@@ -49,7 +50,7 @@ export function useModelAnatomy(items: Item[], applyToPhoto: UseItemsResult['app
   apply.current = applyToPhoto;
 
   useEffect(() => {
-    const mediaUrl = typeof window !== 'undefined' ? window.desktop?.items?.mediaUrl : undefined;
+    const mediaUrl = itemsBridge()?.mediaUrl;
     if (!mediaUrl) return undefined;
     const lines = key ? key.split('\n').filter((line) => !failed.current.has(line)) : [];
     if (lines.length === 0) return undefined;

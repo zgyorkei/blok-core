@@ -38,6 +38,7 @@ import {RoomFlooring} from '../types/flooring';
 import {FloorPlanModel, RoomData} from '../types/floorplan';
 import {Item} from '../types/items';
 import {Balustrade} from '../types/terrace';
+import {itemsBridge} from '../app/itemsBridge';
 
 interface IsometricViewProps {
   selectedRoom: RoomData | null;
@@ -164,7 +165,7 @@ export const IsometricView: React.FC<IsometricViewProps> = ({
   const selected = useRef(selectedItemId);
   selected.current = selectedItemId;
 
-  const desktop = typeof window !== 'undefined' ? window.desktop?.items : undefined;
+  const desktop = itemsBridge();
   // Kept the same object while the source is, as the model is rebuilt when it changes.
   const bridge = useMemo(() => (mediaUrlOf ? {mediaUrl: mediaUrlOf} : desktop), [mediaUrlOf, desktop]);
   const floorByRoom = useMemo(() => {
