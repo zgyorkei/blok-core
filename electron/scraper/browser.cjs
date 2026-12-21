@@ -287,7 +287,7 @@ async function waitForPass({isBlocked, gone = () => false, sleep: wait = sleep, 
   while (now() < until) {
     await wait(pollMs);
     if (gone()) return false;
-    let blocked = true;
+    let blocked;
     try {
       blocked = await isBlocked();
     } catch {

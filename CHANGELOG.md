@@ -41,6 +41,8 @@ released by BLOK.STORES.HU-FURNITURE.XXXL-RELEASE). Built on 0.6.1.
   six of XXXLutz and Mömax saved on 17 Dec, and a Möbelix chest of drawers
   saved in the live check of 20 Dec, which read one product page of each shop
   through the collector's browser with no bot check shown.
+- `waitForPass`: a lint finding (no-useless-assignment) cleared, with no
+  change in behaviour.
 
 ## 0.6.1
 
