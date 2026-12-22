@@ -148,9 +148,21 @@ const CONTENT_SECURITY_POLICY = [
   "frame-ancestors 'none'",
 ].join('; ');
 
-function headersFor(contentType) {
+/**
+ * The app:// scheme's privileges. corsEnabled: while developed, the page is on
+ * the dev server (http://localhost:3000) and its media are on app://local, so
+ * three.js's loaders (a piece's 3D model, a photo as a texture) read them
+ * across origins, which Chromium refuses for a scheme that is not CORS-enabled,
+ * and the views quietly drew the shapes instead (BLOK.AXO.3D-MODELS). The
+ * packaged page is on app://local itself, a read of its own origin.
+ */
+const APP_SCHEME_PRIVILEGES = Object.freeze({standard: true, secure: true, supportFetchAPI: true, corsEnabled: true});
+
+/** A file's headers; `allowOrigin`, the dev page's origin, may read it across origins. */
+function headersFor(contentType, allowOrigin = null) {
   const headers = {'content-type': contentType};
   if (contentType === 'text/html') headers['content-security-policy'] = CONTENT_SECURITY_POLICY;
+  if (allowOrigin) headers['access-control-allow-origin'] = allowOrigin;
   return headers;
 }
 
@@ -160,6 +172,63 @@ const typeOf = (file) => MIME_TYPES[path.extname(file).toLowerCase()] || 'applic
 // because they are user data, and served back over app:// so the renderer can
 // show them without loosening its content security policy.
 const MEDIA_PREFIX = 'media/';
+
+/** The dev page's origin (http://localhost:3000), the one the app:// files are read from while developed; null if it is no URL. */
+function originOf(address) {
+  try {
+    const {origin} = new URL(address);
+    return origin && origin !== 'null' ? origin : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * What answers app://local/: a module's route (routes, [{prefix, serve(rest)}]),
+ * a media file (media/ in mediaDir()), else the built page's file (distDir),
+ * an app route falling through to its index.html. `allowOrigin` is the dev
+ * page's origin, given every answer as access-control-allow-origin, a 404 and
+ * a 403 too, so the page sees the status rather than a CORS error; null in the
+ * packaged app. `readFile` reads a file to a buffer (fs/promises' by default).
+ */
+function appProtocolHandler({routes = [], mediaDir, distDir: root, allowOrigin = null, readFile = require('node:fs/promises').readFile}) {
+  const answer = (body, contentType, status = 200) => new Response(body, {status, headers: headersFor(contentType, allowOrigin)});
+  return async (request) => {
+    const {pathname} = new URL(request.url);
+    const relative = path.normalize(decodeURIComponent(pathname)).replace(/^[\\/]+/, '');
+    const forward = relative.replace(/\\/g, '/');
+
+    for (const route of routes) {
+      if (!forward.startsWith(route.prefix)) continue;
+      try {
+        const file = await route.serve(forward.slice(route.prefix.length));
+        if (!file) throw new Error('none');
+        return answer(await readFile(file), typeOf(file));
+      } catch {
+        return answer('Not found', 'text/plain', 404);
+      }
+    }
+
+    // Cached product images live outside the bundle.
+    const isMedia = forward.startsWith(MEDIA_PREFIX);
+    const base = isMedia ? mediaDir() : root;
+    const rest = isMedia ? relative.slice(MEDIA_PREFIX.length) : relative;
+    const target = rest ? path.join(base, rest) : path.join(root, 'index.html');
+
+    if (target !== base && !target.startsWith(base + path.sep)) return answer('Forbidden', 'text/plain', 403);
+
+    // readFile (unlike net.fetch on a file:// URL) reads transparently out of
+    // the packaged app.asar archive.
+    try {
+      return answer(await readFile(target), typeOf(target));
+    } catch {
+      // A missing image is a missing image; only app routes fall through to
+      // the single-page shell.
+      if (isMedia) return answer('Not found', 'text/plain', 404);
+      return answer(await readFile(path.join(root, 'index.html')), 'text/html');
+    }
+  };
+}
 
 /* ---------- start ---------- */
 
@@ -246,7 +315,8 @@ function start(options = {}) {
   // The built bundle is served over a custom standard scheme rather than
   // file://, so the renderer gets a real origin. That keeps the clipboard,
   // blob downloads and fetch behaving exactly as they do in the browser build.
-  protocol.registerSchemesAsPrivileged([{scheme: APP_SCHEME, privileges: {standard: true, secure: true, supportFetchAPI: true}}]);
+  // corsEnabled (APP_SCHEME_PRIVILEGES): the dev page, on localhost, reads its media across origins.
+  protocol.registerSchemesAsPrivileged([{scheme: APP_SCHEME, privileges: {...APP_SCHEME_PRIVILEGES}}]);
 
   if (!app.requestSingleInstanceLock()) {
     app.quit();
@@ -322,43 +392,9 @@ function start(options = {}) {
   });
 
   function registerAppProtocol() {
-    protocol.handle(APP_SCHEME, async (request) => {
-      const {pathname} = new URL(request.url);
-      const relative = path.normalize(decodeURIComponent(pathname)).replace(/^[\\/]+/, '');
-      const forward = relative.replace(/\\/g, '/');
-
-      for (const route of routes) {
-        if (!forward.startsWith(route.prefix)) continue;
-        try {
-          const file = await route.serve(forward.slice(route.prefix.length));
-          if (!file) throw new Error('none');
-          return new Response(await readFile(file), {headers: headersFor(typeOf(file))});
-        } catch {
-          return new Response('Not found', {status: 404, headers: {'content-type': 'text/plain'}});
-        }
-      }
-
-      // Cached product images live outside the bundle.
-      const isMedia = forward.startsWith(MEDIA_PREFIX);
-      const root = isMedia ? mediaDir() : DIST_DIR;
-      const rest = isMedia ? relative.slice(MEDIA_PREFIX.length) : relative;
-      const target = rest ? path.join(root, rest) : path.join(DIST_DIR, 'index.html');
-
-      if (target !== root && !target.startsWith(root + path.sep)) {
-        return new Response('Forbidden', {status: 403, headers: {'content-type': 'text/plain'}});
-      }
-
-      // readFile (unlike net.fetch on a file:// URL) reads transparently out of
-      // the packaged app.asar archive.
-      try {
-        return new Response(await readFile(target), {headers: headersFor(typeOf(target))});
-      } catch {
-        // A missing image is a missing image; only app routes fall through to
-        // the single-page shell.
-        if (isMedia) return new Response('Not found', {status: 404, headers: {'content-type': 'text/plain'}});
-        return new Response(await readFile(path.join(DIST_DIR, 'index.html')), {headers: headersFor('text/html')});
-      }
-    });
+    // While developed, the page on the dev server reads these files across origins (APP_SCHEME_PRIVILEGES).
+    const allowOrigin = isDev ? originOf(devServerUrl) : null;
+    protocol.handle(APP_SCHEME, appProtocolHandler({routes, mediaDir, distDir: DIST_DIR, allowOrigin, readFile}));
   }
 
   function buildMenu() {
@@ -499,6 +535,9 @@ module.exports = {
   createHooks,
   libraryModules,
   allModules,
+  appProtocolHandler,
+  originOf,
   APP_ORIGIN,
+  APP_SCHEME_PRIVILEGES,
   BRIDGE_CHANNEL,
 };

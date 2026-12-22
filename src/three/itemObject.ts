@@ -454,9 +454,20 @@ export function buildItemObject(item: Item, context: ItemBuildContext, onReady?:
         holder.add(fitModel(template, item));
         onReady?.();
       })
-      .catch(() => {
-        // The shape stays: a missing model file is not worth a broken view.
+      .catch((error: unknown) => {
+        // The shape stays: a missing model file is not worth a broken view. It is said once in
+        // the console, though, so a model that never shows is no silent mystery (BLOK.AXO.3D-MODELS).
+        warnUnloaded(item.model!.file, error);
       });
   }
   return holder;
+}
+
+/** The model files a view could not load and drew the shape for, each told once in the console. */
+const unloaded = new Set<string>();
+
+function warnUnloaded(file: string, error: unknown): void {
+  if (unloaded.has(file)) return;
+  unloaded.add(file);
+  console.warn(`The 3D model ${file} could not be loaded, so its shape is drawn: ${error instanceof Error ? error.message : String(error)}`);
 }

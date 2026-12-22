@@ -9,11 +9,11 @@
 // such a model is turned over to hang, in fitModel (the views), and a model built the right way up, a designed piece's
 // or one made from a photo, is not. BLOK.AI tests the scene it sends Blender the same way.
 import * as THREE from 'three';
-import {describe, expect, it} from 'vitest';
+import {afterEach, describe, expect, it, vi} from 'vitest';
 
 import {DESIGN_MAKER} from '../data/designModel';
-import {Item, ModelStyle} from '../types/items';
-import {fitModel, turnsOver} from './itemObject';
+import {Item, ItemDisplay, ModelStyle} from '../types/items';
+import {buildItemObject, fitModel, ItemBuildContext, turnsOver} from './itemObject';
 
 /** A ceiling lamp as IKEA builds one: a black mount at y = 0, its white diffuser on top of it. */
 function upsideDownLamp(): THREE.Group {
@@ -102,5 +102,98 @@ describe('a model built the right way up', () => {
       const fitted = fitModel(upsideDownLamp(), lamp({}, style));
       expect(heightOf(fitted, 'diffuser')).toBeGreaterThan(heightOf(fitted, 'mount'));
     }
+  });
+});
+
+// BLOK.AXO.3D-MODELS: with 3D models selected, the axonometric and the walkthrough drew every piece as its shape,
+// because the model files could not be read (the dev page across origins, test/electron/appProtocol.test.ts) and the
+// loader's error was swallowed. These pin what a view's piece holds once its model file is there, and that a model
+// which cannot be loaded keeps the shape and is said in the console.
+
+/** A model file, a glTF with one triangle named 'the-model' in it, as a data: URL the loader reads in Node. */
+function modelFile(): string {
+  const positions = Buffer.from(new Float32Array([0, 0, 0, 1, 0, 0, 0, 1, 1]).buffer);
+  const gltf = {
+    asset: {version: '2.0'},
+    scene: 0,
+    scenes: [{nodes: [0]}],
+    nodes: [{mesh: 0, name: 'the-model'}],
+    meshes: [{primitives: [{attributes: {POSITION: 0}}]}],
+    buffers: [{byteLength: positions.length, uri: `data:application/octet-stream;base64,${positions.toString('base64')}`}],
+    bufferViews: [{buffer: 0, byteOffset: 0, byteLength: positions.length}],
+    accessors: [{bufferView: 0, componentType: 5126, count: 3, type: 'VEC3', min: [0, 0, 0], max: [1, 1, 1]}],
+  };
+  return `data:model/gltf+json;base64,${Buffer.from(JSON.stringify(gltf)).toString('base64')}`;
+}
+
+const sofa = (file = 'sofa-model-1.glb'): Item =>
+  lamp({
+    id: 'sofa', groupId: 'sofa', name: 'Three-seat sofa', category: 'sofa', ceilingMounted: false,
+    dimensions: {width: 2, depth: 0.9, height: 0.8},
+    model: {...lamp().model!, file, source: 'sofa.jpg', style: 'reconstruction'},
+  });
+
+const contextFor = (display: ItemDisplay, mediaUrl: (file: string) => string): ItemBuildContext => ({
+  track: (thing) => thing,
+  mediaUrl,
+  display,
+});
+
+const meshNames = (object: THREE.Object3D) => {
+  const names: string[] = [];
+  object.traverse((node) => void ((node as THREE.Mesh).isMesh && names.push(node.name)));
+  return names;
+};
+
+describe('a piece with 3D models selected and its model file there', () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it('holds its model once loaded, not the shape it stood as while the model loaded', async () => {
+    let ready!: () => void;
+    const loaded = new Promise<void>((resolve) => (ready = resolve));
+    const holder = buildItemObject(sofa(), contextFor('model', () => modelFile()), () => ready());
+    const shape = meshNames(holder);
+    expect(shape.length).toBeGreaterThan(0);
+    expect(shape).not.toContain('the-model');
+    await loaded;
+    expect(holder.children).toHaveLength(1);
+    expect(meshNames(holder)).toEqual(['the-model']);
+    // Fitted to the piece's measured size, as the shape it replaces.
+    const size = sizeOf(holder).getSize(new THREE.Vector3());
+    expect(size.x).toBeCloseTo(2, 6);
+    expect(size.y).toBeCloseTo(0.8, 6);
+    expect(size.z).toBeCloseTo(0.9, 6);
+  });
+
+  it('asks for its model file by name, through the view’s media URL', async () => {
+    const asked: string[] = [];
+    let ready!: () => void;
+    const loaded = new Promise<void>((resolve) => (ready = resolve));
+    buildItemObject(sofa('asked-model-1.glb'), contextFor('model', (file) => (asked.push(file), modelFile())), () => ready());
+    await loaded;
+    expect(asked).toEqual(['asked-model-1.glb']);
+  });
+
+  it('with shapes selected, keeps its shape and loads no model', () => {
+    const mediaUrl = vi.fn(() => modelFile());
+    const holder = buildItemObject(sofa(), contextFor('shape', mediaUrl));
+    expect(mediaUrl).not.toHaveBeenCalled();
+    expect(meshNames(holder)).not.toContain('the-model');
+  });
+
+  it('whose model cannot be loaded keeps its shape, and says so once in the console', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const onReady = vi.fn();
+    const broken = () => `data:model/gltf+json;base64,${Buffer.from('not a model').toString('base64')}`;
+    const holder = buildItemObject(sofa('broken-model-1.glb'), contextFor('model', broken), onReady);
+    const shape = meshNames(holder);
+    await vi.waitFor(() => expect(warn).toHaveBeenCalledTimes(1));
+    expect(String(warn.mock.calls[0][0])).toContain('broken-model-1.glb');
+    expect(meshNames(holder)).toEqual(shape);
+    expect(onReady).not.toHaveBeenCalled();
+    // The same file again is not said again.
+    buildItemObject(sofa('broken-model-1.glb'), contextFor('model', broken), onReady);
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(warn).toHaveBeenCalledTimes(1);
   });
 });

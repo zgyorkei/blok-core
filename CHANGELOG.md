@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.6.5
+
+The desktop app while developed shows the 3D models again (BLOK.AXO.3D-MODELS).
+With 3D models selected, the axonometric and the walkthrough drew every piece
+as its shape under `npm run electron:dev`: the page is on the dev server
+(`http://localhost:3000`) and the media on `app://local/media/`, and Chromium
+refused each cross-origin read ("Cross origin requests are only supported for
+protocol schemes: ... http, https"), the model files and the photos read as
+textures alike. The packaged app, its page on `app://local` itself, was not
+affected, nor was the published viewer. Built on 0.6.4.
+
+- `electron/shell.cjs`: the `app://` scheme is registered CORS-enabled
+  (`APP_SCHEME_PRIVILEGES`, `corsEnabled: true`), and while developed every
+  `app://` answer, a 404 and a 403 too, carries
+  `access-control-allow-origin` with the dev page's origin. The packaged app's
+  answers are as before, with no such header.
+- `electron/shell.cjs`: the `app://` handler is `appProtocolHandler({routes,
+  mediaDir, distDir, allowOrigin, readFile})`, exported, with `originOf(url)`;
+  `start()` registers it as before.
+- `src/three/itemObject.ts`: `buildItemObject` still keeps a piece's shape when
+  its model cannot be loaded, but now says so once per model file in the
+  console (`console.warn`), so a model that never shows is not silent.
+- Specs: `test/electron/appProtocol.test.ts` (the privileges, a `.glb` served
+  with and without the dev page's origin), and `src/three/itemObject.test.ts`
+  (with 3D models selected and a model file there, a piece holds its model, not
+  its shape; shapes selected loads none; a broken model keeps the shape and is
+  told once).
+
 ## 0.6.4
 
 The plain-Node Blender module: the Blender module runs in plain Node, with no
