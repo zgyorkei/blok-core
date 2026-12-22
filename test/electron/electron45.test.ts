@@ -89,7 +89,28 @@ describe('a page\'s console errors', () => {
       heard?.({level: 'warning', message: 'only a warning', lineNumber: 3, sourceId: 'app://local/index.js'});
       heard?.({level: 'error', message: 'Boom', lineNumber: 12, sourceId: 'app://local/assets/main.js'});
       const logged = diagnostics.lines().filter((line: {kind?: string}) => line.kind === 'window');
-      expect(logged).toEqual([expect.objectContaining({kind: 'window', event: 'error', message: 'Boom', at: 'main.js:12'})]);
+      // Where the error came from is `source`; `at` stays the line's own time (it once held 'main.js:12' and the time was lost).
+      expect(logged).toEqual([expect.objectContaining({kind: 'window', event: 'error', message: 'Boom', source: 'main.js:12'})]);
+      const [line] = logged as {at: string}[];
+      expect(line.at).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/);
+      expect(Math.abs(Date.now() - Date.parse(line.at))).toBeLessThan(60_000);
+    } finally {
+      diagnostics.useLogsDir(null as never);
+    }
+  });
+});
+
+describe('a log line\'s own time and kind', () => {
+  it('are not replaced by a field of the same name', () => {
+    fakeElectron(standard());
+    diagnostics.useLogsDir(path.join(scratch, 'logs-own'));
+    try {
+      diagnostics.log('probe', {at: 'main.js:12', kind: 'other', note: 'kept'});
+      const [line] = diagnostics.lines().filter((entry: {kind?: string}) => entry.kind === 'probe') as {at: string; kind: string; note: string}[];
+      expect(line).toBeDefined();
+      expect(line.kind).toBe('probe');
+      expect(line.at).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/);
+      expect(line.note).toBe('kept');
     } finally {
       diagnostics.useLogsDir(null as never);
     }

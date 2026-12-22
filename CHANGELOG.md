@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.6.6
+
+A window error's line in the app's log keeps its time (BLOK.CORE.LOG-WINDOW-TIME,
+found by BLOK.AXO.3D-MODELS). `log('window', {event: 'error', ..., at: '<file>:<line>'})`
+spread its fields over the line's own `{at: <time>, kind}`, so the field `at`
+replaced the time: every window error in `blok-ai.log` had no time, which made
+the CORS errors of 0.6.5's fix hard to place in a run. Built on 0.6.5.
+
+- `electron/diagnostics.cjs`: `watchWindow` writes where a page's console error
+  came from as `source` (`main.js:12`), not `at`. A line from before this
+  version has the place in `at` and no time.
+- `electron/diagnostics.cjs`: `log()` puts the line's own `at` and `kind` after
+  the fields, so no field named `at` or `kind` can replace them again.
+  Nothing reads the old field: `lines()` and the reports filter by `job`, and
+  no other code in blok-core or blok.ai reads a window line's `at`.
+- Spec: `test/electron/electron45.test.ts` (a page's console error is logged
+  with `source` and an ISO time in `at`; a field named `at` or `kind` does not
+  replace the line's own).
+
 ## 0.6.5
 
 The desktop app while developed shows the 3D models again (BLOK.AXO.3D-MODELS).

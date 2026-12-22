@@ -68,7 +68,11 @@ function tidyAll(value, depth = 0) {
   return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, tidyAll(v, depth + 1)]));
 }
 
-/** One event in the log. Never throws: a log that cannot be written is no reason for anything else to fail. */
+/**
+ * One event in the log: {at: when, kind, ...fields}. Never throws: a log that cannot be written is no reason for
+ * anything else to fail. A field named `at` or `kind` does not replace the line's own time and kind (a window's
+ * error once did, and lost its time); name where something happened `source`, not `at`.
+ */
 function log(kind, fields = {}) {
   try {
     const dir = logsDir();
@@ -79,7 +83,8 @@ function log(kind, fields = {}) {
     } catch {
       /* no log yet */
     }
-    fs.appendFileSync(file, `${JSON.stringify({at: new Date().toISOString(), kind, ...tidyAll(fields)})}\n`);
+    const own = {at: new Date().toISOString(), kind};
+    fs.appendFileSync(file, `${JSON.stringify({...own, ...tidyAll(fields), ...own})}\n`);
   } catch {
     /* not written */
   }
@@ -150,7 +155,7 @@ function watchWindow(win) {
   contents.on('console-message', (details) => {
     if (details?.level !== 'error' || pageErrors >= MAX_PAGE_ERRORS) return;
     pageErrors++;
-    log('window', {event: 'error', message: details.message, at: `${path.basename(String(details.sourceId ?? ''))}:${details.lineNumber}`});
+    log('window', {event: 'error', message: details.message, source: `${path.basename(String(details.sourceId ?? ''))}:${details.lineNumber}`});
   });
   contents.on('render-process-gone', (_event, details) => log('window', {event: 'gone', reason: details?.reason, exitCode: details?.exitCode}));
   win.on('unresponsive', () => log('window', {event: 'unresponsive'}));
