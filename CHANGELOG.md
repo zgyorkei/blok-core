@@ -1,5 +1,48 @@
 # Changelog
 
+## 0.6.7
+
+Built-in 3D models of Philips Avent's kitchen appliances (BLOK.MODELS.AVENT): a
+piece that is one of them is drawn by BLOK's own model of it in the 3D views,
+with nothing to make. Built on 0.6.6. How it works, the sources and how to add
+a brand: `blender/brand-models/README.md`.
+
+- `src/data/brandModels.ts`: the library, seven product bodies (the SCF293,
+  SCF291 and SCF284 steam sterilisers, the SCF355 and SCF358 bottle warmers,
+  the SCF359 2-in-1 warmer and steriliser, the SCF883/SCF885 4-in-1 baby food
+  maker), each with Philips' stated size and its source. `brandModelOf(item)`
+  matches on the part number first, any regional suffix (`SCF293/01`,
+  `SCF293_01`, `SCF29301`), in the name, the page's address or the chosen
+  offer's part number, then on the product name with the brand in it.
+  `builtInModelOf(item)` is the one drawn: none when switched off on the piece
+  (`Item.builtInModelOff`, new), for a designed piece, or while the maker's
+  own model is in use.
+- `src/three/brandModels/avent/*.glb` (48 to 92 KB each), built by
+  `blender/brand-models/avent/models.py` with `blender/brand-models/common.py`
+  to Philips' stated sizes, flat colours, no logo or artwork; named in
+  `src/three/brandModels.ts` with `new URL(..., import.meta.url)`, so the
+  app's bundler ships them (browser build and published viewer too).
+  `blender/brand-models/preview.py` renders a still of each.
+- `src/three/itemObject.ts`: `buildItemObject` draws a piece by its built-in
+  model in the 3D-models display, in the outline look, fitted to its measured
+  size; `fitModel(template, item, fit?)` takes a `ModelFit` (`BUILT_IN_FIT`:
+  standing as sold, no turn); `builtInModelUrl(item)`.
+- Item types `bottleSteriliser`, `bottleWarmer` and `babyFoodMaker` (Appliances),
+  with English and Hungarian keywords tried before `appliance` (a steriliser and
+  dryer is no tumble dryer), and shapes of their own (`steriliser`, `warmer`,
+  `foodMaker`) in `src/three/itemShapes.ts`.
+- `src/data/modelQueue.ts`: a piece drawn by a built-in model is not queued for
+  a model from its photo, nor counted as lacking a model source.
+- `src/ui/items/ItemModelCard.tsx`: the 3D model card says the piece is drawn by
+  BLOK's built-in model (its product, part numbers and stated size) and
+  switches it off and on; it takes an optional `update` for a piece without a
+  photo. `UseItemsResult.applyToPhoto` takes `builtInModelOff`.
+- Specs: `src/data/brandModels.test.ts` (part number, regional suffix, page
+  address, chosen offer, name, no match, the item types' keywords, the model
+  queue), `src/three/brandModels.test.ts` (every entry's GLB is there, under
+  300 KB, loads and measures its stated size; a matching piece is drawn by it
+  fitted to its own size, with outlines; the new shapes).
+
 ## 0.6.6
 
 A window error's line in the app's log keeps its time (BLOK.CORE.LOG-WINDOW-TIME,

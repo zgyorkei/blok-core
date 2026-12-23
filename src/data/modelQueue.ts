@@ -18,6 +18,7 @@
 
 import {formOf, Form} from '../three/itemShapes';
 import {Item, ItemModel, MODEL_STYLE, ModelForm} from '../types/items';
+import {builtInModelOf} from './brandModels';
 import {isDesigned} from './designModel';
 
 export interface ModelProduct {
@@ -140,12 +141,12 @@ export const DRAWN_TYPES = new Set<string>([
   'tree', 'lawn', 'trampoline', 'playStructure', 'swingSet', 'bikeRack', 'streetLight', 'vehicleLift', 'bikeRepairStand', 'platformShelter',
 ]);
 
-/** The products still to be modelled, by name: without a model, or with one that is not current. */
+/** The products still to be modelled, by name: without a model, or with one that is not current. One drawn by BLOK's built-in model of it needs none. */
 export function productsWithoutModel(items: Item[]): ModelProduct[] {
   const modelled = new Set(items.filter((item) => isCurrentModel(item.model, item.imageFile, productPage(item))).map((item) => item.imageFile));
   const photos = new Set(
     items
-      .filter((item) => !DRAWN_TYPES.has(item.category) && !isDesigned(item))
+      .filter((item) => !DRAWN_TYPES.has(item.category) && !isDesigned(item) && !builtInModelOf(item))
       .map((item) => item.imageFile)
       .filter((photo): photo is string => Boolean(photo) && !modelled.has(photo)),
   );
@@ -163,6 +164,8 @@ export function piecesWithoutModelSource(items: Item[]): {noPhoto: number; scene
   for (const item of items) {
     // A designed piece's model comes from its design, not from a photo.
     if (isDesigned(item)) continue;
+    // Nor does one drawn by BLOK's built-in model of it.
+    if (builtInModelOf(item)) continue;
     if (!item.imageFile) noPhoto++;
     else if (item.appearance?.source !== item.imageFile) reading++;
     else if (item.appearance.kind === 'scene' || !item.appearance.cutoutFile) scene++;

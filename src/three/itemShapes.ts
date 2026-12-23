@@ -115,6 +115,9 @@ export type Form =
   | 'streetLight'
   | 'bikeRack'
   | 'fountain'
+  | 'steriliser'
+  | 'warmer'
+  | 'foodMaker'
   | 'box';
 
 const DOMESTIC_FORMS: Partial<Record<ItemCategory, Form>> = {
@@ -152,6 +155,9 @@ const DOMESTIC_FORMS: Partial<Record<ItemCategory, Form>> = {
   gardenShed: 'shed',
   trampoline: 'trampoline',
   raisedBed: 'planter',
+  bottleSteriliser: 'steriliser',
+  bottleWarmer: 'warmer',
+  babyFoodMaker: 'foodMaker',
 };
 
 /**
@@ -595,6 +601,47 @@ export function shapeOf(item: Item): ShapePart[] {
           return [cylinder('soil', 0, 0, 0, 0.03, stem), sphere('foliage', 0, stem * 0.7, 0, w, h - stem * 0.7, d), ...flowers];
         }
       }
+    }
+    // ---- a baby's kitchen appliances (BLOK.MODELS.AVENT) -------------------------------------
+    case 'steriliser': {
+      // A tray, the base with its knob on the front, a seam, the bottles' chamber, and its lid stepping in to the top.
+      const knob = Math.min(0.06, small * 0.28);
+      return [
+        box('accent', 0, 0, 0, w * 0.96, h * 0.03, d * 0.95),
+        box('body', 0, h * 0.03, 0, w, h * 0.29, d * 0.94),
+        {...cylinder('dark', 0, h * 0.17 - 0.006, d / 2 - 0.006, knob, 0.012), tilt: [Math.PI / 2, 0, 0]},
+        box('accent', 0, h * 0.32, 0, w * 0.97, h * 0.02, d * 0.92),
+        box('body', 0, h * 0.34, 0, w * 0.97, h * 0.52, d * 0.92),
+        box('body', 0, h * 0.86, 0, w * 0.86, h * 0.1, d * 0.8),
+        box('body', 0, h * 0.96, 0, w * 0.55, h * 0.04, d * 0.5),
+      ];
+    }
+    case 'warmer': {
+      // A round cup, its opening on top inside a rim, and its dial on the front.
+      const dial = Math.min(0.05, small * 0.3);
+      return [
+        cylinder('body', 0, 0, 0, small * 0.98, h * 0.96, small * 0.9),
+        ring('accent', 0, h * 0.96, 0, small * 0.7, Math.min(0.008, h * 0.04)),
+        cylinder('dark', 0, h * 0.96, 0, small * 0.6, h * 0.04),
+        {...cylinder('accent', 0, h * 0.4 - 0.006, small / 2 - 0.006, dial, 0.012), tilt: [Math.PI / 2, 0, 0]},
+      ];
+    }
+    case 'foodMaker': {
+      // The base, the clear jug on it with its handle on the right, the steaming basket and the lid.
+      const x = -w * 0.09;
+      const jug = Math.min(small * 0.8, w * 0.62);
+      const edge = x + jug / 2;
+      return [
+        box('body', x, 0, 0, w * 0.8, h * 0.32, d * 0.94),
+        {...cylinder('dark', x, h * 0.15 - 0.006, d / 2 - 0.006, Math.min(0.05, small * 0.24), 0.012), tilt: [Math.PI / 2, 0, 0]},
+        cylinder('glass', x, h * 0.32, 0, jug, h * 0.48, jug * 0.94),
+        cylinder('dark', x, h * 0.8, 0, jug * 1.02, h * 0.1),
+        cylinder('dark', x, h * 0.9, 0, jug * 0.55, h * 0.07, jug * 1.02),
+        cylinder('accent', x, h * 0.97, 0, jug * 0.14, h * 0.03),
+        tube('dark', Math.min(0.018, w * 0.07), [
+          [edge, h * 0.74, 0], [w / 2 - w * 0.08, h * 0.71, 0], [w / 2 - w * 0.04, h * 0.57, 0], [w / 2 - w * 0.08, h * 0.43, 0], [edge, h * 0.41, 0],
+        ]),
+      ];
     }
     case 'speaker':
       return [box('body', 0, 0, 0, w, h, d), box('dark', 0, h * 0.1, d / 2 + 0.002, w * 0.86, h * 0.8, 0.004)];

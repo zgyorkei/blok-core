@@ -1169,7 +1169,7 @@ export const ItemsPanel: React.FC<ItemsPanelProps> = ({
               )}
             </div>
 
-            <ItemModelCard item={selected} applyToPhoto={registry.applyToPhoto} selectedCount={registry.selectedIds.length} />
+            <ItemModelCard item={selected} applyToPhoto={registry.applyToPhoto} update={registry.update} selectedCount={registry.selectedIds.length} />
             {itemCardSections('afterModel').map(({id, Section}) => (
               <Section key={id} item={selected} selectedCount={registry.selectedIds.length} building={false} />
             ))}

@@ -16,11 +16,13 @@
 
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {builtInModelOf} from '../data/brandModels';
 import {isDesignModel} from '../data/designModel';
 import {DRAWN_TYPES} from '../data/modelQueue';
 import {plantById} from '../data/plantLookup';
 import {extractColour} from '../data/renderPrompt';
 import {Item, ItemDisplay} from '../types/items';
+import {brandModelUrl} from './brandModels';
 import {PartRole, shapeOf} from './itemShapes';
 
 /** The name of a lamp's glowing material, for an app's lights to find it and turn it on or off. */
@@ -331,23 +333,38 @@ export function turnsOver(item: Item): boolean {
 }
 
 /**
+ * How a model is fitted: whether it stands as the product is sold, a maker's or a built-in one, and so may lie
+ * on its side; its quarter turns; and whether it is turned over to hang. A piece's own model's, unless told.
+ */
+export interface ModelFit {
+  asSold: boolean;
+  turn: number;
+  turnOver: boolean;
+}
+
+const ownFit = (item: Item): ModelFit => ({asSold: item.model?.style === 'product', turn: item.model?.turn ?? 0, turnOver: turnsOver(item)});
+
+/** A built-in model (src/data/brandModels.ts): built standing as sold, its front to the front, the right way up. */
+export const BUILT_IN_FIT: ModelFit = {asSold: true, turn: 0, turnOver: false};
+
+/**
  * A model fitted to a piece: turned by its quarter turns, a maker's laid on
  * its side if the piece stands so and turned over if it hangs from the
  * ceiling (turnsOver), then scaled on each axis to the piece's width, height
  * and depth, standing on y = 0 and centred, as the shape it replaces.
  */
-export function fitModel(template: THREE.Object3D, item: Item): THREE.Group {
+export function fitModel(template: THREE.Object3D, item: Item, fit: ModelFit = ownFit(item)): THREE.Group {
   const turned = new THREE.Group();
   const copy = template.clone(true);
-  if (item.model?.style === 'product') {
+  if (fit.asSold) {
     const size = new THREE.Box3().setFromObject(copy).getSize(new THREE.Vector3());
     // A quarter turn about the upright swaps its width and depth.
-    if ((item.model.turn ?? 0) % 2 === 1) [size.x, size.z] = [size.z, size.x];
+    if (fit.turn % 2 === 1) [size.x, size.z] = [size.z, size.x];
     // Both about its depth axis: a half turn there keeps its size, and so whether it lies on its side.
-    copy.rotation.z = (liesOnItsSide(size, item) ? Math.PI / 2 : 0) + (turnsOver(item) ? Math.PI : 0);
+    copy.rotation.z = (liesOnItsSide(size, item) ? Math.PI / 2 : 0) + (fit.turnOver ? Math.PI : 0);
   }
   turned.add(copy);
-  turned.rotation.y = ((item.model?.turn ?? 0) * Math.PI) / 2;
+  turned.rotation.y = (fit.turn * Math.PI) / 2;
   const fitted = new THREE.Group();
   fitted.add(turned);
   fitted.updateMatrixWorld(true);
@@ -377,6 +394,15 @@ export function fitModel(template: THREE.Object3D, item: Item): THREE.Group {
  */
 export function usesModel(item: Item): boolean {
   return Boolean(item.model?.use && item.model.file) && (isDesignModel(item) || !DRAWN_TYPES.has(item.category));
+}
+
+/**
+ * The address of the built-in model the views draw a piece by (src/data/brandModels.ts builtInModelOf), in
+ * place of one made from its photo; null when it has none, or a designed piece's or its maker's own comes first.
+ */
+export function builtInModelUrl(item: Item): string | null {
+  const model = builtInModelOf(item);
+  return (model && brandModelUrl(model)) ?? null;
 }
 
 /** A piece's model, loaded once for the session and fitted to its measured size, as the views draw it; null when it has none in use. */
@@ -447,7 +473,17 @@ export function buildItemObject(item: Item, context: ItemBuildContext, onReady?:
   if (display === 'photo') return buildPhotoBlock(item, context, onReady);
   const holder = new THREE.Group();
   holder.add(buildShape(item, context));
-  if (display === 'model' && usesModel(item) && context.mediaUrl) {
+  const builtIn = display === 'model' ? builtInModelUrl(item) : null;
+  if (builtIn) {
+    // BLOK's own model of the product, shipped with the page: no media folder, so the browser build has it too.
+    loadModel(builtIn, 'outline')
+      .then((template) => {
+        holder.clear();
+        holder.add(fitModel(template, item, BUILT_IN_FIT));
+        onReady?.();
+      })
+      .catch((error: unknown) => warnUnloaded(builtIn, error));
+  } else if (display === 'model' && usesModel(item) && context.mediaUrl) {
     loadModel(context.mediaUrl(item.model!.file), lookOf(item), item.model!.createdAt)
       .then((template) => {
         holder.clear();

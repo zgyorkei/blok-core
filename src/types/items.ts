@@ -171,6 +171,9 @@ export type DomesticCategory =
   | 'gardenShed'
   | 'trampoline'
   | 'raisedBed'
+  | 'bottleSteriliser'
+  | 'bottleWarmer'
+  | 'babyFoodMaker'
   | 'appliance';
 
 /**
@@ -384,6 +387,11 @@ export interface Item {
   appearance?: ItemAppearance | null;
   /** A 3D model made from the product photo; absent until one is made. */
   model?: ItemModel | null;
+  /**
+   * BLOK's built-in model of its make, switched off: the piece is a product src/data/brandModels.ts has a
+   * model of, drawn by it unless this is set. Absent or false draws it.
+   */
+  builtInModelOff?: boolean;
   /**
    * Which side of its front a dog house's door is on, as one faces it: left
    * unless set. For the shape, the plan symbol and the render prompts.

@@ -23,11 +23,16 @@
  * preview as a photo. One whose model was removed or replaced offers to take
  * the design's back. The app's own sections follow at its foot (blok-core/ui/workspace/extensions, 'model').
  *
+ * A product BLOK has a built-in model of (src/data/brandModels.ts, BLOK.MODELS.AVENT) is drawn by it at once,
+ * nothing to make, unless its maker's own model is in use: the card says whose it is and switches it off, for
+ * the photo's model or the shape, and on again.
+ *
  * Desktop only: the tool and the media folder are on this machine.
  */
 
 import React from 'react';
 import {Box, Image as ImageIcon, Loader2, RotateCw, SkipForward, Trash2, Wand2, X} from 'lucide-react';
+import {brandModelOf, builtInModelOf, describeBrandSize} from '../../data/brandModels';
 import {isDesignModel, restoredDesignModel} from '../../data/designModel';
 import {currentAnatomy, describeForm} from '../../data/itemForm';
 import {getCategory} from '../../data/itemCategories';
@@ -39,7 +44,13 @@ import {Item, MODEL_STYLE} from '../../types/items';
 import {designRebuilder, itemCardSections} from '../workspace/extensions';
 import {describeProgress, megabytes} from './ModelQueuePanel';
 
-export const ItemModelCard: React.FC<{item: Item; applyToPhoto: UseItemsResult['applyToPhoto']; selectedCount: number}> = ({item, applyToPhoto, selectedCount}) => {
+export const ItemModelCard: React.FC<{
+  item: Item;
+  applyToPhoto: UseItemsResult['applyToPhoto'];
+  /** For a piece without a photo, whose copies share no model: its built-in model switched on or off. */
+  update?: UseItemsResult['update'];
+  selectedCount: number;
+}> = ({item, applyToPhoto, update, selectedCount}) => {
   const queue = useModelQueueContext();
   /** The design's model being built again in Blender, and why it could not be. */
   const [building, setBuilding] = React.useState(false);
@@ -58,6 +69,11 @@ export const ItemModelCard: React.FC<{item: Item; applyToPhoto: UseItemsResult['
   // Made again, the page is looked at again: it may publish a model since.
   const make = () => photo && queue.enqueue([photo], {force: true});
   const fromPhoto = () => photo && queue.enqueue([photo], {from: 'photo'});
+
+  // BLOK's built-in model of the product, and whether it is the one drawn.
+  const builtInMatch = isDesignModel(item) ? null : brandModelOf(item);
+  const builtIn = builtInModelOf(item);
+  const switchBuiltIn = (off: boolean) => (photo ? applyToPhoto(photo, {builtInModelOff: off}) : update?.(item.id, {builtInModelOff: off}));
 
   const change = (patch: Partial<NonNullable<Item['model']>>) => {
     if (photo && model) applyToPhoto(photo, {model: {...model, ...patch}});
@@ -157,6 +173,18 @@ export const ItemModelCard: React.FC<{item: Item; applyToPhoto: UseItemsResult['
             <Wand2 className="w-3 h-3" /> Make again
           </button>
         </div>
+      </div>
+    );
+  } else if (builtIn) {
+    body = (
+      <div className="space-y-1.5">
+        <label className="flex items-center gap-1.5 text-slate-300 cursor-pointer">
+          <input type="checkbox" checked onChange={() => switchBuiltIn(true)} className="accent-sky-500" />
+          Draw BLOK's built-in model, not {model?.use && model.file ? 'the one made from its photo' : 'the shape of its type'}
+        </label>
+        <p className="text-slate-500" data-testid="item-model-built-in">
+          {`BLOK's built-in model of the ${builtIn.brand} ${builtIn.name} (${builtIn.parts.join(', ')}), built to the ${describeBrandSize(builtIn)} its maker states and fitted to its measured size. Nothing to make: it comes with the app.`}
+        </p>
       </div>
     );
   } else if (DRAWN_TYPES.has(item.category)) {
@@ -283,6 +311,12 @@ export const ItemModelCard: React.FC<{item: Item; applyToPhoto: UseItemsResult['
       <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase text-slate-500">
         <Box className="w-3 h-3" /> 3D model
       </div>
+      {builtInMatch && !builtIn && item.builtInModelOff && (
+        <label className="flex items-center gap-1.5 text-slate-300 cursor-pointer" data-testid="item-model-built-in-off">
+          <input type="checkbox" checked={false} onChange={() => switchBuiltIn(false)} className="accent-sky-500" />
+          {`Draw BLOK's built-in model of the ${builtInMatch.brand} ${builtInMatch.name}`}
+        </label>
+      )}
       {body}
       {job?.state === 'failed' && !design && <p className="text-rose-300">{job.message}</p>}
       {design && buildError && <p className="text-rose-300">{buildError}</p>}

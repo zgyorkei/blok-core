@@ -485,7 +485,7 @@ export interface UseItemsResult {
    * Sets what was made from a product photo, its reading or its 3D model, on
    * every item showing that photo: copies share them.
    */
-  applyToPhoto: (imageFile: string, patch: Pick<Partial<Item>, 'appearance' | 'model'>) => void;
+  applyToPhoto: (imageFile: string, patch: Pick<Partial<Item>, 'appearance' | 'model' | 'builtInModelOff'>) => void;
   /**
    * Renames a product. Copies share one card and one name, so this applies to
    * every item with the same groupId rather than splitting the stack.

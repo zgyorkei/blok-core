@@ -116,6 +116,9 @@ const DOMESTIC_GROUP: Record<DomesticCategory, string> = {
   gardenShed: 'Garden',
   trampoline: 'Garden',
   raisedBed: 'Garden',
+  bottleWarmer: 'Appliances',
+  bottleSteriliser: 'Appliances',
+  babyFoodMaker: 'Appliances',
   appliance: 'Appliances',
 };
 
@@ -430,6 +433,40 @@ const DOMESTIC_ENTRIES: (Omit<CategoryDefinition, 'mode' | 'group'> & {id: Domes
     fallback: {width: 0.5, depth: 0.5, height: 1.0},
     oriented: false,
     keywords: ['plant', 'növény', 'noveny', 'cserepes', 'pálma', 'palma'],
+  },
+  // A baby's kitchen appliances, before the appliance: a "steriliser and dryer" is no tumble dryer. The warmer
+  // first, as a "2-in-1 warmer and steriliser" is a warmer with a steriliser on it.
+  {
+    id: 'bottleWarmer',
+    label: 'Bottle warmer',
+    fallback: {width: 0.16, depth: 0.15, height: 0.16},
+    oriented: true,
+    keywords: [
+      'bottle warmer', 'baby bottle warmer', 'warmer and steriliser', 'warmer and sterilizer', 'warmer & steriliser', 'warmer & sterilizer',
+      'cumisüveg melegítő', 'cumisuveg melegito', 'cumisüveg-melegítő', 'cumisuveg-melegito', 'cumisüvegmelegítő', 'üvegmelegítő', 'uvegmelegito',
+      'bébiétel-melegítő', 'bebietel-melegito', 'flaschenwärmer',
+    ],
+  },
+  {
+    id: 'bottleSteriliser',
+    label: 'Bottle steriliser',
+    fallback: {width: 0.3, depth: 0.19, height: 0.37},
+    oriented: true,
+    keywords: [
+      'steriliser and dryer', 'sterilizer and dryer', 'steam steriliser', 'steam sterilizer', 'bottle steriliser', 'bottle sterilizer',
+      'steriliser', 'sterilizer', 'sterilisator', 'sterilizáló', 'sterilizalo', 'gőzsterilizáló', 'gozsterilizalo', 'bottle sanitiser', 'bottle sanitizer',
+    ],
+  },
+  {
+    id: 'babyFoodMaker',
+    label: 'Baby food maker',
+    fallback: {width: 0.25, depth: 0.2, height: 0.37},
+    oriented: true,
+    keywords: [
+      'baby food maker', 'food maker', 'steamer blender', 'steamer and blender', 'steamer-blender', 'babynahrungszubereiter',
+      'bébiétel-készítő', 'bebietel-keszito', 'bébiétel készítő', 'bebietel keszito', 'bébiételkészítő', 'bebietelkeszito',
+      'pároló-turmixgép', 'parolo-turmixgep', 'pároló és turmixgép', 'parolo es turmixgep',
+    ],
   },
   {
     id: 'appliance',
