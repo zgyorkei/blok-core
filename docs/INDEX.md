@@ -7,7 +7,14 @@ with the orchestrator, `aao docs find <words>`, then `aao docs get <id>#<section
 
 ## Live documents
 
-- [CHANGELOG.md](../CHANGELOG.md) (5.5k): An app's own AI keys, typed into Settings (AICP.AI-KEYS.CORE, choice B of AICP.AI-KEYS).
+- [CHANGELOG.md](../CHANGELOG.md) (8.9k): Built-in 3D models of Philips Avent's kitchen appliances (BLOK.MODELS.AVENT):
+  - [0.6.7](../CHANGELOG.md#067) 700
+  - [0.6.6](../CHANGELOG.md#066) 270
+  - [0.6.5](../CHANGELOG.md#065) 420
+  - [0.6.4](../CHANGELOG.md#064) 430
+  - [0.6.3](../CHANGELOG.md#063) 460
+  - [0.6.2](../CHANGELOG.md#062) 700
+  - [0.6.1](../CHANGELOG.md#061) 430
   - [0.6.0](../CHANGELOG.md#060) 1k
   - [0.5.1](../CHANGELOG.md#051) 310
   - [0.5.0](../CHANGELOG.md#050) 430
@@ -20,8 +27,8 @@ with the orchestrator, `aao docs find <words>`, then `aao docs get <id>#<section
   - [0.2.1](../CHANGELOG.md#021) 120
   - [0.2.0](../CHANGELOG.md#020) 370
   - [0.1.0](../CHANGELOG.md#010) 200
-- [README.md](../README.md) (4.9k): The shared plan model of BLOK.AI, a building planner:
-  - [Using it](../README.md#using-it) 2.7k
+- [README.md](../README.md) (5k): The shared plan model of BLOK.AI, a building planner:
+  - [Using it](../README.md#using-it) 2.8k
   - [The desktop app's main process](../README.md#the-desktop-apps-main-process) 1.2k
   - [The floor plan tool and the model tool](../README.md#the-floor-plan-tool-and-the-model-tool) 210
   - [The build scripts](../README.md#the-build-scripts) 340
@@ -29,6 +36,11 @@ with the orchestrator, `aao docs find <words>`, then `aao docs get <id>#<section
   - [Working on it](../README.md#working-on-it) 70
   - [Versions](../README.md#versions) 50
   - [Licence](../README.md#licence) 10
+- [blender/brand-models/README.md](../blender/brand-models/README.md) (1.6k): BLOK's own 3D models of branded products (Philips Avent's kitchen appliances first), built in Blender to the maker's stated size, matched to an item by part number or name and drawn in the 3D views with nothing to make.
+  - [How it fits together](../blender/brand-models/README.md#how-it-fits-together) 520
+  - [Philips Avent (December 2026)](../blender/brand-models/README.md#philips-avent-december-2026) 510
+  - [Building the files](../blender/brand-models/README.md#building-the-files) 210
+  - [Adding a brand](../blender/brand-models/README.md#adding-a-brand) 200
 - [docs/DECISIONS.md](DECISIONS.md) (260): The user's decisions on blok-core, each with the user's own words verbatim, the decision in one line, where it applies and its status.
   - [Left out](DECISIONS.md#left-out) 40
 - [python/floorplan/README.md](../python/floorplan/README.md) (3.7k): Derives one flat's floor plan, in the app's FloorPlanModel shape, from an architect's floor plan sheet exported from CAD as a PDF.
