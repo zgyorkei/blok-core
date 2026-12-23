@@ -180,7 +180,8 @@ export const ItemModelCard: React.FC<{
       <div className="space-y-1.5">
         <label className="flex items-center gap-1.5 text-slate-300 cursor-pointer">
           <input type="checkbox" checked onChange={() => switchBuiltIn(true)} className="accent-sky-500" />
-          Draw BLOK's built-in model, not {model?.use && model.file ? 'the one made from its photo' : 'the shape of its type'}
+          {"Draw BLOK's built-in model, not "}
+          {model?.use && model.file ? 'the one made from its photo' : 'the shape of its type'}
         </label>
         <p className="text-slate-500" data-testid="item-model-built-in">
           {`BLOK's built-in model of the ${builtIn.brand} ${builtIn.name} (${builtIn.parts.join(', ')}), built to the ${describeBrandSize(builtIn)} its maker states and fitted to its measured size. Nothing to make: it comes with the app.`}
