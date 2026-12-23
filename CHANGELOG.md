@@ -1,5 +1,55 @@
 # Changelog
 
+## 0.6.8
+
+Built-in 3D models of Nespresso's home capsule machines, Vertuo and Original,
+and its Aeroccino milk frothers (BLOK.MODELS.NESPRESSO), in the library 0.6.7
+began, with a body sold in several colours drawn in the colour the piece is
+sold in. Built on 0.6.7 and BLOK.MODELS.AVENT.FIX1. Sizes, codes, colours and
+sources: `blender/brand-models/README.md`, section Nespresso.
+
+- `src/three/brandModels/nespresso/*.glb` (18 files, 42 to 151 KB), built by
+  `blender/brand-models/nespresso/models.py` with `common.py` to Nespresso's
+  stated sizes: Vertuo Next, Pop, Pop+, Plus, Up, Lattissima and Creatista
+  (a round head, a lid with no lever); Essenza Mini, Pixie, CitiZ, CitiZ&Milk,
+  CitiZ Platinum, Lattissima One, Gran Lattissima, Creatista Plus and Pro (a
+  lever and a capsule slot); Aeroccino3 and Aeroccino4. Each has its drip tray
+  and cup support, its water tank where the machine has it, its milk jug,
+  steam wand or frother. Flat colours, no logo or artwork.
+- `src/data/brandModels.ts`: the `NESPRESSO` brand (Nespresso, De'Longhi,
+  Krups, Breville, Sage, Magimix). A model's `codes` are the seller's own
+  (Nespresso's GDV1 in GDV1-GB-GR-NE2), matched only as it writes them, a
+  region and a colour after; a part ending in `#` takes Krups' colour digit or
+  letter (XN910# is XN9101, XN910B). Names are tried most specific first, so a
+  Vertuo Pop+ is no Vertuo Pop and neither is a Vertuo Next.
+- Finishes: `BrandModel.finishes` (`BrandFinish`: the seller's colour name, its
+  swatch, its codes and its English and Hungarian colour words).
+  `brandFinishOf(item, model)` picks the colour by code first (GDV1-*-GR,
+  ENV120.GY), then by colour words, each at a word's start ("red" is not in
+  "coloured"); none when the piece names no colour, and the file's own colour
+  is drawn.
+- `src/three/itemObject.ts`: `paintFinish(object, finish)` draws the material
+  named `body` in the finish's colour, on that piece's copy only;
+  `buildItemObject` uses it for a built-in model.
+- `src/three/brandModels.ts`: `brandModelBytes(model, finish?)` writes the
+  finish into the file a Blender job carries (`withFinish(bytes, finish)`, the
+  GLB's JSON chunk only); `finishTag(finish)` names it in a file name
+  ("Dark Grey" as `dark-grey`).
+- Item types `coffeeMachine` and `milkFrother` (Appliances, before
+  `bottleWarmer`), with English and Hungarian keywords (coffee machine,
+  capsule machine, kávéfőző, kapszulás kávéfőző, tejhabosító and the like),
+  and shapes of their own (`coffeeMachine`, `frother`) in
+  `src/three/itemShapes.ts`.
+- `src/ui/items/ItemModelCard.tsx`: the card names the model's part numbers
+  and the seller's codes, and the colour it is drawn in. Since 0.6.7 it writes
+  BLOK's apostrophe in a string expression (BLOK.MODELS.AVENT.FIX1).
+- Specs: `src/data/brandModels.test.ts` (every listed variant matches its own
+  entry, codes, Krups colour digits, names that must not be confused, finishes
+  by code and by English and Hungarian words, the new types' keywords),
+  `src/three/brandModels.test.ts` (every file is there, small, loads and
+  measures its stated size; a finish recolours the body in the views and in a
+  Blender job's file; the new shapes).
+
 ## 0.6.7
 
 Built-in 3D models of Philips Avent's kitchen appliances (BLOK.MODELS.AVENT): a
