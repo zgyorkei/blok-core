@@ -116,6 +116,8 @@ const DOMESTIC_GROUP: Record<DomesticCategory, string> = {
   gardenShed: 'Garden',
   trampoline: 'Garden',
   raisedBed: 'Garden',
+  coffeeMachine: 'Appliances',
+  milkFrother: 'Appliances',
   bottleWarmer: 'Appliances',
   bottleSteriliser: 'Appliances',
   babyFoodMaker: 'Appliances',
@@ -433,6 +435,30 @@ const DOMESTIC_ENTRIES: (Omit<CategoryDefinition, 'mode' | 'group'> & {id: Domes
     fallback: {width: 0.5, depth: 0.5, height: 1.0},
     oriented: false,
     keywords: ['plant', 'növény', 'noveny', 'cserepes', 'pálma', 'palma'],
+  },
+  // A home's coffee machine (BLOK.MODELS.NESPRESSO), before a milk frother: a machine sold with a frother, or with
+  // milk in its name (CitiZ&Milk), is the machine. A workplace's espresso machine is another list's.
+  {
+    id: 'coffeeMachine',
+    label: 'Coffee machine',
+    fallback: {width: 0.15, depth: 0.4, height: 0.3},
+    oriented: true,
+    keywords: [
+      'coffee machine', 'coffee maker', 'capsule machine', 'pod machine', 'espresso machine', 'espresso maker',
+      'vertuo', 'essenza', 'pixie', 'citiz', 'lattissima', 'creatista', 'inissia', 'dolce gusto',
+      'kávéfőző', 'kavefozo', 'kapszulás kávéfőző', 'kapszulas kavefozo', 'kávégép', 'kavegep', 'kávéautomata', 'kaveautomata',
+      'eszpresszógép', 'eszpresszogep', 'presszógép', 'presszogep', 'kaffeemaschine', 'kapselmaschine',
+    ],
+  },
+  {
+    id: 'milkFrother',
+    label: 'Milk frother',
+    fallback: {width: 0.1, depth: 0.1, height: 0.18},
+    oriented: true,
+    keywords: [
+      'milk frother', 'milk foamer', 'frother', 'aeroccino', 'barista recipe maker',
+      'tejhabosító', 'tejhabosito', 'tejhabkészítő', 'tejhabkeszito', 'tejhab készítő', 'tejhab keszito', 'milchaufschäumer', 'milchaufschaumer',
+    ],
   },
   // A baby's kitchen appliances, before the appliance: a "steriliser and dryer" is no tumble dryer. The warmer
   // first, as a "2-in-1 warmer and steriliser" is a warmer with a steriliser on it.

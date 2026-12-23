@@ -115,6 +115,8 @@ export type Form =
   | 'streetLight'
   | 'bikeRack'
   | 'fountain'
+  | 'coffeeMachine'
+  | 'frother'
   | 'steriliser'
   | 'warmer'
   | 'foodMaker'
@@ -155,6 +157,8 @@ const DOMESTIC_FORMS: Partial<Record<ItemCategory, Form>> = {
   gardenShed: 'shed',
   trampoline: 'trampoline',
   raisedBed: 'planter',
+  coffeeMachine: 'coffeeMachine',
+  milkFrother: 'frother',
   bottleSteriliser: 'steriliser',
   bottleWarmer: 'warmer',
   babyFoodMaker: 'foodMaker',
@@ -601,6 +605,29 @@ export function shapeOf(item: Item): ShapePart[] {
           return [cylinder('soil', 0, 0, 0, 0.03, stem), sphere('foliage', 0, stem * 0.7, 0, w, h - stem * 0.7, d), ...flowers];
         }
       }
+    }
+    // ---- a home's coffee machine and milk frother (BLOK.MODELS.NESPRESSO) ------------------------
+    case 'coffeeMachine': {
+      // The clear water tank at the back, the body, the head over the cup at the front with its spout, the drip
+      // tray and its cup grid in front at the bottom, and its top.
+      return [
+        box('glass', 0, h * 0.04, -d * 0.39, w * 0.86, h * 0.8, d * 0.2),
+        box('body', 0, 0, -d * 0.04, w, h * 0.92, d * 0.5),
+        box('body', 0, h * 0.6, d * 0.26, w * 0.96, h * 0.32, d * 0.46),
+        cylinder('dark', 0, h * 0.52, d * 0.3, small * 0.16, h * 0.08),
+        box('accent', 0, 0, d * 0.32, w * 0.9, h * 0.05, d * 0.36),
+        box('metal', 0, h * 0.05, d * 0.32, w * 0.78, h * 0.01, d * 0.3),
+        box('accent', 0, h * 0.92, d * 0.06, w * 0.86, h * 0.08, d * 0.7),
+      ];
+    }
+    case 'frother': {
+      // The base, the jug on it, its dark lid on top.
+      const jug = small * 0.86;
+      return [
+        cylinder('accent', 0, 0, 0, small, h * 0.1),
+        cylinder('body', 0, h * 0.1, 0, jug * 0.94, h * 0.8, jug),
+        cylinder('dark', 0, h * 0.9, 0, jug * 0.6, h * 0.1, jug * 0.92),
+      ];
     }
     // ---- a baby's kitchen appliances (BLOK.MODELS.AVENT) -------------------------------------
     case 'steriliser': {

@@ -171,6 +171,8 @@ export type DomesticCategory =
   | 'gardenShed'
   | 'trampoline'
   | 'raisedBed'
+  | 'coffeeMachine'
+  | 'milkFrother'
   | 'bottleSteriliser'
   | 'bottleWarmer'
   | 'babyFoodMaker'

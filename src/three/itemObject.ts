@@ -16,7 +16,7 @@
 
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {builtInModelOf} from '../data/brandModels';
+import {BrandFinish, brandFinishOf, builtInModelOf} from '../data/brandModels';
 import {isDesignModel} from '../data/designModel';
 import {DRAWN_TYPES} from '../data/modelQueue';
 import {plantById} from '../data/plantLookup';
@@ -405,6 +405,30 @@ export function builtInModelUrl(item: Item): string | null {
   return (model && brandModelUrl(model)) ?? null;
 }
 
+/**
+ * A built-in model's body in a finish's colour (src/data/brandModels.ts): its material named "body", recoloured
+ * on this copy only, as the loaded file is shared by every piece of that model.
+ */
+export function paintFinish<T extends THREE.Object3D>(object: T, finish: Pick<BrandFinish, 'body'> | null): T {
+  if (!finish) return object;
+  const painted = new Map<THREE.Material, THREE.Material>();
+  const paint = (material: THREE.Material) => {
+    if (material.name !== 'body' || !(material as THREE.MeshStandardMaterial).isMeshStandardMaterial) return material;
+    let copy = painted.get(material);
+    if (!copy) {
+      copy = material.clone();
+      (copy as THREE.MeshStandardMaterial).color.set(finish.body);
+      painted.set(material, copy);
+    }
+    return copy;
+  };
+  object.traverse((node) => {
+    const mesh = node as THREE.Mesh;
+    if (mesh.isMesh && !(node as THREE.LineSegments).isLineSegments) mesh.material = Array.isArray(mesh.material) ? mesh.material.map(paint) : paint(mesh.material);
+  });
+  return object;
+}
+
 /** A piece's model, loaded once for the session and fitted to its measured size, as the views draw it; null when it has none in use. */
 export async function loadFittedModel(item: Item, mediaUrl: (file: string) => string): Promise<THREE.Group | null> {
   if (!usesModel(item)) return null;
@@ -475,11 +499,13 @@ export function buildItemObject(item: Item, context: ItemBuildContext, onReady?:
   holder.add(buildShape(item, context));
   const builtIn = display === 'model' ? builtInModelUrl(item) : null;
   if (builtIn) {
-    // BLOK's own model of the product, shipped with the page: no media folder, so the browser build has it too.
+    // BLOK's own model of the product, shipped with the page: no media folder, so the browser build has it too;
+    // its body in the colour the piece is sold in, when it names one.
+    const finish = brandFinishOf(item, builtInModelOf(item)!);
     loadModel(builtIn, 'outline')
       .then((template) => {
         holder.clear();
-        holder.add(fitModel(template, item, BUILT_IN_FIT));
+        holder.add(paintFinish(fitModel(template, item, BUILT_IN_FIT), finish));
         onReady?.();
       })
       .catch((error: unknown) => warnUnloaded(builtIn, error));

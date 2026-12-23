@@ -11,7 +11,7 @@ import {describe, expect, it} from 'vitest';
 
 import {Item} from '../types/items';
 import {OfferSummary} from '../types/vendors';
-import {BRAND_MODELS, brandModelOf, builtInModelOf, describeBrandSize, foldName} from './brandModels';
+import {BRAND_MODELS, brandFinishOf, brandModelOf, builtInModelOf, describeBrandSize, foldName} from './brandModels';
 import {classifyItem} from './itemCategories';
 import {productsWithoutModel} from './modelQueue';
 
@@ -121,8 +121,14 @@ describe('the library', () => {
     expect(new Set(parts).size).toBe(parts.length);
     for (const model of BRAND_MODELS) {
       expect(model.size.width * model.size.depth * model.size.height).toBeGreaterThan(0);
-      expect(model.source).toMatch(/philips/);
-      expect(model.variants.every((variant) => model.parts.some((part) => variant.startsWith(`${part}/`)))).toBe(true);
+      expect(model.source).toMatch(/philips|nespresso/);
+      // Every variant listed is matched to its own model, by its part number or its seller's code.
+      for (const variant of model.variants) expect(idOf({name: variant}), variant).toBe(model.id);
+      // A colour's codes name its own model, and one of them is the colour its file holds.
+      for (const entry of model.finishes ?? []) {
+        expect(entry.body).toMatch(/^#[0-9a-f]{6}$/);
+        expect(entry.words.length).toBeGreaterThan(0);
+      }
     }
     expect(describeBrandSize(BRAND_MODELS.find((model) => model.id === 'avent-scf293')!)).toBe('304 × 191 × 378 mm');
   });
@@ -149,5 +155,131 @@ describe('a baby appliance’s type, from its name', () => {
   it('leaves a tumble dryer and a hand sanitiser what they were', () => {
     expect(classifyItem('Bosch condenser tumble dryer')).toBe('appliance');
     expect(classifyItem('Kézfertőtlenítő gél 500 ml')).not.toMatch(/bottle/);
+  });
+});
+
+// Nespresso's home capsule machines and Aeroccino frothers (BLOK.MODELS.NESPRESSO): a maker's part number, with a
+// colour after it as De'Longhi and Krups write them; Nespresso's own code, only as it writes it; else the name.
+describe('a Nespresso machine’s built-in model, by its part number or code', () => {
+  it.each([
+    ["De'Longhi Nespresso Vertuo Next ENV120.GY", 'nespresso-vertuo-next'],
+    ['Krups Nespresso XN9101 Vertuo Next', 'nespresso-vertuo-next'],
+    ['Krups XN910B10', 'nespresso-vertuo-next'],
+    ["De'Longhi ENV90.B", 'nespresso-vertuo-pop'],
+    ['Krups XN9201', 'nespresso-vertuo-pop'],
+    ['Vertuo Next GDV1-GB-GR-NE2', 'nespresso-vertuo-next'],
+    ['Vertuo Pop GDV2-GB-BK-NE2', 'nespresso-vertuo-pop'],
+    ['GCV6-GB-TI-NE', 'nespresso-vertuo-pop-plus'],
+    ['Krups XN903140 VertuoPlus', 'nespresso-vertuo-plus'],
+    ['Krups XN9408G0', 'nespresso-vertuo-up'],
+    ['Sage SVE850BSS4GUK1', 'nespresso-vertuo-creatista'],
+    ["De'Longhi EN510.W", 'nespresso-lattissima-one'],
+    ["De'Longhi EN640.B", 'nespresso-gran-lattissima'],
+    ["De'Longhi EN85.B Essenza Mini", 'nespresso-essenza-mini'],
+    ['Essenza Mini C30-ME-CM-NE2', 'nespresso-essenza-mini'],
+    ['Pixie D62-ME-SI-NE', 'nespresso-pixie'],
+    ['Citiz D113-GB-PK-MX', 'nespresso-citiz'],
+    ['Citiz&Milk D123-ME-BK-NE2', 'nespresso-citiz-milk'],
+    ['Aeroccino 4192-GB-SI-NE2', 'nespresso-aeroccino4'],
+  ])('%s is %s', (name, id) => {
+    expect(idOf({name})).toBe(id);
+  });
+
+  it('reads a seller’s short code only as it writes it, and no longer number', () => {
+    expect(idOf({name: 'Canon C30 camera'})).toBeNull();
+    expect(idOf({name: 'Pixel D62 adapter'})).toBeNull();
+    expect(idOf({name: 'EN850 standard'})).toBeNull();
+    expect(idOf({name: 'ENV1200'})).toBeNull();
+  });
+});
+
+describe('a Nespresso machine’s built-in model, by its name', () => {
+  it.each([
+    ['Nespresso Vertuo Next kapszulás kávéfőző, sötétszürke', 'nespresso-vertuo-next'],
+    ['Nespresso Vertuo Pop Coffee Machine, Candy Pink', 'nespresso-vertuo-pop'],
+    ['Nespresso Vertuo Pop+ Titan', 'nespresso-vertuo-pop-plus'],
+    ['Nespresso Vertuo Pop Plus', 'nespresso-vertuo-pop-plus'],
+    ['Krups Nespresso VertuoPlus', 'nespresso-vertuo-plus'],
+    ['Nespresso Vertuo Up, Ocean Blue', 'nespresso-vertuo-up'],
+    ['Nespresso Vertuo Lattissima', 'nespresso-vertuo-lattissima'],
+    ['Sage Nespresso Vertuo Creatista', 'nespresso-vertuo-creatista'],
+    ['Nespresso Essenza Mini', 'nespresso-essenza-mini'],
+    ['Nespresso Original Pixie Titan', 'nespresso-pixie'],
+    ['Nespresso CitiZ Platinum', 'nespresso-citiz-platinum'],
+    ['Nespresso CitiZ&Milk', 'nespresso-citiz-milk'],
+    ['Nespresso CitiZ, Rose Pink', 'nespresso-citiz'],
+    ["De'Longhi Lattissima One", 'nespresso-lattissima-one'],
+    ["De'Longhi Gran Lattissima", 'nespresso-gran-lattissima'],
+    ['Sage Creatista Plus', 'nespresso-creatista-plus'],
+    ['Sage Creatista Pro', 'nespresso-creatista-pro'],
+    ['Pixie Titanium + Aeroccino3 Black (Nespresso)', 'nespresso-pixie'],
+    ['Nespresso Aeroccino4 Milk Frother', 'nespresso-aeroccino4'],
+    ['Nespresso Aeroccino 3 tejhabosító', 'nespresso-aeroccino3'],
+  ])('%s is %s', (name, id) => {
+    expect(idOf({name})).toBe(id);
+  });
+
+  it('does not take a Vertuo Next for a Pop, or the other way round', () => {
+    expect(idOf({name: 'Nespresso Vertuo Next'})).toBe('nespresso-vertuo-next');
+    expect(idOf({name: 'Nespresso Vertuo Pop'})).toBe('nespresso-vertuo-pop');
+    expect(idOf({name: 'Nespresso Vertuo Pop+'})).toBe('nespresso-vertuo-pop-plus');
+    expect(idOf({name: 'Nespresso VertuoPlus'})).toBe('nespresso-vertuo-plus');
+  });
+
+  it('needs the brand, and matches no other maker’s machine', () => {
+    expect(idOf({name: 'Essenza Mini'})).toBeNull();
+    expect(idOf({name: 'Sage Barista Express'})).toBeNull();
+    expect(idOf({name: 'Krups Dolce Gusto Mini Me'})).toBeNull();
+    const chosen = {mpn: null, brand: 'Nespresso', name: 'Essenza Mini'} as OfferSummary;
+    expect(idOf({name: 'Essenza Mini', sourcing: {chosen} as Item['sourcing']})).toBe('nespresso-essenza-mini');
+  });
+});
+
+describe('the colour a Nespresso machine is sold in', () => {
+  const finishOf = (name: string) => {
+    const item = piece({name});
+    return brandFinishOf(item, brandModelOf(item)!)?.name ?? null;
+  };
+  it.each([
+    ['Vertuo Next GDV1-GB-GR-NE2', 'Dark Grey'],
+    ['Nespresso Vertuo Next Coffee Machine, Light Grey', 'Light Grey'],
+    ['Nespresso Vertuo Next kapszulás kávéfőző, fehér', 'White'],
+    ['Nespresso Vertuo Next kapszulás kávéfőző, sötétszürke', 'Dark Grey'],
+    ['Nespresso Vertuo Next Premium Coffee Machine, Black Chrome', 'Black Chrome'],
+    ['Nespresso Vertuo Next Coffee Machine, Matt Black', 'Matt Black'],
+    ['Sage SVE850BTR4GUK1', 'Black Truffle'],
+    ["De'Longhi EN510.W", 'White'],
+    ['Nespresso Vertuo Pop, Mango Yellow', 'Mango Yellow'],
+    ['Nespresso CitiZ D113-GB-PK-MX', 'Rose Pink'],
+    ['Nespresso Essenza Mini, krém', 'Matte Cream'],
+  ])('%s is %s', (name, finish) => {
+    expect(finishOf(name)).toBe(finish);
+  });
+
+  it('is none when its name says none, a word inside another is no colour, and a one-colour product has none', () => {
+    expect(finishOf('Nespresso Vertuo Next')).toBeNull();
+    expect(finishOf('Nespresso CitiZ, coloured')).toBeNull();
+    expect(finishOf('Nespresso Aeroccino4')).toBeNull();
+    expect(finishOf('Philips Avent SCF293/01')).toBeNull();
+  });
+});
+
+describe('a coffee machine’s and a milk frother’s type, from its name', () => {
+  it.each([
+    ['Nespresso Vertuo Next coffee machine', 'coffeeMachine'],
+    ['Nespresso Essenza Mini kapszulás kávéfőző', 'coffeeMachine'],
+    ['Kávéfőző', 'coffeeMachine'],
+    ['Krups Nespresso CitiZ&Milk', 'coffeeMachine'],
+    ['Pixie Titanium + Aeroccino3 Black', 'coffeeMachine'],
+    ['Capsule machine', 'coffeeMachine'],
+    ['Nespresso Aeroccino 3 tejhabosító', 'milkFrother'],
+    ['Aeroccino4 Milk Frother', 'milkFrother'],
+    ['Elektromos tejhabosító', 'milkFrother'],
+  ])('%s is a %s', (name, category) => {
+    expect(classifyItem(name)).toBe(category);
+  });
+
+  it('leaves a coffee table a coffee table', () => {
+    expect(classifyItem('Oak coffee table')).toBe('coffeeTable');
   });
 });

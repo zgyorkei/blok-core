@@ -32,7 +32,7 @@
 
 import React from 'react';
 import {Box, Image as ImageIcon, Loader2, RotateCw, SkipForward, Trash2, Wand2, X} from 'lucide-react';
-import {brandModelOf, builtInModelOf, describeBrandSize} from '../../data/brandModels';
+import {brandFinishOf, brandModelOf, builtInModelOf, describeBrandSize} from '../../data/brandModels';
 import {isDesignModel, restoredDesignModel} from '../../data/designModel';
 import {currentAnatomy, describeForm} from '../../data/itemForm';
 import {getCategory} from '../../data/itemCategories';
@@ -73,6 +73,7 @@ export const ItemModelCard: React.FC<{
   // BLOK's built-in model of the product, and whether it is the one drawn.
   const builtInMatch = isDesignModel(item) ? null : brandModelOf(item);
   const builtIn = builtInModelOf(item);
+  const finish = builtIn && brandFinishOf(item, builtIn);
   const switchBuiltIn = (off: boolean) => (photo ? applyToPhoto(photo, {builtInModelOff: off}) : update?.(item.id, {builtInModelOff: off}));
 
   const change = (patch: Partial<NonNullable<Item['model']>>) => {
@@ -184,7 +185,7 @@ export const ItemModelCard: React.FC<{
           {model?.use && model.file ? 'the one made from its photo' : 'the shape of its type'}
         </label>
         <p className="text-slate-500" data-testid="item-model-built-in">
-          {`BLOK's built-in model of the ${builtIn.brand} ${builtIn.name} (${builtIn.parts.join(', ')}), built to the ${describeBrandSize(builtIn)} its maker states and fitted to its measured size. Nothing to make: it comes with the app.`}
+          {`BLOK's built-in model of the ${builtIn.brand} ${builtIn.name} (${[...builtIn.parts.map((part) => part.replace('#', '')), ...(builtIn.codes ?? [])].join(', ')})${finish ? `, in ${finish.name}` : ''}, built to the ${describeBrandSize(builtIn)} its maker states and fitted to its measured size. Nothing to make: it comes with the app.`}
         </p>
       </div>
     );

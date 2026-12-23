@@ -14,7 +14,7 @@ import {describe, expect, it, vi} from 'vitest';
 
 import {BRAND_MODELS} from '../data/brandModels';
 import {Item} from '../types/items';
-import {brandModelUrl} from './brandModels';
+import {brandModelUrl, finishTag, withFinish} from './brandModels';
 import {buildItemObject, builtInModelUrl} from './itemObject';
 import {formOf, shapeOf} from './itemShapes';
 
@@ -112,5 +112,63 @@ describe('the baby appliances’ shapes', () => {
     const top = Math.max(...shapeOf(warmer).map((part) => part.at[1] + part.size[1] / 2));
     expect(shapeOf(warmer).some((part) => part.role === 'dark' && part.at[1] + part.size[1] / 2 >= top - 1e-6)).toBe(true);
     expect(shapeOf(piece({category: 'babyFoodMaker'})).some((part) => part.role === 'glass')).toBe(true);
+  });
+});
+
+// A Nespresso body sold in several colours (BLOK.MODELS.NESPRESSO): its file's material named "body" is drawn in the
+// colour the piece names, on its own copy, in the views and in the file a Blender job carries.
+describe('a built-in model in the colour its piece is sold in', () => {
+  const drawnOf = (item: Item) =>
+    new Promise<THREE.Group>((resolve) => {
+      const built: THREE.Group = buildItemObject(item, {track: (thing) => thing}, () => resolve(built));
+    });
+  const bodyColours = (object: THREE.Object3D) => {
+    const colours = new Set<string>();
+    object.traverse((node) => {
+      const mesh = node as THREE.Mesh;
+      if (!mesh.isMesh || (node as THREE.LineSegments).isLineSegments) return;
+      for (const material of [mesh.material].flat() as THREE.MeshStandardMaterial[]) if (material.name === 'body') colours.add(`#${material.color.getHexString(THREE.SRGBColorSpace)}`);
+    });
+    return [...colours];
+  };
+
+  it('draws its body in that colour, and another piece of the same model in its own', async () => {
+    const pink = await drawnOf(piece({name: 'Nespresso Vertuo Pop, Candy Pink', dimensions: {width: 0.136, depth: 0.426, height: 0.25}}));
+    const plain = await drawnOf(piece({name: 'Nespresso Vertuo Pop', dimensions: {width: 0.136, depth: 0.426, height: 0.25}}));
+    expect(bodyColours(pink)).toEqual(['#e7abb7']);
+    expect(bodyColours(plain)).toEqual(['#0e0e10']);
+  });
+
+  it('writes the colour into the file a Blender job carries, the rest of it as it was', async () => {
+    const bytes = new Uint8Array(readFileSync(fileOf('nespresso-vertuo-next')));
+    const painted = withFinish(bytes, {body: '#ffffff'});
+    expect(new DataView(painted.buffer).getUint32(8, true)).toBe(painted.length);
+    const scene = (await new GLTFLoader().parseAsync(painted.buffer.slice(0) as ArrayBuffer, '')).scene;
+    expect(bodyColours(scene)).toEqual(['#ffffff']);
+    expect(sizeOf(scene).y).toBeCloseTo(0.314, 3);
+    expect(withFinish(new Uint8Array(readFileSync(fileOf('avent-scf293'))), {body: '#ffffff'}).length).toBe(readFileSync(fileOf('avent-scf293')).length);
+    expect(finishTag({name: 'Brushed Stainless Steel'})).toBe('brushed-stainless-steel');
+  });
+});
+
+describe('the coffee machine’s and the milk frother’s shapes', () => {
+  it('draws each in a form of its own, inside its measured size', () => {
+    for (const [category, form] of [['coffeeMachine', 'coffeeMachine'], ['milkFrother', 'frother']] as const) {
+      expect(formOf(category)).toBe(form);
+      const item = piece({category, dimensions: {width: 0.15, depth: 0.4, height: 0.3}});
+      expect(shapeOf(item).length).toBeGreaterThan(2);
+      for (const part of shapeOf(item)) {
+        const [w, h, d] = part.size;
+        expect(part.at[1] + h / 2).toBeLessThanOrEqual(0.3 + 1e-6);
+        expect(Math.abs(part.at[0]) + w / 2).toBeLessThanOrEqual(0.075 + 1e-6);
+        expect(Math.abs(part.at[2]) + d / 2).toBeLessThanOrEqual(0.2 + 1e-6);
+      }
+    }
+  });
+
+  it('gives a coffee machine its clear water tank at the back and its drip tray in front', () => {
+    const parts = shapeOf(piece({category: 'coffeeMachine', dimensions: {width: 0.15, depth: 0.4, height: 0.3}}));
+    expect(parts.some((part) => part.role === 'glass' && part.at[2] < -0.1)).toBe(true);
+    expect(parts.some((part) => part.role === 'accent' && part.at[2] > 0.1 && part.at[1] < 0.03)).toBe(true);
   });
 });
