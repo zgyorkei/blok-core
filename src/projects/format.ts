@@ -12,6 +12,7 @@
  */
 
 import {reviveCeilings} from '../data/ceilings';
+import {designBlueprintMedia} from '../data/designModel';
 import {reviveGuides} from '../data/guides';
 import {partsMedia, reviveParts} from './parts';
 import {sumPrices} from '../data/itemGrouping';
@@ -205,7 +206,11 @@ export function unwrapImport(raw: unknown): unknown {
   throw new Error(NOT_A_PROJECT_MESSAGE.replace('This is', 'That file is'));
 }
 
-/** Media files a project points at, each once: photos, their cut-outs, 3D models, and those of the app's registered parts. */
+/**
+ * Media files a project points at, each once: photos, their cut-outs, 3D models, a placed design's blueprints (which
+ * may not have been made: see optionalMedia), and those of the app's registered parts. The same list, in the same
+ * order, as referencedMedia in electron/projects.cjs gives for the main process (a spec compares them).
+ */
 export function referencedMedia(
   document: Pick<ProjectDocument, 'items' | 'flooring'> & {plan?: ProjectDocument['plan']} & Partial<ProjectParts>,
 ): string[] {
@@ -214,6 +219,8 @@ export function referencedMedia(
     if (item.imageFile) files.add(item.imageFile);
     if (item.appearance?.cutoutFile) files.add(item.appearance.cutoutFile);
     if (item.model?.file) files.add(item.model.file);
+    // A piece placed from a design names its version's blueprints, by the design's id and version.
+    for (const file of designBlueprintMedia([item])) files.add(file);
   }
   for (const entry of Object.values(document.flooring)) if (entry.imageFile) files.add(entry.imageFile);
   // The pictures of how its plan was derived.
@@ -221,6 +228,14 @@ export function referencedMedia(
   // Those of the app's parts (a kitchen's textures, the doors' models).
   for (const file of partsMedia(document)) files.add(file);
   return [...files];
+}
+
+/**
+ * The media files of referencedMedia that an export carries when they are there and does not count as lost when they
+ * are not: a placed design's blueprints, made with a version and on request, so a design never opened has none.
+ */
+export function optionalMedia(document: Pick<ProjectDocument, 'items'>): Set<string> {
+  return new Set(designBlueprintMedia(document.items));
 }
 
 /** A project name as a file name every platform accepts. */

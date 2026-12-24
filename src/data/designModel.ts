@@ -28,6 +28,35 @@ export function designModelFiles(design: {id: string; version: number}): {glb: s
   return {glb: `design-${design.id}-v${design.version}.glb`, preview: `design-${design.id}-v${design.version}.png`};
 }
 
+/** A design's id as the designer makes it (electron/designer/store.cjs ID, a name and six hex digits): never a path. */
+const DESIGN_ID = /^[a-z0-9][a-z0-9-]{0,40}$/;
+
+/**
+ * A design's version's blueprints in the media folder, the PDF of its sheets and its CSV cut list: the same names as
+ * electron/designer/blueprint.cjs blueprintNames. Null for an id or a version the designer never makes, so that nothing
+ * odd is ever named as a file. They are made with a version and on request, so a version may have none yet.
+ *
+ * Kept in step with designBlueprintNames in electron/projects.cjs, the main process's copy (a spec compares them).
+ */
+export function designBlueprintFiles(design: {id: unknown; version: unknown} | null | undefined): {pdf: string; csv: string} | null {
+  if (!design || typeof design.id !== 'string' || !DESIGN_ID.test(design.id)) return null;
+  if (typeof design.version !== 'number' || !Number.isSafeInteger(design.version) || design.version < 1) return null;
+  return {pdf: `design-${design.id}-v${design.version}-blueprint.pdf`, csv: `design-${design.id}-v${design.version}-cutlist.csv`};
+}
+
+/**
+ * The blueprint files a plan's designed pieces name, each once, in the order the pieces come: an export carries them
+ * when they are there and does not count them as lost when they are not (they are made on request).
+ */
+export function designBlueprintMedia(items: readonly Pick<Item, 'design'>[]): string[] {
+  const files = new Set<string>();
+  for (const item of items) {
+    const names = designBlueprintFiles(item.design);
+    if (names) files.add(names.pdf).add(names.csv);
+  }
+  return [...files];
+}
+
 /** Whether a piece was placed from a design, so that its model is the design's, built in Blender, and not one made from a photo. */
 export function isDesigned(item: Pick<Item, 'design'>): boolean {
   return Boolean(item.design);

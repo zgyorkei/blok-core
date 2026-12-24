@@ -48,6 +48,8 @@ const ID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12
 // or ".glb" for a 3D model made from a product photo.
 const MEDIA_NAME = /^[A-Za-z0-9][A-Za-z0-9_-]{0,100}\.(jpg|jpeg|png|webp|avif|gif|img|glb)$/i;
 const RESERVED_NAME = /^(con|prn|aux|nul|com\d|lpt\d)$/i;
+// A design's id as the item designer makes it (a name and six hex digits): never a path.
+const DESIGN_ID = /^[a-z0-9][a-z0-9-]{0,40}$/;
 
 // The plan documents a project was derived from, kept in its folder under the
 // names they were given there: letters of any script, digits and a few marks.
@@ -75,6 +77,9 @@ const MIME_BY_EXTENSION = {
   '.avif': 'image/avif',
   '.gif': 'image/gif',
   '.glb': 'model/gltf-binary',
+  // A placed design's blueprints (designBlueprintNames).
+  '.pdf': 'application/pdf',
+  '.csv': 'text/csv',
 };
 
 /** The app's name in what a person is told: its identity's title, or "the app" where none is registered (a test). */
@@ -978,13 +983,42 @@ async function remove(id) {
   await shell.trashItem(dirFor(id));
 }
 
-/** Media files the project points at, each once: photos, their cut-outs, 3D models. */
+/** A project's items: an Apartment Planner project called them furniture. */
+const itemsOf = (document) => (Array.isArray(document?.items) ? document.items : Array.isArray(document?.furniture) ? document.furniture : []);
+
+/**
+ * A design's version's blueprints in the media folder, the PDF of its sheets and its CSV cut list, as the item
+ * designer names them (blok.ai electron/designer/blueprint.cjs blueprintNames); none for an id or a version the
+ * designer never makes, so nothing odd is ever named as a file. The main process's copy of designBlueprintFiles in
+ * src/data/designModel.ts, which the page uses: a spec checks that the two give the same names.
+ */
+function designBlueprintNames(design) {
+  if (!design || typeof design !== 'object' || typeof design.id !== 'string' || !DESIGN_ID.test(design.id)) return [];
+  if (typeof design.version !== 'number' || !Number.isSafeInteger(design.version) || design.version < 1) return [];
+  return [`design-${design.id}-v${design.version}-blueprint.pdf`, `design-${design.id}-v${design.version}-cutlist.csv`];
+}
+
+/**
+ * The media files referencedMedia names that an export carries when they are there and does not count as lost when
+ * they are not: a placed design's blueprints, made with a version and on request, so a design never opened has none.
+ */
+function optionalMedia(document) {
+  return new Set(itemsOf(document).flatMap((item) => designBlueprintNames(item?.design)));
+}
+
+/**
+ * Media files the project points at, each once: photos, their cut-outs, 3D models, a placed design's blueprints (see
+ * optionalMedia), the plan's derivation pictures, the kitchen's and the doors'. The page's referencedMedia
+ * (src/projects/format.ts) gives the same list in the same order for the same items, flooring and plan.
+ */
 function referencedMedia(document) {
   const files = new Set();
-  for (const item of Array.isArray(document.items) ? document.items : Array.isArray(document.furniture) ? document.furniture : []) {
+  for (const item of itemsOf(document)) {
     if (typeof item?.imageFile === 'string') files.add(item.imageFile);
     if (typeof item?.appearance?.cutoutFile === 'string') files.add(item.appearance.cutoutFile);
     if (typeof item?.model?.file === 'string') files.add(item.model.file);
+    // A piece placed from a design names its version's blueprints, by the design's id and version.
+    for (const file of designBlueprintNames(item?.design)) files.add(file);
   }
   for (const entry of Object.values(document.flooring && typeof document.flooring === 'object' ? document.flooring : {})) {
     if (typeof entry?.imageFile === 'string') files.add(entry.imageFile);
@@ -1045,9 +1079,11 @@ async function exportProject(win, id, {mediaDir}) {
   const media = {};
   const missingMedia = [];
   let total = 0;
+  // A placed design's blueprints travel when they have been made; one not made yet is no lost file.
+  const optional = optionalMedia(document);
 
   for (const file of referencedMedia(document)) {
-    if (!isSafeMediaName(file)) {
+    if (!isSafeMediaName(file) && !optional.has(file)) {
       missingMedia.push(file);
       continue;
     }
@@ -1055,7 +1091,7 @@ async function exportProject(win, id, {mediaDir}) {
     try {
       bytes = await fs.promises.readFile(path.join(mediaDir, file));
     } catch {
-      missingMedia.push(file);
+      if (!optional.has(file)) missingMedia.push(file);
       continue;
     }
     if (bytes.length > MAX_MEDIA_BYTES) {
@@ -1170,9 +1206,12 @@ function createWithDocuments(input, files) {
 /**
  * Puts an imported image into the media folder without ever overwriting one.
  * The same name with the same bytes is the same image and is reused; the same
- * name with different bytes is stored under a new name.
+ * name with different bytes is stored under a new name. A blueprint (`keep`)
+ * is named by its design's id and version, not by a record that could be
+ * pointed elsewhere, so a copy under a new name would be named by nothing: the
+ * one this computer has, made from that same version, is used instead.
  */
-function placeMedia(mediaDir, name, bytes) {
+function placeMedia(mediaDir, name, bytes, {keep = false} = {}) {
   fs.mkdirSync(mediaDir, {recursive: true});
   try {
     fs.writeFileSync(path.join(mediaDir, name), bytes, {flag: 'wx'});
@@ -1181,7 +1220,7 @@ function placeMedia(mediaDir, name, bytes) {
     if (error.code !== 'EEXIST') throw error;
   }
 
-  if (fs.readFileSync(path.join(mediaDir, name)).equals(bytes)) return {name, outcome: 'reused'};
+  if (keep || fs.readFileSync(path.join(mediaDir, name)).equals(bytes)) return {name, outcome: 'reused'};
 
   const {name: stem, ext} = path.parse(name);
   const renamed = `${stem.slice(0, 90)}-${crypto.randomBytes(4).toString('hex')}${ext}`;
@@ -1221,9 +1260,12 @@ async function importProject(win, {mediaDir}) {
 
   const counts = {mediaWritten: 0, mediaReused: 0, mediaRenamed: 0, mediaSkipped: 0};
   const names = new Map();
+  // A placed design's blueprints come with it, under the names its pieces give them and no others.
+  const blueprints = optionalMedia({items});
 
   for (const [name, entry] of Object.entries(media)) {
-    if (!isSafeMediaName(name) || typeof entry?.data !== 'string') {
+    const blueprint = blueprints.has(name);
+    if ((!isSafeMediaName(name) && !blueprint) || typeof entry?.data !== 'string') {
       counts.mediaSkipped++;
       continue;
     }
@@ -1232,7 +1274,7 @@ async function importProject(win, {mediaDir}) {
       counts.mediaSkipped++;
       continue;
     }
-    const placed = placeMedia(mediaDir, name, bytes);
+    const placed = placeMedia(mediaDir, name, bytes, {keep: blueprint});
     names.set(name, placed.name);
     if (placed.outcome === 'written') counts.mediaWritten++;
     else if (placed.outcome === 'reused') counts.mediaReused++;
@@ -1396,6 +1438,10 @@ module.exports = {
   doorsAfter,
   assertWritable,
   isSafeMediaName,
+  // What an export carries, and which of it may be absent (a spec holds them to the page's src/projects/format.ts).
+  referencedMedia,
+  optionalMedia,
+  designBlueprintNames,
   documentPath,
   openDocument,
   sha256,

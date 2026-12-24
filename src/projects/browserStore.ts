@@ -31,6 +31,7 @@ import {
   listEntryFor,
   NEWER_VERSION_MESSAGE,
   NOT_A_PROJECT_MESSAGE,
+  optionalMedia,
   parseProjectDocument,
   referencedMedia,
   safeFileName,
@@ -258,8 +259,11 @@ export const browserStore: ProjectStore = {
     const raw = readRaw(id);
     const parsed = parseProjectDocument(raw, id);
     // Images are cached only by the desktop app; here the file names are
-    // listed so the gap is visible rather than silent.
-    const missingMedia = parsed.ok ? referencedMedia(parsed.document) : [];
+    // listed so the gap is visible rather than silent. A placed design's
+    // blueprints are not: they are made on request, so not having them is no
+    // lost file (optionalMedia).
+    const optional = parsed.ok ? optionalMedia(parsed.document) : new Set<string>();
+    const missingMedia = parsed.ok ? referencedMedia(parsed.document).filter((file) => !optional.has(file)) : [];
     download(
       `${safeFileName(typeof raw.name === 'string' ? raw.name : 'project')}.blokai.json`,
       JSON.stringify({
