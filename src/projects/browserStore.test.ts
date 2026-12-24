@@ -134,4 +134,23 @@ describe('the web store', () => {
     expect(raw.switches).toEqual(switches);
     expect(document.switches).toEqual(switches);
   });
+
+  it('lists a photo as missing from an export, and not a placed design\'s blueprints, which are made on request', async () => {
+    // A piece placed from a design (BLOK.CORE.BLUEPRINTS-MEDIA): its version's PDF and cut list are named by the
+    // design's id and version, and a browser has neither, as it has no photo.
+    const shelf = {
+      id: 'piece-shelf',
+      name: 'Wall shelf',
+      dimensions: {width: 0.8, depth: 0.3, height: 1.8},
+      placement: {x: 1, y: 1, rotation: 0},
+      imageFile: 'photo-shelf.jpg',
+      design: {id: 'shelf-3fa9c1', version: 2},
+    };
+    const created = await browserStore.create({name: 'Test flat', content: {items: [shelf]} as unknown as Partial<ProjectContent>});
+    const result = await browserStore.exportToFile(created.id);
+    const exported = JSON.parse((await downloaded?.text()) ?? 'null') as {project: {items: {design?: unknown}[]}; missingMedia: string[]};
+    expect(exported.project.items[0].design).toEqual({id: 'shelf-3fa9c1', version: 2});
+    expect(exported.missingMedia).toEqual(['photo-shelf.jpg']);
+    expect(result).toEqual({saved: true, missingMedia: 1});
+  });
 });

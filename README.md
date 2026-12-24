@@ -138,6 +138,19 @@ registry, so it takes such a field only under a plain name (letters and
 digits, up to 40), up to 2 MB each and 8 MB in all; an import says how many it
 left out (`partsSkipped`).
 
+An export carries the media files a project points at (`referencedMedia`,
+the same list in `projects/format` for the page and in
+`electron/projects.cjs` for the main process): the items' photos, their
+cut-outs and 3D models, the floors' pictures, the plan's derivation pictures,
+the parts' files, and for a piece placed from a design (`item.design`, its id
+and version) that version's blueprints, `design-<id>-v<n>-blueprint.pdf` and
+`design-<id>-v<n>-cutlist.csv` (`designBlueprintFiles` in
+`data/designModel`). Blueprints are made on request, so a design never opened
+has none: they travel when they are there and are never listed as missing
+(`optionalMedia`). An import writes them under the names its pieces give and
+no others, and keeps this computer's file where one of that name is already
+there.
+
 The shell (`ui/App`) opens the app's list at launch and a project in the
 view of its kind; it knows no kind of its own. The app registers each kind
 (`projects/kinds`) and gives its list, which opens a document with
