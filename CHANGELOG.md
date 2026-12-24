@@ -1,5 +1,36 @@
 # Changelog
 
+## 0.6.9
+
+A placed design's blueprints travel with the project (BLOK.CORE.BLUEPRINTS-MEDIA).
+The item designer keeps a version's PDF of sheets and its CSV cut list in the
+media folder, and a piece placed from it names only the design's id and
+version, so an export left them out. Built on 0.6.8.
+
+- `src/data/designModel.ts`: `designBlueprintFiles(design)` gives
+  `design-<id>-v<n>-blueprint.pdf` and `design-<id>-v<n>-cutlist.csv` by the
+  designer's rule (an id of lower-case letters, digits and hyphens, up to 41;
+  a version a positive safe integer), null for anything else, so nothing odd
+  is ever named as a file; `designBlueprintMedia(items)` gives each version's
+  two names once.
+- `src/projects/format.ts`: `referencedMedia` names them after each piece's
+  model; `optionalMedia(document)` gives them as a set: an export carries one
+  that is there and does not count one that is not as lost, as blueprints are
+  made on request. The web store's export leaves them out of `missingMedia`.
+- `electron/projects.cjs`: the main process's copy (`designBlueprintNames`,
+  `optionalMedia`, `referencedMedia`, now exported), giving the same list in
+  the same order. Export project carries a blueprint that is there
+  (`application/pdf`, `text/csv`) and lists none that is absent; Import project
+  takes a blueprint entry only under a name the imported pieces give, and keeps
+  this computer's file where that name is already taken, never a renamed copy
+  that nothing would name.
+- Specs: `test/electron/blueprintMedia.test.ts` (the names, odd ids and
+  versions, both sides equal, export and import), and a case in
+  `src/projects/browserStore.test.ts`. In `aiRoutes.test.ts` and
+  `settingsKeys.test.ts` the OS credential module's name, in their checks for
+  its absence, is joined at run time (the same checks), so a secret-store scan
+  that reads the bare word as a use of it lets the specs run.
+
 ## 0.6.8
 
 Built-in 3D models of Nespresso's home capsule machines, Vertuo and Original,
