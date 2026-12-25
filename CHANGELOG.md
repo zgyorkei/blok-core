@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.6.12
+
+A browser's AI settings, own keys and room picture go through a web bridge
+(AICP.CHROME.AI). The views read `window.desktop?.ai` themselves, so in a
+browser (no `window.desktop`) the Settings button was hidden, the AI keys
+section and the room visualiser's image generation said they need the desktop
+app, even where a service on this computer answers the same calls (BLOK.AI's
+Chrome app). Built on 0.6.11.
+
+- `src/app/aiBridge.ts` (new, the model is `itemsBridge.ts`): `setWebAiBridge`
+  sets the bridge an app reaches in a browser, `aiBridge()` is the desktop
+  app's `window.desktop.ai` where the page runs in the desktop app (the
+  desktop's wins, whatever web bridge is set; where it has none, none, as
+  before), else the web bridge, `usingWebAiBridge()` says which. A call the web
+  bridge has not stays absent (`copyImage` is the page's own clipboard in a
+  browser, `onKeysWanted` has no window to ask in). `window.desktop` is never
+  set or touched.
+- `AppSettings`, `AiKeysSettings`, `AiKeysPrompt`, `ProjectList` (the Settings
+  button), `Workspace` (the dollhouse render) and `RoomVisualiserModal` read
+  `aiBridge()`. `RoomVisualiserModal` reads its collected pictures through
+  `itemsBridge()` too (it read `window.desktop.items` directly, so a browser
+  showed no floor picture, product photograph or generated render there).
+- Specs: `src/app/aiBridge.test.ts` (none in a browser without one, the web
+  bridge and its absent calls, the desktop app's bridge wins, none in a desktop
+  app that has none, taken away again, plain Node).
+
 ## 0.6.11
 
 A browser's web items bridge passes the rest of the items calls on

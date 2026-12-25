@@ -55,6 +55,8 @@ import {BlenderStillPanel} from './BlenderStillPanel';
 import {blenderPicture, BlenderStill, useBlender} from './blender/useBlender';
 import {BlenderSceneInput} from './blender/builder';
 import {referenceSheet} from './blender/sheet';
+import {aiBridge} from '../app/aiBridge';
+import {itemsBridge} from '../app/itemsBridge';
 
 interface RoomVisualiserModalProps {
   isOpen: boolean;
@@ -93,7 +95,9 @@ export const RoomVisualiserModal: React.FC<RoomVisualiserModalProps> = ({
   ceilings,
   surroundings,
 }) => {
-  const bridge = typeof window !== 'undefined' ? window.desktop : undefined;
+  // The desktop app's bridges, or the web ones an app set in a browser (AICP.CHROME.AI, BLOK.WEB.COLLECT-LINK.CORE).
+  const aiCalls = aiBridge();
+  const itemsCalls = itemsBridge();
 
   const [mode, setMode] = useState<Mode>('3d');
   /** null until the most open heading has been chosen for the first look. */
@@ -177,25 +181,25 @@ export const RoomVisualiserModal: React.FC<RoomVisualiserModalProps> = ({
   const [display] = useItemDisplay();
   const textures = useMemo(
     () => ({
-      floor: flooring?.imageFile && bridge?.items ? bridge.items.mediaUrl(flooring.imageFile) : null,
-      mediaUrl: bridge?.items?.mediaUrl,
+      floor: flooring?.imageFile && itemsCalls ? itemsCalls.mediaUrl(flooring.imageFile) : null,
+      mediaUrl: itemsCalls?.mediaUrl,
       display,
       // The app's parts a room shows (the fitted kitchen, where it is in this room).
       parts: scene.roomParts,
     }),
-    [flooring, bridge, display, scene.roomParts],
+    [flooring, itemsCalls, display, scene.roomParts],
   );
 
   useEffect(() => {
-    if (!isOpen || !bridge?.ai) return;
-    bridge.ai
+    if (!isOpen || !aiCalls) return;
+    aiCalls
       .getConfig()
       .then((config) => {
         setAiConfig(config);
         setModelInput(config.model ?? '');
       })
       .catch(() => setAiConfig(null));
-  }, [isOpen, bridge]);
+  }, [isOpen, aiCalls]);
 
   if (!isOpen || !set) return null;
 
@@ -232,8 +236,8 @@ export const RoomVisualiserModal: React.FC<RoomVisualiserModalProps> = ({
   };
 
   const saveModel = async () => {
-    if (!bridge?.ai) return;
-    const config = await bridge.ai.setConfig({model: modelInput.trim() || undefined});
+    if (!aiCalls) return;
+    const config = await aiCalls.setConfig({model: modelInput.trim() || undefined});
     setAiConfig(config);
     setShowKeyForm(false);
   };
@@ -258,7 +262,7 @@ export const RoomVisualiserModal: React.FC<RoomVisualiserModalProps> = ({
         view.sheet.map((entry) => ({
           number: entry.number,
           label: entry.label,
-          photoUrl: entry.photo?.file && bridge?.items ? bridge.items.mediaUrl(entry.photo.file) : entry.photoUrl ?? null,
+          photoUrl: entry.photo?.file && itemsCalls ? itemsCalls.mediaUrl(entry.photo.file) : entry.photoUrl ?? null,
         })),
       );
       sheet.catch(() => sheets.current.delete(made.key));
@@ -268,21 +272,21 @@ export const RoomVisualiserModal: React.FC<RoomVisualiserModalProps> = ({
   };
 
   const generate = async () => {
-    if (!bridge?.ai) return;
+    if (!aiCalls) return;
     setGenerating(true);
     setAiError(null);
     try {
       // The Blender still, with its sheet, is the structural reference; else
       // the live view's frame. Without one the model invents its own layout.
       const result = still
-        ? await bridge.ai.generateRoomImage({
+        ? await aiCalls.generateRoomImage({
             prompt: view.prompt,
             referencePng: null,
             blenderJob: still.key,
             sheetPng: await sheetOf(still),
             aspectRatio: RENDER_FRAME.aspectLabel,
           })
-        : await bridge.ai.generateRoomImage({
+        : await aiCalls.generateRoomImage({
             prompt: view.prompt,
             referencePng: viewRef.current?.capture() ?? null,
             references: referencesToSend(view.referenceImages),
@@ -300,7 +304,7 @@ export const RoomVisualiserModal: React.FC<RoomVisualiserModalProps> = ({
   };
 
   const currentRender = renders[view.index];
-  const canGenerate = Boolean(bridge?.ai && aiConfig?.hasKey);
+  const canGenerate = Boolean(aiCalls && aiConfig?.hasKey);
 
   const modeButton = (value: Mode, icon: React.ReactNode, label: string) => (
     <button
@@ -429,10 +433,10 @@ export const RoomVisualiserModal: React.FC<RoomVisualiserModalProps> = ({
                     The 3D view and the prompt text still work — use the tabs above.
                   </p>
                 </div>
-              ) : currentRender && bridge?.items ? (
+              ) : currentRender && itemsCalls ? (
                 <div className="max-w-full max-h-full flex flex-col items-center">
                   <img
-                    src={bridge.items.mediaUrl(currentRender)}
+                    src={itemsCalls.mediaUrl(currentRender)}
                     alt={`AI render looking ${view.headingLabel}`}
                     className="max-w-full min-h-0 object-contain rounded-lg"
                   />
@@ -453,7 +457,7 @@ export const RoomVisualiserModal: React.FC<RoomVisualiserModalProps> = ({
                   </p>
                   {!canGenerate && (
                     <p className="text-[11px] text-amber-300/90 mt-2">
-                      {bridge?.ai
+                      {aiCalls
                         ? `Set the ${aiConfig?.keyVariable ?? 'GEMINI_API_KEY'} environment variable and restart the app first.`
                         : 'Image generation needs the desktop app.'}
                     </p>
@@ -529,7 +533,7 @@ export const RoomVisualiserModal: React.FC<RoomVisualiserModalProps> = ({
             </div>
 
             <div className="flex items-center gap-2">
-              {bridge?.ai && (
+              {aiCalls && (
                 <button
                   onClick={() => setShowKeyForm((value) => !value)}
                   className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-semibold transition-colors"
@@ -550,7 +554,7 @@ export const RoomVisualiserModal: React.FC<RoomVisualiserModalProps> = ({
             </div>
           </div>
 
-          {showKeyForm && bridge?.ai && (
+          {showKeyForm && aiCalls && (
             <div className="p-3 rounded-lg bg-slate-950 border border-slate-800 space-y-2">
               <div className="flex gap-2">
                 <input

@@ -17,6 +17,7 @@ import React, {useEffect, useState} from 'react';
 import {Settings, X} from 'lucide-react';
 import {claudeCodeState, taskLabel} from '../../data/aiRoutes';
 import {AiKeyConfig, AiRoutes, StreetViewConfig} from '../../types/items';
+import {aiBridge} from '../../app/aiBridge';
 import {appIdentity} from '../../app/identity';
 import {AiKeysSettings} from './AiKeysSettings';
 
@@ -25,7 +26,8 @@ const GEMINI_KEY_VARIABLE = 'GEMINI_API_KEY';
 const STREET_VIEW_KEY_VARIABLE = 'GOOGLE_MAPS_API_KEY';
 
 export const AppSettings: React.FC<{onClose: () => void}> = ({onClose}) => {
-  const bridge = window.desktop?.ai;
+  // The desktop app's bridge, or the web bridge an app set in a browser (AICP.CHROME.AI).
+  const bridge = aiBridge();
   const streetViewBridge = window.desktop?.streetView;
   const [routes, setRoutes] = useState<AiRoutes | null>(null);
   const [aiKey, setAiKey] = useState<AiKeyConfig | null>(null);

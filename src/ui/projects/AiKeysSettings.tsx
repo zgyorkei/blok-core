@@ -16,6 +16,7 @@
 
 import React, {useCallback, useEffect, useState} from 'react';
 import {ArrowDown, ArrowUp, KeyRound, Lock, LockOpen, Trash2} from 'lucide-react';
+import {aiBridge} from '../../app/aiBridge';
 import {AiKeyEntry, AiKeyField, AiKeysAnswer, AiKeysState} from '../../types/items';
 
 /** What is typed into an entry's fields and not saved yet, by entry and field. */
@@ -298,9 +299,9 @@ export const AiKeysView: React.FC<AiKeysViewProps> = (props) => {
   );
 };
 
-/** The own keys' section, asking the bridge: only in the desktop app. */
+/** The own keys' section, asking the bridge: the desktop app's, or the web bridge an app set in a browser (AICP.CHROME.AI). */
 export const AiKeysSettings: React.FC<{useClaudeCode: boolean}> = ({useClaudeCode}) => {
-  const bridge = window.desktop?.ai;
+  const bridge = aiBridge();
   const [state, setState] = useState<AiKeysState | null>(null);
   const [passphrase, setPassphrase] = useState('');
   const [drafts, setDrafts] = useState<AiKeyDrafts>({});

@@ -7,7 +7,8 @@ with the orchestrator, `aao docs find <words>`, then `aao docs get <id>#<section
 
 ## Live documents
 
-- [CHANGELOG.md](../CHANGELOG.md) (11k): A browser's web items bridge passes the rest of the items calls on (BLOK.CORE.WEB-ITEMS-PASS).
+- [CHANGELOG.md](../CHANGELOG.md) (11k): A browser's AI settings, own keys and room picture go through a web bridge (AICP.CHROME.AI).
+  - [0.6.12](../CHANGELOG.md#0612) 390
   - [0.6.11](../CHANGELOG.md#0611) 430
   - [0.6.10](../CHANGELOG.md#0610) 360
   - [0.6.9](../CHANGELOG.md#069) 480

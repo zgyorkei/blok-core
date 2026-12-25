@@ -11,6 +11,7 @@
 
 import React, {useEffect, useState} from 'react';
 import {KeyRound} from 'lucide-react';
+import {aiBridge} from '../app/aiBridge';
 import {taskLabel} from '../data/aiRoutes';
 import {AiKeysWanted} from '../types/items';
 
@@ -72,7 +73,7 @@ export const AiKeysPromptView: React.FC<AiKeysPromptViewProps> = ({wanted, passp
 
 /** Listens for a call that wants the keys' file opened, and asks for the passphrase. Nothing outside the desktop app. */
 export const AiKeysPrompt: React.FC = () => {
-  const bridge = window.desktop?.ai;
+  const bridge = aiBridge();
   const [wanted, setWanted] = useState<AiKeysWanted | null>(null);
   const [passphrase, setPassphrase] = useState('');
   const [busy, setBusy] = useState(false);

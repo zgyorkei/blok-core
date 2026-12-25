@@ -11,6 +11,7 @@
 
 import React, {Fragment, useCallback, useEffect, useRef, useState} from 'react';
 import {AlertTriangle, Bot, Check, FilePlus2, LayoutTemplate, Loader2, Plus, ScrollText, Settings, Upload, X} from 'lucide-react';
+import {aiBridge} from '../../app/aiBridge';
 import {appIdentity} from '../../app/identity';
 import {choosesItemMode, startingItemMode} from '../../app/itemModes';
 import type {ProjectListProps as ShellListProps} from '../App';
@@ -174,7 +175,7 @@ export const ProjectList: React.FC<ProjectListProps> = ({store, open: openDocume
         </div>
 
         <div className="flex items-center gap-2">
-          {window.desktop?.ai?.getRoutes && (
+          {aiBridge()?.getRoutes && (
             <button
               onClick={() => setSettingUp(true)}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-semibold border border-slate-700 transition-colors"

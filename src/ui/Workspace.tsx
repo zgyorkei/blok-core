@@ -44,6 +44,7 @@ import { ModelsChip, ModelsDialog, ModelsOverlay } from './items/ModelQueuePanel
 import { CeilingHeights } from '../types/ceilings';
 import { Item, ItemMode } from '../types/items';
 import { ProjectContent, ProjectDocument } from '../types/project';
+import { aiBridge } from '../app/aiBridge';
 import { appIdentity } from '../app/identity';
 import {
   useWorkspaceScene,
@@ -347,7 +348,7 @@ export function Workspace({ project, store, onExit }: WorkspaceProps) {
     // A failed capture is not fatal: the prompt alone still produces
     // something, it just will not follow the layout.
     setDollhouse((current) => ({...current, busy: true, error: null}));
-    const ai = window.desktop?.ai;
+    const ai = aiBridge();
     if (!ai) {
       setDollhouse((current) => ({
         ...current,
