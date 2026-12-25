@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.6.11
+
+A browser's web items bridge passes the rest of the items calls on
+(BLOK.CORE.WEB-ITEMS-PASS). `setWebItemsBridge` wrapped only `collect` and
+`mediaUrl` of the bridge an app set, so blok-core's own views never saw
+`saveMedia`, `otherSizes`, `searchShop` or `searchResults` in a browser, even
+where the collector client behind it answers all six (BLOK.AI's Chrome app):
+a newly collected item got no cut-out or colours there. Built on 0.6.10.
+
+- `src/app/itemsBridge.ts`: `WebItemsBridge` has `saveMedia`, `otherSizes`,
+  `searchShop` and `searchResults` as optional members, typed as the desktop
+  bridge's. `setWebItemsBridge` passes each on that the bridge set has, as a
+  method of that bridge (its `this` is kept), in the same object while the
+  bridge is set; one it has not stays absent, as in a desktop app that has
+  none. `collect`, `mediaUrl` and `missing()` are as before, and `missing`
+  is still not passed to the views. The desktop app's `window.desktop.items`
+  is never touched.
+- `useProductAppearance` therefore reads a photo's cut-out and colours in a
+  browser too, where the web bridge has `saveMedia`. The photo comes from the
+  collector service's media route, the origin that serves the page in BLOK.AI's
+  Chrome app, so the canvas it is drawn on is not tainted; a page on another
+  origin than its service still has the read fail, is skipped for the session
+  and keeps the name's colour, as before. Only its comments changed.
+- Specs: `src/app/itemsBridge.test.ts` (all four passed on with their
+  arguments and answers, only those the bridge has, a bridge's `this`, the same
+  functions while one bridge is set, a bare bridge still gives `collect` and
+  `mediaUrl` only).
+
 ## 0.6.10
 
 A fitted kitchen keeps how wide each unit is (BLOK.CORE.KITCHEN-SPAN). The

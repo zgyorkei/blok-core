@@ -11,26 +11,35 @@
  * `collect` and `mediaUrl` (BLOK.AI's collector client, src/items/collectorService.ts). The page never gets a partial
  * `window.desktop`, since apps read `!window.desktop` to know they are in a browser.
  *
- * The web bridge answers `collect` and `mediaUrl` only: `saveMedia`, `otherSizes`, `searchShop` and `searchResults`
- * stay absent in a browser, whatever the object set has, so a view that needs one does without it there.
+ * The web bridge always answers `collect` and `mediaUrl`, and passes on each of `saveMedia`, `otherSizes`, `searchShop`
+ * and `searchResults` that the object set has (BLOK.CORE.WEB-ITEMS-PASS), so a view in a browser reads them as it does
+ * in the desktop app. A call the object set has not stays absent, and a view that needs it does without it there.
  */
 
 import type {DesktopBridge} from '../types/bridge';
 
-/** The desktop app's items bridge, `window.desktop.items`; a web bridge answers its `collect` and `mediaUrl`. */
+/** The desktop app's items bridge, `window.desktop.items`; a web bridge answers its `collect` and `mediaUrl`, and may answer the rest. */
 export type ItemsBridge = NonNullable<DesktopBridge['items']>;
 
 /** A collector the browser build reaches instead of the desktop app: a service on this computer, say. */
 export interface WebItemsBridge {
   collect: ItemsBridge['collect'];
   mediaUrl: ItemsBridge['mediaUrl'];
+  /** Keeps a picture the page made, a product photo's cut-out, in the collector's media folder; passed on when given. */
+  saveMedia?: ItemsBridge['saveMedia'];
+  /** The other sizes a product's page links to; passed on when given. */
+  otherSizes?: ItemsBridge['otherSizes'];
+  /** What a shop's own search finds for some words; passed on when given. */
+  searchShop?: ItemsBridge['searchShop'];
+  /** The product links on a shop's search results; passed on when given. */
+  searchResults?: ItemsBridge['searchResults'];
   /** What keeps the page from the collector, as a plain sentence to show; null when it is there and running. */
   missing: () => Promise<string | null>;
 }
 
 interface WebState {
   given: WebItemsBridge;
-  /** What the views get: `collect` and `mediaUrl` only, the same object while this bridge is set. */
+  /** What the views get: `collect`, `mediaUrl` and each optional call the bridge has, the same object while this bridge is set. */
   items: ItemsBridge;
 }
 
@@ -50,19 +59,29 @@ const changed = () => {
 const desktop = (): DesktopBridge | undefined => (typeof window !== 'undefined' ? window.desktop : undefined);
 
 /**
+ * What the views get of a web bridge: its `collect` and `mediaUrl`, and each of `saveMedia`, `otherSizes`, `searchShop`
+ * and `searchResults` it has, each call going to the bridge as a method of it. A call it has not is left out, so a view
+ * that asks `items.saveMedia` finds it absent, as in a desktop app that has none.
+ */
+function itemsOf(bridge: WebItemsBridge): ItemsBridge {
+  const items: ItemsBridge = {
+    collect: (url, options) => bridge.collect(url, options),
+    mediaUrl: (file) => bridge.mediaUrl(file),
+  };
+  const {saveMedia, otherSizes, searchShop, searchResults} = bridge;
+  if (saveMedia) items.saveMedia = (file, data) => saveMedia.call(bridge, file, data);
+  if (otherSizes) items.otherSizes = (url) => otherSizes.call(bridge, url);
+  if (searchShop) items.searchShop = (url, query) => searchShop.call(bridge, url, query);
+  if (searchResults) items.searchResults = (resultsUrl, product) => searchResults.call(bridge, resultsUrl, product);
+  return items;
+}
+
+/**
  * Sets the collector the browser build reaches, or takes it away with null. An app sets it once at start, before the
  * first render. In the desktop app it is never used: `window.desktop.items` stays the bridge.
  */
 export function setWebItemsBridge(bridge: WebItemsBridge | null): void {
-  WEB = bridge
-    ? {
-        given: bridge,
-        items: {
-          collect: (url, options) => bridge.collect(url, options),
-          mediaUrl: (file) => bridge.mediaUrl(file),
-        },
-      }
-    : null;
+  WEB = bridge ? {given: bridge, items: itemsOf(bridge)} : null;
   MISSING = null;
   changed();
 }

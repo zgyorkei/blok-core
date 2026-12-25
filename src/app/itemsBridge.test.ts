@@ -5,7 +5,8 @@
 
 // BLOK.WEB.COLLECT-LINK.CORE: the items bridge is the desktop app's `window.desktop.items` where the page runs in the
 // desktop app, else the web bridge an app set (a collector service on this computer), which answers `collect` and
-// `mediaUrl` only. The page is a browser here when `window` is stubbed without `desktop`.
+// `mediaUrl`, and passes `saveMedia`, `otherSizes`, `searchShop` and `searchResults` on when it has them
+// (BLOK.CORE.WEB-ITEMS-PASS). The page is a browser here when `window` is stubbed without `desktop`.
 import {afterEach, describe, expect, it, vi} from 'vitest';
 import type {CollectedProduct} from '../types/items';
 import {
@@ -23,16 +24,18 @@ import {
 
 const PRODUCT = {name: 'KALLAX'} as unknown as CollectedProduct;
 
-/** A web bridge whose `missing` answers `answer`; it also carries the methods a web bridge must not pass on. */
+const LINKS = [{url: 'https://www.ikea.com/hu/hu/p/y', text: '120 x 40'}];
+
+/** A web bridge whose `missing` answers `answer`; it also carries the four optional calls a web bridge passes on. */
 const webBridge = (answer: () => Promise<string | null> = async () => null) => {
   const bridge = {
     collect: vi.fn(async () => PRODUCT),
     mediaUrl: vi.fn((file: string) => `http://127.0.0.1:47380/services/blok-collector/media/${file}`),
     missing: vi.fn(answer),
-    saveMedia: vi.fn(async (file: string) => ({file})),
-    otherSizes: vi.fn(async () => []),
-    searchShop: vi.fn(async () => []),
-    searchResults: vi.fn(async () => []),
+    saveMedia: vi.fn(async (file: string, _data: Uint8Array) => ({file})),
+    otherSizes: vi.fn(async (_url: string) => LINKS),
+    searchShop: vi.fn(async (_url: string, _query: string) => LINKS),
+    searchResults: vi.fn(async (_resultsUrl: string, _product: string) => LINKS),
   };
   return bridge;
 };
@@ -83,16 +86,63 @@ describe('itemsBridge', () => {
     expect(web.mediaUrl).toHaveBeenCalledWith('a.jpg');
   });
 
-  it('passes on no saveMedia, otherSizes, searchShop or searchResults, even where the object set has them', () => {
+  it('passes on saveMedia, otherSizes, searchShop and searchResults when the object set has them, and not missing', () => {
     inBrowser();
     setWebItemsBridge(webBridge());
     const bridge = itemsBridge()!;
-    expect(Object.keys(bridge).sort()).toEqual(['collect', 'mediaUrl']);
-    expect(bridge.saveMedia).toBeUndefined();
-    expect(bridge.otherSizes).toBeUndefined();
-    expect(bridge.searchShop).toBeUndefined();
-    expect(bridge.searchResults).toBeUndefined();
+    expect(Object.keys(bridge).sort()).toEqual(['collect', 'mediaUrl', 'otherSizes', 'saveMedia', 'searchResults', 'searchShop']);
     expect('missing' in bridge).toBe(false);
+  });
+
+  it('delegates each of the four optional calls to the web bridge set, with its arguments and its answer', async () => {
+    inBrowser();
+    const web = webBridge();
+    setWebItemsBridge(web);
+    const bridge = itemsBridge()!;
+
+    const data = new Uint8Array([1, 2, 3]);
+    await expect(bridge.saveMedia!('a-cutout.png', data)).resolves.toEqual({file: 'a-cutout.png'});
+    expect(web.saveMedia).toHaveBeenCalledWith('a-cutout.png', data);
+    await expect(bridge.otherSizes!('https://www.ikea.com/hu/hu/p/x')).resolves.toBe(LINKS);
+    expect(web.otherSizes).toHaveBeenCalledWith('https://www.ikea.com/hu/hu/p/x');
+    await expect(bridge.searchShop!('https://www.ikea.com/hu/hu/p/x', 'kallax')).resolves.toBe(LINKS);
+    expect(web.searchShop).toHaveBeenCalledWith('https://www.ikea.com/hu/hu/p/x', 'kallax');
+    await expect(bridge.searchResults!('https://www.ikea.com/hu/hu/search?q=kallax', '/p/')).resolves.toBe(LINKS);
+    expect(web.searchResults).toHaveBeenCalledWith('https://www.ikea.com/hu/hu/search?q=kallax', '/p/');
+  });
+
+  it('passes on only the optional calls the object set has', () => {
+    inBrowser();
+    const {saveMedia, searchShop} = webBridge();
+    setWebItemsBridge({collect: async () => PRODUCT, mediaUrl: (file) => file, missing: async () => null, saveMedia, searchShop});
+    const bridge = itemsBridge()!;
+    expect(Object.keys(bridge).sort()).toEqual(['collect', 'mediaUrl', 'saveMedia', 'searchShop']);
+    expect(bridge.saveMedia).toBeDefined();
+    expect(bridge.otherSizes).toBeUndefined();
+    expect(bridge.searchResults).toBeUndefined();
+  });
+
+  it('calls an optional call as a method of the web bridge, so a bridge that keeps state in `this` works', async () => {
+    inBrowser();
+    const bridge = {
+      root: 'http://127.0.0.1:47380',
+      collect: async () => PRODUCT,
+      mediaUrl(file: string) {
+        return `${this.root}/media/${file}`;
+      },
+      missing: async () => null,
+      async saveMedia(this: {root: string}, file: string) {
+        return {file: `${this.root}/${file}`};
+      },
+    };
+    setWebItemsBridge(bridge);
+    await expect(itemsBridge()!.saveMedia!('a-cutout.png', new Uint8Array())).resolves.toEqual({file: 'http://127.0.0.1:47380/a-cutout.png'});
+  });
+
+  it('gives the same optional calls on each call while one bridge is set', () => {
+    inBrowser();
+    setWebItemsBridge(webBridge());
+    expect(itemsBridge()!.saveMedia).toBe(itemsBridge()!.saveMedia);
   });
 
   it('gives the same object on each call while one bridge is set, and a new one when set again', () => {
@@ -194,5 +244,6 @@ describe('checkWebItemsBridge', () => {
     await expect(checkWebItemsBridge()).resolves.toBeNull();
     expect(webItemsMissing()).toBeNull();
     expect(itemsBridge()!.mediaUrl('x.png')).toBe('x.png');
+    expect(Object.keys(itemsBridge()!).sort()).toEqual(['collect', 'mediaUrl']);
   });
 });

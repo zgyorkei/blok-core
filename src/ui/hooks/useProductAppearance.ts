@@ -10,8 +10,13 @@
  * every item showing that photo, and is read again when the photo changes or
  * the reading improves (APPEARANCE_VERSION).
  *
- * Desktop only: the photos are in the app's media folder, which the page can
- * read pixels from because it is served from the same origin.
+ * Where the items bridge has saveMedia: the desktop app, and a browser whose
+ * web bridge passes it on (BLOK.CORE.WEB-ITEMS-PASS). The page can read the
+ * photos' pixels because they are served from the same origin: the desktop
+ * app's media folder, or the collector service's media route that also serves
+ * the page. A page on another origin than its service has its canvas tainted:
+ * the read fails, is skipped for the session, and the views keep the name's
+ * colour, as without a bridge.
  */
 
 import {useEffect, useMemo, useRef} from 'react';
@@ -132,7 +137,7 @@ export function useProductAppearance(items: Item[], applyToPhoto: UseItemsResult
   apply.current = applyToPhoto;
 
   useEffect(() => {
-    // A cut-out is kept in the media folder: the desktop app's only, as the web bridge has no saveMedia.
+    // A cut-out is kept in the media folder: by a bridge that has saveMedia (the desktop app's, or a web bridge that passes it on).
     const bridge = itemsBridge();
     const saveMedia = bridge?.saveMedia;
     if (!bridge || !saveMedia) return undefined;
