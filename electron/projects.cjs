@@ -561,9 +561,23 @@ function cleanKitchenOrder(value) {
 const cleanKitchenTopRow = (value) => (typeof value === 'boolean' ? value : null);
 
 /**
+ * How many of the plan's tiles each wide unit stands over, by the id of its first tile (Kitchen.span): only a whole number
+ * of tiles above one, for a tile that is named, and null where none is left (every unit one tile wide). Whether the ids are
+ * tiles of the plan, and whether the units fit, is the page's to check. Kept in step with reviveSpan in src/data/kitchen.ts.
+ */
+function cleanKitchenSpan(value) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+  const span = {};
+  for (const [id, tiles] of Object.entries(value).slice(0, MAX_KITCHEN_TILES)) {
+    if (id.length > 0 && id.length <= 120 && typeof tiles === 'number' && Number.isInteger(tiles) && tiles > 1 && tiles <= MAX_KITCHEN_TILES) span[id] = tiles;
+  }
+  return Object.keys(span).length ? span : null;
+}
+
+/**
  * A project's fitted kitchen (src/types/kitchen.ts): its designs, the one
- * chosen, what the plan's footprints are, the layout, the tiles' order and
- * whether it has a top row. A design that
+ * chosen, what the plan's footprints are, the layout, the tiles' order, how
+ * wide each unit is (span) and whether it has a top row. A design that
  * cannot be read is dropped, not refused, as the renderer does on open; a
  * picture's name that is not a plain one in the media folder is dropped from
  * its design. `landed` says where an imported picture ended up. Kept in step
@@ -614,14 +628,15 @@ function cleanKitchen(value, landed = (file) => file) {
     marks: cleanKitchenMarks(value.marks),
     layout: cleanKitchenLayout(value.layout),
     order: cleanKitchenOrder(value.order),
+    span: cleanKitchenSpan(value.span),
     topRow: cleanKitchenTopRow(value.topRow),
   };
 }
 
 /**
  * The kitchen after a save from the page, which says only which design is
- * chosen, how the units are arranged (what stands in each tile, and the
- * tiles' order), whether it has a top row, and which designs it still has
+ * chosen, how the units are arranged (what stands in each tile, the
+ * tiles' order, and how wide each unit is), whether it has a top row, and which designs it still has
  * (`keep`, a list of ids): the designs and the marks stay as the file has them,
  * except that a stored design whose id is not in `keep` is dropped, which is how
  * the page deletes one. A save with no `keep`, as an older page sends, drops
@@ -632,7 +647,7 @@ function cleanKitchen(value, landed = (file) => file) {
  */
 function kitchenAfter(stored, change) {
   if (!change || typeof change !== 'object' || Array.isArray(change)) throw new Error('The kitchen is not one this version understands.');
-  let kept = {designs: [], chosen: null, marks: {}, layout: null, order: null, topRow: null};
+  let kept = {designs: [], chosen: null, marks: {}, layout: null, order: null, span: null, topRow: null};
   try {
     if (stored !== undefined) kept = cleanKitchen(stored);
   } catch {
@@ -643,9 +658,12 @@ function kitchenAfter(stored, change) {
   const chosen = typeof change.chosen === 'string' && designs.some((design) => design.id === change.chosen) ? change.chosen : null;
   const layout = cleanKitchenLayout(change.layout);
   const order = cleanKitchenOrder(change.order);
+  // A save from a page that does not know widths (an older one) has no span: the stored widths stay, as the designs do.
+  // A page that does send one says the whole span, null included (every unit one tile wide).
+  const span = change.span === undefined ? kept.span : cleanKitchenSpan(change.span);
   const topRow = cleanKitchenTopRow(change.topRow);
-  if (stored === undefined && !chosen && !layout && !order && topRow === null) return undefined;
-  return {...kept, designs, chosen, layout, order, topRow};
+  if (stored === undefined && !chosen && !layout && !order && !span && topRow === null) return undefined;
+  return {...kept, designs, chosen, layout, order, span, topRow};
 }
 
 const DOOR_FINISHES = ['leaf', 'frame', 'handle'];

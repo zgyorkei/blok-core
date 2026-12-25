@@ -7,7 +7,8 @@ with the orchestrator, `aao docs find <words>`, then `aao docs get <id>#<section
 
 ## Live documents
 
-- [CHANGELOG.md](../CHANGELOG.md) (10k): A placed design's blueprints travel with the project (BLOK.CORE.BLUEPRINTS-MEDIA).
+- [CHANGELOG.md](../CHANGELOG.md) (11k): A fitted kitchen keeps how wide each unit is (BLOK.CORE.KITCHEN-SPAN).
+  - [0.6.10](../CHANGELOG.md#0610) 360
   - [0.6.9](../CHANGELOG.md#069) 480
   - [0.6.8](../CHANGELOG.md#068) 800
   - [0.6.7](../CHANGELOG.md#067) 700

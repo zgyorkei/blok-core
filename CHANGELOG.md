@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.6.10
+
+A fitted kitchen keeps how wide each unit is (BLOK.CORE.KITCHEN-SPAN). The
+phone viewer lets a unit stand over several of the plan's tiles (BLOK.AI's
+`Kitchen.span`), but the desktop's project store listed the kitchen's fields
+one by one and dropped it, so the PC could neither keep a width nor take one
+from the phone. Built on 0.6.9.
+
+- `electron/projects.cjs`: `Kitchen.span` is stored and cleaned as the tiles'
+  order is: an object of tile id (1 to 120 characters) to a whole number of
+  tiles above one (up to 500), nothing else kept, `null` where none is left
+  (every unit one tile wide). `cleanKitchen` gives it, so create, import (and
+  with it a duplicate, which copies the stored kitchen) keep it, and an import
+  cleans it again.
+- `kitchenAfter`: a save from the page says the whole span, `null` included,
+  as it says the layout and the order. A save that has no `span` at all (an
+  older page) leaves the stored widths, as it leaves the designs, so it cannot
+  drop them by accident; an empty span says none. A project with no kitchen
+  that saves only widths gets a kitchen with them; one that saves nothing to
+  keep still stores none.
+- A kitchen stored before this version reads with `span: null` and is written
+  with it on its next save.
+- Specs: `test/electron/kitchenSpan.test.ts` (what is kept and dropped, create,
+  duplicate, save with and without widths, a kitchen from before, export and
+  import).
+
 ## 0.6.9
 
 A placed design's blueprints travel with the project (BLOK.CORE.BLUEPRINTS-MEDIA).
