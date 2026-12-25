@@ -26,16 +26,19 @@ const PRODUCT = {name: 'KALLAX'} as unknown as CollectedProduct;
 
 const LINKS = [{url: 'https://www.ikea.com/hu/hu/p/y', text: '120 x 40'}];
 
+/** The call signature of one of the four optional calls of the items bridge, which a `vi.fn` mock takes so that `toHaveBeenCalledWith` stays typed. */
+type OptionalCall<K extends 'saveMedia' | 'otherSizes' | 'searchShop' | 'searchResults'> = NonNullable<ItemsBridge[K]>;
+
 /** A web bridge whose `missing` answers `answer`; it also carries the four optional calls a web bridge passes on. */
 const webBridge = (answer: () => Promise<string | null> = async () => null) => {
   const bridge = {
     collect: vi.fn(async () => PRODUCT),
     mediaUrl: vi.fn((file: string) => `http://127.0.0.1:47380/services/blok-collector/media/${file}`),
     missing: vi.fn(answer),
-    saveMedia: vi.fn(async (file: string, _data: Uint8Array) => ({file})),
-    otherSizes: vi.fn(async (_url: string) => LINKS),
-    searchShop: vi.fn(async (_url: string, _query: string) => LINKS),
-    searchResults: vi.fn(async (_resultsUrl: string, _product: string) => LINKS),
+    saveMedia: vi.fn<OptionalCall<'saveMedia'>>(async (file) => ({file})),
+    otherSizes: vi.fn<OptionalCall<'otherSizes'>>(async () => LINKS),
+    searchShop: vi.fn<OptionalCall<'searchShop'>>(async () => LINKS),
+    searchResults: vi.fn<OptionalCall<'searchResults'>>(async () => LINKS),
   };
   return bridge;
 };
