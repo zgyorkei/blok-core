@@ -75,8 +75,21 @@ async function main() {
   const out = {loaded: typeof blender.status === 'function'};
   clearEnv();
   out.nothing = now();
+  // A Node with no fetch of its own: nothing to download with, so nothing is made.
+  const nodeFetch = globalThis.fetch;
+  delete globalThis.fetch;
   out.installRefusedWith = await refusal(() => blender.install());
   out.installMadeNothing = !exists('local', 'blok-ai');
+  // Node's own fetch: the download is asked of download.blender.org (answered 503 here, so nothing is fetched).
+  const asked = [];
+  globalThis.fetch = async (url) => {
+    asked.push(String(url));
+    return {ok: false, status: 503, headers: new Map(), body: null};
+  };
+  out.installFetchedWith = await refusal(() => blender.install());
+  out.installAsked = asked;
+  out.installLeftNoDownload = !exists('local', 'blok-ai', 'blender', `blender-${blender.VERSION}-windows-x64.zip`) && !exists('local', 'blok-ai', 'blender', `blender-${blender.VERSION}-windows-x64.zip.part`);
+  globalThis.fetch = nodeFetch;
 
   process.env.BLOKAI_BLENDER = FAKE;
   out.named = now();

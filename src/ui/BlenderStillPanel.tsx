@@ -13,6 +13,7 @@ import {useEffect, useState} from 'react';
 import {createPortal} from 'react-dom';
 import {AlertTriangle, Download, FolderOpen, Loader2, Maximize2, Square, Sun, X} from 'lucide-react';
 import {BlenderControls} from './blender/useBlender';
+import {blenderBridge} from '../app/blenderBridge';
 
 interface Props {
   blender: BlenderControls;
@@ -41,7 +42,9 @@ function StillPicture({picture, alt}: {picture: string; alt: string}) {
   const [full, setFull] = useState(false);
   // Its scene as a .blend: the job the picture is from, by its key in the picture's address.
   const key = /blender-jobs\/([0-9a-f]{40})\//.exec(picture)?.[1] ?? null;
-  const saveBlend = window.desktop?.blender?.saveBlend;
+  // The desktop app's, else a browser's web bridge's (src/app/blenderBridge.ts); its own `this` kept.
+  const bridge = blenderBridge();
+  const saveBlend = bridge?.saveBlend?.bind(bridge);
   const [blendState, setBlendState] = useState<'making' | 'saved' | null>(null);
   const [blendError, setBlendError] = useState<string | null>(null);
   const toBlend = async () => {

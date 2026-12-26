@@ -5,7 +5,7 @@
 
 // BLOK.WEB.DESIGNER-NODE: the Blender module (electron/blender/index.cjs) loads and works in plain Node, with no
 // Electron, for a local service that runs the item designer. It is run in a child process whose `require('electron')`
-// throws (blenderPlain.fixture.cjs); no real Blender is started and nothing is fetched.
+// throws (blenderPlain.fixture.cjs); no real Blender is started and nothing is fetched (Node's fetch is stood in for).
 import {execFileSync} from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -22,6 +22,9 @@ type Out = {
   nothing: Found;
   installRefusedWith: string;
   installMadeNothing: boolean;
+  installFetchedWith: string;
+  installAsked: string[];
+  installLeftNoDownload: boolean;
   named: Found;
   namedQuoted: Found;
   namedMissing: Found;
@@ -59,10 +62,16 @@ describe('the Blender module without Electron', () => {
     expect(out.nothing).toEqual({ready: false, path: null, version: null, source: null, busy: null});
   });
 
-  it('refuses the download with a plain message, before it makes or fetches anything', () => {
-    expect(out.installRefusedWith).toMatch(/only the desktop app fetches it/);
+  it('refuses the download with a plain message where Node has no fetch, before it makes or fetches anything', () => {
+    expect(out.installRefusedWith).toMatch(/this program cannot fetch it/);
     expect(out.installRefusedWith).toContain('BLOKAI_BLENDER');
     expect(out.installMadeNothing).toBe(true);
+  });
+
+  it("downloads with Node's own fetch (AICP.CHROME.BLENDER: a local service sets Blender up), from download.blender.org", () => {
+    expect(out.installAsked).toEqual([`https://download.blender.org/release/Blender4.5/blender-4.5.15-windows-x64.zip`]);
+    expect(out.installFetchedWith).toBe('download.blender.org answered 503.');
+    expect(out.installLeftNoDownload).toBe(true);
   });
 
   it('takes the blender.exe BLOKAI_BLENDER names, first among those found, quotes and all', () => {

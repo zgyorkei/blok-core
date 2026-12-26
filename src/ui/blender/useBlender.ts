@@ -16,9 +16,13 @@ import {BlenderEvent, BlenderSceneCamera, BlenderStatus} from '../../types/items
 import {NEAR_ENOUGH, viewOverlap} from './overlap';
 import {buildBlenderScene as blenderScene, BlenderSceneInput} from './builder';
 import {activeProjectId} from '../../data/activeProject';
+import {blenderBridge, blenderPictureUrl} from '../../app/blenderBridge';
 
-/** A picture of a job, as the page shows it. */
-export const blenderPicture = (key: string, file: string) => `app://local/blender-jobs/${key}/${file}`;
+/**
+ * A picture of a job, as the page shows it: app://local/blender-jobs/<key>/<file> in the desktop app, the web bridge's
+ * address in a browser that has one (src/app/blenderBridge.ts).
+ */
+export const blenderPicture = (key: string, file: string) => blenderPictureUrl(key, file);
 
 export interface BlenderProgress {
   kind: 'install' | 'render';
@@ -45,7 +49,8 @@ const readable = (reason: unknown) =>
   reason instanceof Error ? reason.message.replace(/^Error invoking remote method '[^']+': (Error: )?/, '') : String(reason);
 
 export function useBlender(enabled: boolean) {
-  const bridge = typeof window !== 'undefined' ? window.desktop?.blender : undefined;
+  // The desktop app's window.desktop.blender, else a browser's web bridge (src/app/blenderBridge.ts).
+  const bridge = blenderBridge();
   const [status, setStatus] = useState<BlenderStatus | null>(null);
   const [progress, setProgress] = useState<BlenderProgress | null>(null);
   const [error, setError] = useState<string | null>(null);

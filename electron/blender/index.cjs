@@ -17,7 +17,8 @@
  * It also loads and works in plain Node, with no Electron (a local service, a spec): Electron's app and net are taken
  * only when needed. There the data folder is <PREFIX>_DATA_FOLDER (BLOKAI_DATA_FOLDER) when set, else
  * %APPDATA%\<its data folder>; <PREFIX>_BLENDER (BLOKAI_BLENDER), a path to a blender.exe, is the first copy looked for
- * among those found; and the download refuses with a plain message, since only the desktop app makes it.
+ * among those found; and the download is made with Node's own fetch (a local service sets Blender up for a browser's
+ * page, as the desktop app does for its window), refused with a plain message only in a Node that has none.
  *
  * A render job is a folder: scene.json, the pieces' models and the room's
  * textures beside it, and render.py, copied out of the app's archive for
@@ -84,15 +85,16 @@ const base = () => path.join(machineFolder(process.env.LOCALAPPDATA || dataFolde
 const ownCopy = () => path.join(base(), `blender-${VERSION}-windows-x64`, 'blender.exe');
 const choiceFile = () => path.join(dataFolder(), 'blender.json');
 
-/** Why the download is not made here, for a caller with no Electron: it is the desktop app's to make. */
+/** Why the download is not made here, for a caller with neither Electron nor a fetch of Node's own. */
 const desktopOnly = () =>
-  `Blender is not set up on this machine, and only the desktop app fetches it: set it up there (Settings, Blender), or point ${hasAppIdentity() ? `${envPrefixes()[0]}_BLENDER` : 'BLENDER'} at a blender.exe (4.2 or newer).`;
+  `Blender is not set up on this machine, and this program cannot fetch it: set it up in the desktop app (Settings, Blender), or point ${hasAppIdentity() ? `${envPrefixes()[0]}_BLENDER` : 'BLENDER'} at a blender.exe (4.2 or newer).`;
 
-/** Electron's net, for the download only. */
+/** What the download is fetched with: Electron's net in the desktop app, else Node's own fetch (a local service). */
 function netOf() {
   const net = electron()?.net;
-  if (!net) throw new Error(desktopOnly());
-  return net;
+  if (net) return net;
+  if (typeof globalThis.fetch === 'function') return {fetch: (url, init) => globalThis.fetch(url, init)};
+  throw new Error(desktopOnly());
 }
 
 /** The copy chosen in the app, if one was. */
@@ -223,7 +225,7 @@ function checksumOf(file) {
 async function install(onEvent) {
   const at = locate(true);
   if (at) return status();
-  // Refused before anything is made or fetched: with no Electron there is no download to make.
+  // Refused before anything is made or fetched: with neither Electron nor Node's fetch there is no download to make.
   netOf();
   if (current) throw new Error('Blender is busy; it can wait its turn.');
   current = {kind: 'install'};
