@@ -115,6 +115,63 @@ const leftovers = () => ({
 });
 const clean = () => fs.rmSync(BLENDER_FOLDER, {recursive: true, force: true});
 
+/** What a render of an empty job says where Blender is the fake one (BLOKAI_BLENDER): it cannot be started, and must not be 'busy'. */
+async function renderRefusal() {
+  const dir = path.join(root, 'job');
+  fs.mkdirSync(dir, {recursive: true});
+  process.env.BLOKAI_BLENDER = FAKE;
+  now();
+  try {
+    return await refusal(() => blender.render(dir));
+  } finally {
+    clearEnv();
+    now();
+  }
+}
+
+/**
+ * The unpack folder cannot be removed (EBUSY, as where a virus scanner holds the files just unpacked): the install's own
+ * error, or its Stop, is still what the caller gets, the lock is let go, and a later install and a later render are not
+ * refused as busy. The install ends while it unpacks: it fails (tar cannot read the stub's bytes), or is stopped as the
+ * unpacking starts (`stopAtUnpack`). The stub's zip is whole and matches the list, so the install gets as far as the unpacking.
+ */
+async function unpackHeld(stopAtUnpack) {
+  const whole = Buffer.concat([Buffer.alloc(CHUNK, 7), Buffer.alloc(TAIL, 9)]);
+  clean();
+  fs.mkdirSync(BLENDER_FOLDER, {recursive: true});
+  fs.writeFileSync(ZIP, whole);
+  globalThis.fetch = async () => ({ok: true, status: 200, headers: new Map(), text: async () => listOf(whole)});
+  const held = {answer: null};
+  let refused = 0;
+  const removeFolder = fs.rmSync;
+  fs.rmSync = (target, options) => {
+    if (path.basename(String(target)).startsWith('unpack-') && fs.existsSync(target)) {
+      refused += 1;
+      throw Object.assign(new Error(`EBUSY: resource busy or locked, rmdir '${target}'`), {code: 'EBUSY'});
+    }
+    return removeFolder(target, options);
+  };
+  const onEvent = stopAtUnpack
+    ? (event) => {
+        if (event.step === 'unpack' && held.answer === null) held.answer = blender.stop();
+      }
+    : undefined;
+  try {
+    held.ended = await stoppedWith(() => blender.install(onEvent));
+    held.refused = refused;
+    held.busy = now().busy;
+    held.left = leftovers();
+  } finally {
+    fs.rmSync = removeFolder;
+  }
+  // The folder that was left is the next install's to remove: it makes its own afresh, and is refused by nothing.
+  held.later = await stoppedWith(() => blender.install());
+  held.laterLeft = leftovers();
+  held.render = await renderRefusal();
+  clean();
+  return held;
+}
+
 /**
  * A Stop (BLOK.CORE.BLENDER-INSTALL-STOP) cuts the install short: in the download, before the answer, in the check, from
  * the caller's own signal; the .part file is kept and the next install resumes it. Node's fetch is stood in for.
@@ -209,6 +266,9 @@ async function stops(nodeFetch) {
   stops.abortedAlready = await stoppedWith(() => blender.install(undefined, {signal: gone.signal}));
   stops.abortedAlreadyAsked = goneAsked;
   stops.abortedAlreadyMade = fs.existsSync(BLENDER_FOLDER);
+
+  // The unpack folder cannot be removed after an install that fails, or is stopped, while unpacking.
+  stops.unpackHeld = {failed: await unpackHeld(false), stopped: await unpackHeld(true)};
 
   globalThis.fetch = nodeFetch;
   clean();

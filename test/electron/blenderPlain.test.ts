@@ -19,7 +19,9 @@ const ROOT = path.join(fileURLToPath(new URL('../../.checks/', import.meta.url))
 type Found = {ready: boolean; path: string | null; version: string | null; source: string | null; busy: string | null};
 type Stopped = {stopped: boolean; message: string};
 type Left = {zip: boolean; part: boolean; partBytes: number; unpack: boolean};
+type Held = {answer: boolean | null; ended: Stopped; refused: number; busy: string | null; left: Left; later: Stopped; laterLeft: Left; render: string};
 type Stops = {
+  unpackHeld: {failed: Held; stopped: Held};
   nothingToStop: boolean;
   inDownload: Stopped;
   downloadStopAnswer: boolean | null;
@@ -155,6 +157,30 @@ describe('the Blender module without Electron', () => {
       expect(stops.abortedAlready).toEqual({stopped: true, message: 'Stopped.'});
       expect(stops.abortedAlreadyAsked).toEqual([]);
       expect(stops.abortedAlreadyMade).toBe(false);
+    });
+
+    it("lets the lock go, and gives the install's own error, where the unpack folder cannot be removed (EBUSY): a later install and render are not refused as busy", () => {
+      const {failed, stopped} = out.stops.unpackHeld;
+      // Failed while unpacking: tar's own error is what the caller gets (not the EBUSY of the removal), the folder is left, the lock is not.
+      expect(failed.ended.stopped).toBe(false);
+      expect(failed.ended.message).toMatch(/^Blender could not be unpacked/);
+      expect(failed.ended.message).not.toMatch(/EBUSY/);
+      expect(failed.refused).toBe(1);
+      expect(failed.busy).toBeNull();
+      expect(failed.left).toEqual({zip: true, part: false, partBytes: 0, unpack: true});
+      // Stopped as the unpacking starts: 'Stopped.' is what the caller gets, the folder is left, the lock is not.
+      expect(stopped.answer).toBe(true);
+      expect(stopped.ended).toEqual({stopped: true, message: 'Stopped.'});
+      expect(stopped.refused).toBe(1);
+      expect(stopped.busy).toBeNull();
+      expect(stopped.left).toEqual({zip: true, part: false, partBytes: 0, unpack: true});
+      // After each: the next install is not refused as busy (it makes its own folder afresh, and removes it), and nor is a render.
+      for (const each of [failed, stopped]) {
+        expect(each.later.stopped).toBe(false);
+        expect(each.later.message).toMatch(/^Blender could not be unpacked/);
+        expect(each.laterLeft).toEqual({zip: true, part: false, partBytes: 0, unpack: false});
+        expect(each.render).not.toMatch(/busy/);
+      }
     });
   });
 

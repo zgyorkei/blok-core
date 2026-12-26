@@ -301,9 +301,16 @@ async function install(onEvent, {signal: caller} = {}) {
     throw error;
   } finally {
     caller?.removeEventListener('abort', follow);
-    // What an unpacking that did not finish left (a stop's, or tar's own failure) is no use to the next one, which has its own folder.
-    if (unpacking) fs.rmSync(unpacking, {recursive: true, force: true});
-    current = null;
+    // What an unpacking that did not finish left (a stop's, or tar's own failure) is no use to the next one, which makes its
+    // own folder afresh. Its removal is best effort: where it fails (EBUSY or EPERM, a virus scanner holding the files) the folder
+    // is left, and neither the install's own error nor the lock is touched: `current` is cleared last, after the removal is over.
+    try {
+      if (unpacking) fs.rmSync(unpacking, {recursive: true, force: true});
+    } catch {
+      // Left for the next install.
+    } finally {
+      current = null;
+    }
   }
   locate(true);
   return status();
