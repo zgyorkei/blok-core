@@ -187,7 +187,7 @@ async function stops(nodeFetch) {
   // A caller's own signal stops it too, and one that is aborted already stops it before anything is asked.
   const own = new AbortController();
   const ownAsked = [];
-  globalThis.fetch = async (url, init) => {
+  globalThis.fetch = async (url) => {
     ownAsked.push(String(url));
     return answer(200, [Buffer.alloc(CHUNK, 7)], {hang: true});
   };
