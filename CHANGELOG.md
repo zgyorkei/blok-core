@@ -1,5 +1,35 @@
 # Changelog
 
+## 0.6.13
+
+A browser's Blender stills go through a web bridge, and Blender is fetched in
+plain Node too (AICP.CHROME.BLENDER). The views read `window.desktop?.blender`
+themselves, so in a browser (no `window.desktop`) the still controls were
+hidden, even where a service on this computer answers the same calls (BLOK.AI's
+Chrome app), and the download refused outside Electron. Built on 0.6.12.
+
+- `src/app/blenderBridge.ts` (new, the model is `aiBridge.ts`):
+  `setWebBlenderBridge` sets the bridge an app reaches in a browser, a
+  `WebBlenderBridge` (the desktop's calls plus `picture(key, file)`, where the
+  service serves a job's picture). `blenderBridge()` is the desktop app's
+  `window.desktop.blender` where the page runs in the desktop app (where it has
+  none, none, as before), else the web bridge; `usingWebBlenderBridge()` says
+  which; `blenderPictureUrl()` is app://local/blender-jobs/<key>/<file> unless
+  the web bridge is in use. A call the web bridge has not stays absent
+  (`renderSite`, say). `window.desktop` is never set or touched.
+- `useBlender` and `BlenderStillPanel` (its .blend button) read
+  `blenderBridge()`; `blenderPicture` is `blenderPictureUrl`, so a picture's
+  address still ends in blender-jobs/<key>/<file> either way.
+- `electron/blender/index.cjs`: with no Electron, the download is made with
+  Node's own fetch, so a local service sets Blender up for a browser's page as
+  the desktop app does for its window; only a Node with no fetch refuses, with
+  a plain message.
+- Specs: `src/app/blenderBridge.test.ts` (none in a browser without one, the
+  web bridge and its pictures, the desktop app's bridge wins, none in a
+  desktop app that has none, taken away again, plain Node);
+  `test/electron/blenderPlain.test.ts` (no fetch: refused, nothing made; Node's
+  fetch: download.blender.org asked, a 503 leaves no download behind).
+
 ## 0.6.12
 
 A browser's AI settings, own keys and room picture go through a web bridge
