@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.6.16
+
+A browser's preferred vendors and product finder go through a web bridge
+(AICP.CHROME.VENDORS). `VendorsDialog`, `ProductFinder` and `ItemsPanel` read
+`window.desktop?.vendors` and `window.desktop?.products` themselves, so in a
+browser (no `window.desktop`) the dialog said vendors are kept in the desktop
+app only and the finder was hidden, even where a service on this computer
+answers the same calls (BLOK.AI's Chrome app). Built on 0.6.15.
+
+- `src/app/vendorsBridge.ts` (new, the model is `modelsBridge.ts`):
+  `setWebVendorsBridge({vendors, products})` sets the bridges an app reaches in
+  a browser, a `VendorsBridge` (list, save, remove, importCatalogue,
+  catalogueSample) and a `ProductsBridge` (find, stop, onProgress), either or
+  both. `vendorsBridge()` and `productsBridge()` are the desktop app's
+  `window.desktop.vendors` and `window.desktop.products` where the page runs in
+  the desktop app (where it has none, none, as before), else the web bridge's;
+  `usingWebVendorsBridge()` says which. `window.desktop` is never set or
+  touched.
+- `VendorsDialog` reads `vendorsBridge()`; `ProductFinder` reads both;
+  `ItemsPanel` offers the finder where `productsBridge()` is there. Without
+  any bridge the dialog still says where vendors are kept, as before.
+- Spec: `src/app/vendorsBridge.test.ts` (none in a browser without one, the
+  web bridge's, one without the other, the desktop app's bridges win, none in
+  a desktop app that has none, taken away again, plain Node).
+
 ## 0.6.15
 
 A browser's 3D models of items go through a web bridge, and a program run from

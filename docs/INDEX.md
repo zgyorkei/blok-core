@@ -7,9 +7,10 @@ with the orchestrator, `aao docs find <words>`, then `aao docs get <id>#<section
 
 ## Live documents
 
-- [CHANGELOG.md](../CHANGELOG.md) (13k): A browser's 3D models of items go through a web bridge, and a program run from the app's sources finds the installed app's model tool (AICP.CHROME.MODELS).
+- [CHANGELOG.md](../CHANGELOG.md) (13k): A browser's preferred vendors and product finder go through a web bridge (AICP.CHROME.VENDORS).
+  - [0.6.16](../CHANGELOG.md#0616) 380
   - [0.6.15](../CHANGELOG.md#0615) 490
-  - [0.6.14](../CHANGELOG.md#0614) 430
+  - [0.6.14](../CHANGELOG.md#0614) 440
   - [0.6.13](../CHANGELOG.md#0613) 470
   - [0.6.12](../CHANGELOG.md#0612) 390
   - [0.6.11](../CHANGELOG.md#0611) 430
