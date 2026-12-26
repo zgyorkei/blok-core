@@ -10,7 +10,10 @@
  * The tool runs frozen, as the installer ships it (resources/model-tools.tar,
  * unpacked on first use: see shippedTool), or
  * from its sources in a dev build, in the Python environment
- * blok-core's build/build-tools.mjs makes for it. It reconstructs with TripoSR, whose
+ * blok-core's build/build-tools.mjs makes for it. A program run from the app's
+ * sources with neither (a local service, as BLOK.AI's for its Chrome app, loads
+ * this file with a stand-in for Electron) uses the tool the installed app has
+ * unpacked on this machine (unpackedTool). It reconstructs with TripoSR, whose
  * weights, about 1.7 GB, are fetched from Hugging Face the first time and kept
  * per machine, under %LOCALAPPDATA%\<the app's data folder>\models (or the
  * folder of an earlier name of the app they were fetched into), not in the data
@@ -71,11 +74,39 @@ function shippedTool() {
   } catch {
     // No fingerprint: an archive without one is not this build's.
   }
-  const base = process.platform === 'win32'
-    ? path.join(machineFolder(process.env.LOCALAPPDATA || app.getPath('userData')), 'model-tools')
-    : path.join(app.getPath('userData'), 'model-tools');
+  const base = toolsBase();
   const dir = path.join(base, version || 'unversioned');
   return {archive, version, base, dir, command: path.join(dir, 'model-tools', EXE)};
+}
+
+/** The folder the installed app unpacks its tool into, one folder per fingerprint. */
+function toolsBase() {
+  return process.platform === 'win32'
+    ? path.join(machineFolder(process.env.LOCALAPPDATA || app.getPath('userData')), 'model-tools')
+    : path.join(app.getPath('userData'), 'model-tools');
+}
+
+/**
+ * The tool the installed app unpacked on this machine, the newest if there are several; null where it has unpacked none.
+ * A program run from the app's sources (a dev build, or a local service such as BLOK.AI's for its Chrome app) makes its
+ * models with it where it has neither a dev environment nor a tool of its own build.
+ */
+function unpackedTool() {
+  const base = toolsBase();
+  let names = [];
+  try {
+    names = fs.readdirSync(base);
+  } catch {
+    return null;
+  }
+  const found = names
+    // A folder still being unpacked (unpackTool's .part-<pid>) is not a tool yet.
+    .filter((name) => !name.includes('.part-'))
+    .map((name) => path.join(base, name, 'model-tools', EXE))
+    .filter((command) => fs.existsSync(command))
+    .map((command) => ({command, at: fs.statSync(command).mtimeMs}))
+    .sort((a, b) => b.at - a.at);
+  return found[0]?.command ?? null;
 }
 
 /** The system's own tar: Windows has had one since 2018; Git's, which may come first on PATH, misreads drive letters. */
@@ -135,7 +166,10 @@ function toolCommand() {
   const source = sourceCommand();
   if (fs.existsSync(source.command)) return source;
   const paths = require('./paths.cjs');
-  return {command: path.join(paths.hasAppPaths() ? paths.appDir() : path.join(__dirname, '..'), 'build', 'model-tools', 'model-tools', EXE), args: []};
+  const built = path.join(paths.hasAppPaths() ? paths.appDir() : path.join(__dirname, '..'), 'build', 'model-tools', 'model-tools', EXE);
+  if (fs.existsSync(built)) return {command: built, args: []};
+  // Neither: the installed app's own tool, where it has unpacked one here; else the build's, which status says is missing.
+  return {command: unpackedTool() ?? built, args: []};
 }
 
 /** The one job running, if any: its process and what it is. */
@@ -256,4 +290,4 @@ function cancel() {
   else child.kill('SIGKILL');
 }
 
-module.exports = {status, fetchWeights, make, cancel, weightsDir};
+module.exports = {status, fetchWeights, make, cancel, weightsDir, unpackedTool};

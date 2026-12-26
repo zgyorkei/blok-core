@@ -15,7 +15,8 @@
  * sessions.
  *
  * One per open project, in the workspace; leaving the project stops it.
- * Desktop only.
+ * In the desktop app, or in a browser whose app set a web models bridge (a
+ * service on this computer: src/app/modelsBridge.ts).
  */
 
 import {createContext, useCallback, useContext, useEffect, useMemo, useRef, useState} from 'react';
@@ -29,6 +30,7 @@ import {
   productsWithoutModel,
   secondsLeft,
 } from '../../data/modelQueue';
+import {modelsBridge} from '../../app/modelsBridge';
 import {Item, MODEL_STYLE, ModelToolProgress, ModelToolStatus} from '../../types/items';
 import {UseItemsResult} from './useItems';
 
@@ -115,7 +117,8 @@ function failureMessage(failure: unknown): string {
 }
 
 export function useModelQueue(items: Item[], applyToPhoto: UseItemsResult['applyToPhoto']): ModelQueue {
-  const models = typeof window !== 'undefined' ? window.desktop?.models : undefined;
+  // The desktop app's own bridge, else a browser's web one (src/app/modelsBridge.ts), the same object while it is set.
+  const models = modelsBridge();
   const [status, setStatus] = useState<ModelToolStatus | null>(null);
   const [jobs, setJobs] = useState<ModelJob[]>([]);
   const [progress, setProgress] = useState<ModelToolProgress | null>(null);

@@ -27,11 +27,13 @@
  * nothing to make, unless its maker's own model is in use: the card says whose it is and switches it off, for
  * the photo's model or the shape, and on again.
  *
- * Desktop only: the tool and the media folder are on this machine.
+ * The tool and the media folder are on this machine: in the desktop app, or in
+ * a browser whose app set a web models bridge (src/app/modelsBridge.ts).
  */
 
 import React from 'react';
 import {Box, Image as ImageIcon, Loader2, RotateCw, SkipForward, Trash2, Wand2, X} from 'lucide-react';
+import {modelsBridge} from '../../app/modelsBridge';
 import {brandFinishOf, brandModelOf, builtInModelOf, describeBrandSize} from '../../data/brandModels';
 import {isDesignModel, restoredDesignModel} from '../../data/designModel';
 import {currentAnatomy, describeForm} from '../../data/itemForm';
@@ -56,7 +58,7 @@ export const ItemModelCard: React.FC<{
   const [building, setBuilding] = React.useState(false);
   const [buildError, setBuildError] = React.useState<string | null>(null);
   const design = item.design ?? null;
-  if (!queue || typeof window === 'undefined' || !window.desktop?.models) return null;
+  if (!queue || !modelsBridge()) return null;
   const {status} = queue;
 
   const photo = item.imageFile;
