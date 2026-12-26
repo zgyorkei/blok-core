@@ -26,6 +26,7 @@ import {
   streetViewPlanNorth,
   surroundingsElevation,
 } from '../data/environments';
+import {streetViewBridge} from '../app/streetViewBridge';
 import {captureDate, streetViewCredit} from './streetview/panorama';
 import {UseStreetViewResult, useStreetView} from './streetview/useStreetView';
 import {StreetViewConfig} from '../types/items';
@@ -48,15 +49,17 @@ const LIMITS: Record<MetreField, [number, number]> = {
 
 /**
  * Street View at the flat's address: the address, whether the key is set, and
- * what has been found. Desktop only, since the key lives in the main process,
- * which reads it from the environment (electron/settings.cjs).
+ * what has been found. Where a Street View bridge is (src/app/streetViewBridge.ts:
+ * the desktop app's, or a browser's web bridge to a service on this computer),
+ * since the key lives with whoever fetches the imagery, which reads it from the
+ * environment (electron/settings.cjs), never in the page.
  */
 const StreetViewSection: React.FC<{
   value: Surroundings;
   onChange: (next: Surroundings) => void;
   streetView: UseStreetViewResult;
 }> = ({value, onChange, streetView}) => {
-  const bridge = window.desktop?.streetView;
+  const bridge = streetViewBridge();
   const [config, setConfig] = useState<StreetViewConfig | null>(null);
   const [address, setAddress] = useState<string | null>(null);
   const [distance, setDistance] = useState<string | null>(null);
@@ -310,7 +313,7 @@ export const SurroundingsPicker: React.FC<{
           aria-checked={showingStreetView}
           disabled={!street.available}
           onClick={() => !value.streetView && onChange({...value, streetView: true})}
-          title={street.available ? 'Google Street View at the flat\'s address' : 'Street View needs the desktop app'}
+          title={street.available ? 'Google Street View at the flat\'s address' : 'Street View needs the desktop app or the local service'}
           className={source(showingStreetView)}
         >
           <MapPin className="w-3.5 h-3.5" />

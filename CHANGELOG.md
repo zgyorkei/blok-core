@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.6.17
+
+A browser's Street View surroundings go through a web bridge
+(AICP.CHROME.STREET-VIEW). `useStreetView`, `panorama.ts`, `SurroundingsPicker`
+and `AppSettings` read `window.desktop?.streetView` themselves, so in a browser
+(no `window.desktop`) the picker's Street View section was hidden and a
+panorama was refused, even where a service on this computer answers the same
+calls (BLOK.AI's Chrome app). Built on 0.6.16.
+
+- `src/app/streetViewBridge.ts` (new, the model is `modelsBridge.ts`):
+  `setWebStreetViewBridge(bridge)` sets the bridge an app reaches in a browser,
+  a `StreetViewBridge` (getConfig, lookup, panorama: the same calls as
+  `window.desktop.streetView`). `streetViewBridge()` is the desktop app's
+  `window.desktop.streetView` where the page runs in the desktop app (where it
+  has none, none, as before), else the web bridge's; `usingWebStreetViewBridge()`
+  says which. `window.desktop` is never set or touched.
+- `useStreetView` (`available`), `lookUpAddress` and `loadPanorama` in
+  `ui/streetview/panorama.ts`, `SurroundingsPicker` and `AppSettings` read
+  `streetViewBridge()`. Without any bridge nothing changes: the Street View
+  section is hidden and a panorama is refused (the sentence now says the desktop
+  app, or the browser app with its local service).
+- Spec: `src/app/streetViewBridge.test.ts` (none in a browser without one, the
+  web bridge's, the desktop app's bridge wins, none in a desktop app that has
+  none, taken away again, plain Node).
+
 ## 0.6.16
 
 A browser's preferred vendors and product finder go through a web bridge

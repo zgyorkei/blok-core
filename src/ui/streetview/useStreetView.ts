@@ -5,6 +5,7 @@
 
 import {useCallback, useEffect, useState} from 'react';
 import {Surroundings} from '../../types/surroundings';
+import {streetViewBridge} from '../../app/streetViewBridge';
 import {loadPanorama, lookUpAddress, StreetViewPanorama} from './panorama';
 
 export type StreetViewState =
@@ -18,7 +19,7 @@ export type StreetViewState =
   | {status: 'error'; message: string};
 
 export interface UseStreetViewResult {
-  /** Whether this build can show Street View at all: the desktop app only. */
+  /** Whether this build can show Street View at all: the desktop app, or a browser with a Street View web bridge set. */
   available: boolean;
   state: StreetViewState;
   /** Tries again after a failure. */
@@ -40,7 +41,7 @@ export function useStreetView(
   surroundings: Pick<Surroundings, 'streetView' | 'address'>,
   {download = true, enabled = true}: {download?: boolean; enabled?: boolean} = {},
 ): UseStreetViewResult {
-  const available = typeof window !== 'undefined' && Boolean(window.desktop?.streetView);
+  const available = Boolean(streetViewBridge());
   const address = surroundings.address.trim();
   const wanted = enabled && available && surroundings.streetView && address !== '';
 

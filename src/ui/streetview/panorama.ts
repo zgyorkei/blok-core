@@ -14,6 +14,10 @@
  */
 
 import {StreetViewLookup} from '../../types/items';
+import {streetViewBridge} from '../../app/streetViewBridge';
+
+/** What a view is told where there is no Street View bridge: not the desktop app's, nor a browser's web bridge. */
+const NO_BRIDGE = 'Street View is only available in the desktop app, or in the browser app with its local service running.';
 
 export interface StreetViewPanorama {
   panoId: string;
@@ -47,14 +51,14 @@ function remember<T>(cache: Map<string, Promise<T>>, key: string, make: () => Pr
 
 /** Finds the panorama nearest an address. Free, but still only asked once. */
 export function lookUpAddress(address: string): Promise<StreetViewLookup> {
-  const bridge = window.desktop?.streetView;
-  if (!bridge) return Promise.reject(new Error('Street View is only available in the desktop app.'));
+  const bridge = streetViewBridge();
+  if (!bridge) return Promise.reject(new Error(NO_BRIDGE));
   return remember(lookups, addressKey(address), () => bridge.lookup(address.trim()));
 }
 
 async function assemble(panoId: string): Promise<StreetViewPanorama> {
-  const bridge = window.desktop?.streetView;
-  if (!bridge) throw new Error('Street View is only available in the desktop app.');
+  const bridge = streetViewBridge();
+  if (!bridge) throw new Error(NO_BRIDGE);
 
   const result = await bridge.panorama(panoId);
   const canvas = document.createElement('canvas');

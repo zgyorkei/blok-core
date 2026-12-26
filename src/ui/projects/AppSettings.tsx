@@ -18,6 +18,7 @@ import {Settings, X} from 'lucide-react';
 import {claudeCodeState, taskLabel} from '../../data/aiRoutes';
 import {AiKeyConfig, AiRoutes, StreetViewConfig} from '../../types/items';
 import {aiBridge} from '../../app/aiBridge';
+import {streetViewBridge} from '../../app/streetViewBridge';
 import {appIdentity} from '../../app/identity';
 import {AiKeysSettings} from './AiKeysSettings';
 
@@ -28,7 +29,7 @@ const STREET_VIEW_KEY_VARIABLE = 'GOOGLE_MAPS_API_KEY';
 export const AppSettings: React.FC<{onClose: () => void}> = ({onClose}) => {
   // The desktop app's bridge, or the web bridge an app set in a browser (AICP.CHROME.AI).
   const bridge = aiBridge();
-  const streetViewBridge = window.desktop?.streetView;
+  const streetView = streetViewBridge();
   const [routes, setRoutes] = useState<AiRoutes | null>(null);
   const [aiKey, setAiKey] = useState<AiKeyConfig | null>(null);
   const [streetViewKey, setStreetViewKey] = useState<StreetViewConfig | null>(null);
@@ -47,11 +48,11 @@ export const AppSettings: React.FC<{onClose: () => void}> = ({onClose}) => {
       .catch(() => setAiKey(null));
   }, [bridge]);
   useEffect(() => {
-    streetViewBridge
+    streetView
       ?.getConfig?.()
       .then(setStreetViewKey)
       .catch(() => setStreetViewKey(null));
-  }, [streetViewBridge]);
+  }, [streetView]);
   const geminiVariable = aiKey?.keyVariable ?? GEMINI_KEY_VARIABLE;
   const streetViewVariable = streetViewKey?.keyVariable ?? STREET_VIEW_KEY_VARIABLE;
 
@@ -112,7 +113,7 @@ export const AppSettings: React.FC<{onClose: () => void}> = ({onClose}) => {
                   The Gemini key comes from the environment variable <span className="font-mono text-slate-200">{geminiVariable}</span> or is saved below
                   {aiKey ? (aiKey.hasKey ? ' (set)' : ' (not set, or locked)') : ''}.
                 </div>
-                {streetViewBridge && (
+                {streetView && (
                   <div data-testid="street-view-key-variable">
                     The Street View key (Google Maps Platform) comes from <span className="font-mono text-slate-200">{streetViewVariable}</span> or is saved below
                     {streetViewKey ? (streetViewKey.hasKey ? ' (set)' : ' (not set, or locked)') : ''}.

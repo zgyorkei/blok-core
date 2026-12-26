@@ -7,7 +7,8 @@ with the orchestrator, `aao docs find <words>`, then `aao docs get <id>#<section
 
 ## Live documents
 
-- [CHANGELOG.md](../CHANGELOG.md) (13k): A browser's preferred vendors and product finder go through a web bridge (AICP.CHROME.VENDORS).
+- [CHANGELOG.md](../CHANGELOG.md) (14k): A browser's Street View surroundings go through a web bridge (AICP.CHROME.STREET-VIEW).
+  - [0.6.17](../CHANGELOG.md#0617) 370
   - [0.6.16](../CHANGELOG.md#0616) 380
   - [0.6.15](../CHANGELOG.md#0615) 490
   - [0.6.14](../CHANGELOG.md#0614) 440
