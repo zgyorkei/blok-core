@@ -93,7 +93,7 @@ function toolsBase() {
  */
 function unpackedTool() {
   const base = toolsBase();
-  let names = [];
+  let names;
   try {
     names = fs.readdirSync(base);
   } catch {
