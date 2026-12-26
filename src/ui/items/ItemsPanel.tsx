@@ -70,6 +70,7 @@ import {ItemLightingCard} from './ItemLightingCard';
 import {ItemModelCard} from './ItemModelCard';
 import {ProductFinder} from './ProductFinder';
 import {VendorChoice} from '../../types/vendors';
+import {productsBridge} from '../../app/vendorsBridge';
 import {money} from '../../data/offers';
 
 interface ItemsPanelProps {
@@ -424,7 +425,7 @@ export const ItemsPanel: React.FC<ItemsPanelProps> = ({
   // The desktop app's bridge, or in a browser the collector service an app set, with what keeps the page from it.
   const {bridge, web, missing, check} = useItemsBridge();
   const canCollect = Boolean(bridge);
-  const canFind = Boolean(typeof window !== 'undefined' && window.desktop?.products && vendorChoice && onVendorChoice);
+  const canFind = Boolean(productsBridge() && vendorChoice && onVendorChoice);
   const [model, setModel] = useState('');
   const [finding, setFinding] = useState<string | null>(null);
 

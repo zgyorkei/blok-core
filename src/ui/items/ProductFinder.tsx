@@ -20,6 +20,7 @@ import {UseItemsResult} from '../hooks/useItems';
 import {AVAILABILITY_LABEL, collectedFromOffer, MATCH_LABEL, money, priceOn, rankOn, sourcingFrom} from '../../data/offers';
 import {VendorsDialog} from './VendorsDialog';
 import {itemsBridge} from '../../app/itemsBridge';
+import {productsBridge, vendorsBridge} from '../../app/vendorsBridge';
 
 interface ProductFinderProps {
   mode: ItemMode;
@@ -41,8 +42,8 @@ const MATCH_STYLE: Record<Offer['match'], string> = {
 const cleanError = (err: unknown) => (err instanceof Error ? err.message : String(err)).replace(/^Error invoking remote method '[^']+': (Error: )?/, '');
 
 export const ProductFinder: React.FC<ProductFinderProps> = ({mode, registry, choice, onChoice, initialQuery, onAdded, onClose}) => {
-  const products = typeof window !== 'undefined' ? window.desktop?.products : undefined;
-  const vendorsBridge = typeof window !== 'undefined' ? window.desktop?.vendors : undefined;
+  const products = productsBridge();
+  const vendorStore = vendorsBridge();
   const items = itemsBridge();
 
   const [query, setQuery] = useState(initialQuery);
@@ -60,7 +61,7 @@ export const ProductFinder: React.FC<ProductFinderProps> = ({mode, registry, cho
   const ticked = useMemo(() => vendors.filter((vendor) => choice.ids === null || choice.ids.includes(vendor.id)), [vendors, choice.ids]);
 
   const loadVendors = async () => {
-    if (vendorsBridge) setVendors(await vendorsBridge.list(mode).catch(() => []));
+    if (vendorStore) setVendors(await vendorStore.list(mode).catch(() => []));
   };
   useEffect(() => {
     void loadVendors();

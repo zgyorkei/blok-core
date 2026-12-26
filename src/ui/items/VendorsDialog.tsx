@@ -16,6 +16,7 @@ import {AlertTriangle, Check, FileSpreadsheet, Globe, Loader2, Pencil, Plus, Tra
 import {ItemMode} from '../../types/items';
 import {CatalogueRow, PriceBasis, Vendor, VendorChoice, VendorInput} from '../../types/vendors';
 import {money} from '../../data/offers';
+import {vendorsBridge} from '../../app/vendorsBridge';
 
 interface VendorsDialogProps {
   mode: ItemMode;
@@ -35,7 +36,7 @@ const host = (url: string | null) => {
 const EMPTY: VendorInput = {kind: 'website', name: '', url: '', currency: 'HUF', pricesIncludeVat: true, vatRate: 0.27};
 
 export const VendorsDialog: React.FC<VendorsDialogProps> = ({mode, choice, onChoice, onClose}) => {
-  const bridge = typeof window !== 'undefined' ? window.desktop?.vendors : undefined;
+  const bridge = vendorsBridge();
   const [vendors, setVendors] = useState<Vendor[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [draft, setDraft] = useState<VendorInput | null>(null);
