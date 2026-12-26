@@ -36,6 +36,7 @@ import {startingItemMode} from '../../app/itemModes';
 import {ItemModeSwitch} from './ItemModeSwitch';
 import {ItemMode, ReportRequest} from '../../types/items';
 import {ReportDialog} from '../diagnostics/ReportDialog';
+import {diagnosticsBridge} from '../../app/diagnosticsBridge';
 
 interface Props {
   onClose: () => void;
@@ -101,7 +102,7 @@ export const NewFromPlanDocuments: React.FC<Props> = ({onClose, onCreated}) => {
   // A report for the developers: on the derivation under review, or on the last that failed.
   const [reporting, setReporting] = useState<ReportRequest | null>(null);
   const [deriveFailed, setDeriveFailed] = useState(false);
-  const canReport = Boolean(window.desktop?.diagnostics);
+  const canReport = Boolean(diagnosticsBridge());
   const preparedRef = useRef<PreparedPage | null>(null);
   preparedRef.current = prepared;
 

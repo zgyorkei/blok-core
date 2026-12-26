@@ -12,6 +12,7 @@
 import React, {Fragment, useCallback, useEffect, useRef, useState} from 'react';
 import {AlertTriangle, Bot, Check, FilePlus2, LayoutTemplate, Loader2, Plus, ScrollText, Settings, Upload, X} from 'lucide-react';
 import {aiBridge} from '../../app/aiBridge';
+import {diagnosticsBridge} from '../../app/diagnosticsBridge';
 import {appIdentity} from '../../app/identity';
 import {choosesItemMode, startingItemMode} from '../../app/itemModes';
 import type {ProjectListProps as ShellListProps} from '../App';
@@ -48,9 +49,10 @@ export const ProjectList: React.FC<ProjectListProps> = ({store, open: openDocume
   const [entries, setEntries] = useState<ProjectListEntry[] | null>(null);
   // The app's sections, as last drawn: the list's refresh reads theirs too.
   const sectionsRef = useRef<Array<{id: string; section: ProjectListSection}>>([]);
-  // A report for the developers, shown before it is saved; the desktop app's only.
+  // A report for the developers, shown before it is saved; the desktop app's, and the browser app's where its local service makes them.
   const [reporting, setReporting] = useState<ReportRequest | null>(null);
-  const canReport = Boolean(window.desktop?.diagnostics);
+  const diagnostics = diagnosticsBridge();
+  const canReport = Boolean(diagnostics);
   // Publishing for viewing, through Google Drive; the desktop app's only.
   const viewer = window.desktop?.viewer;
   const [publishing, setPublishing] = useState<{id: string; name: string} | null>(null);
@@ -161,7 +163,14 @@ export const ProjectList: React.FC<ProjectListProps> = ({store, open: openDocume
               {appVersion && <span className="ml-2 font-mono text-slate-500" data-testid="app-version">v{appVersion}</span>}
               {canReport && (
                 <button
-                  onClick={() => void window.desktop?.diagnostics?.showLogs()}
+                  onClick={() =>
+                    void diagnostics?.showLogs().then(
+                      (problem) => {
+                        if (problem) setError(problem);
+                      },
+                      (failure) => setError(message(failure)),
+                    )
+                  }
                   className="ml-2 inline-flex items-center gap-1 text-slate-500 hover:text-slate-200"
                   title="The app's log: what it read, and any errors, to send with a report"
                   data-testid="show-logs"

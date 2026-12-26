@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.6.18
+
+A browser's problem reports and log go through a web bridge
+(AICP.CHROME.DIAGNOSTICS). `ReportDialog`, `ProjectList` (its report buttons and
+the "Log" link) and `NewFromPlanDocuments` read `window.desktop?.diagnostics`
+themselves, so in a browser (no `window.desktop`) the report buttons and the log
+link were hidden, even where a service on this computer makes the same reports
+(BLOK.AI's Chrome app). Built on 0.6.17.
+
+- `src/app/diagnosticsBridge.ts` (new, the model is `streetViewBridge.ts`):
+  `setWebDiagnosticsBridge(bridge)` sets the bridge an app reaches in a browser,
+  a `DiagnosticsBridge` (report, save, showLogs: the same calls as
+  `window.desktop.diagnostics`). `diagnosticsBridge()` is the desktop app's
+  `window.desktop.diagnostics` where the page runs in the desktop app (where it
+  has none, none, as before), else the web bridge's; `usingWebDiagnosticsBridge()`
+  says which. `window.desktop` is never set or touched.
+- `ReportDialog` (the report, its save and the log folder), `ProjectList` (the
+  report buttons and the log link) and `NewFromPlanDocuments` (the report
+  button) read `diagnosticsBridge()`. Without any bridge nothing changes: they
+  are hidden.
+- Spec: `src/app/diagnosticsBridge.test.ts` (none in a browser without one, the
+  web bridge's, the desktop app's bridge wins, none in a desktop app that has
+  none, taken away again, plain Node).
+
 ## 0.6.17
 
 A browser's Street View surroundings go through a web bridge

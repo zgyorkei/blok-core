@@ -13,6 +13,7 @@ import React, {useEffect, useMemo, useState} from 'react';
 import {AlertTriangle, Bot, Check, ClipboardList, Copy, FolderOpen, Loader2, Save, X} from 'lucide-react';
 import type {ReportRequest} from '../../types/items';
 import {appIdentity} from '../../app/identity';
+import {diagnosticsBridge} from '../../app/diagnosticsBridge';
 
 interface Props {
   request: ReportRequest;
@@ -55,7 +56,8 @@ function glance(text: string): Shown {
 }
 
 export const ReportDialog: React.FC<Props> = ({request, onClose}) => {
-  const bridge = window.desktop?.diagnostics;
+  // The desktop app's own bridge, or the browser app's web one (a service on this computer): the same object each render.
+  const bridge = diagnosticsBridge();
   const [report, setReport] = useState<{name: string; text: string; prompt: string} | null>(null);
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -75,6 +77,16 @@ export const ReportDialog: React.FC<Props> = ({request, onClose}) => {
     try {
       const result = await bridge.save(report.text, report.name);
       if (result.saved) setSaved(result.name ?? 'the report');
+    } catch (failure) {
+      setError(message(failure));
+    }
+  };
+
+  // The log folder, opened on this computer: the bridge answers with what went wrong, or nothing.
+  const showLogs = async () => {
+    try {
+      const problem = await bridge?.showLogs();
+      if (problem) setError(problem);
     } catch (failure) {
       setError(message(failure));
     }
@@ -206,7 +218,7 @@ export const ReportDialog: React.FC<Props> = ({request, onClose}) => {
         </div>
         <footer className="px-5 py-3 border-t border-slate-800 flex items-center gap-2">
           <button
-            onClick={() => void bridge?.showLogs()}
+            onClick={() => void showLogs()}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-100"
           >
             <FolderOpen className="w-3.5 h-3.5" />
