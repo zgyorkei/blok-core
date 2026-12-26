@@ -18,6 +18,7 @@
 'use strict';
 
 const childProcess = require('node:child_process');
+const crypto = require('node:crypto');
 const fs = require('node:fs');
 const Module = require('node:module');
 const path = require('node:path');
@@ -71,6 +72,149 @@ const now = () => {
 };
 const exists = (...parts) => fs.existsSync(path.join(root, ...parts));
 
+const BLENDER_FOLDER = path.join(root, 'local', 'blok-ai', 'blender');
+const ZIP = path.join(BLENDER_FOLDER, `blender-${blender.VERSION}-windows-x64.zip`);
+const CHUNK = 5_000_000;
+const TAIL = 1000;
+const abortError = () => Object.assign(new Error('This operation was aborted'), {name: 'AbortError'});
+/** The sha256 list's text for bytes the stub serves as the zip. */
+const listOf = (bytes) => `${crypto.createHash('sha256').update(bytes).digest('hex')}  blender-${blender.VERSION}-windows-x64.zip\n`;
+/** A response of the stub: the body is a stream of the chunks, then, if `hang`, it waits for the next bytes for ever (a cancel ends it). */
+const answer = (status, chunks, {hang = false} = {}) => {
+  let sent = 0;
+  const body = new ReadableStream({
+    pull(controller) {
+      if (sent < chunks.length) controller.enqueue(chunks[sent++]);
+      else if (!hang) controller.close();
+      else return new Promise(() => {});
+    },
+  });
+  const length = chunks.reduce((sum, chunk) => sum + chunk.length, 0);
+  return {ok: status < 300, status, headers: new Map([['content-length', String(length)]]), body};
+};
+/** What a stub's request is waiting on: it fails as fetch does when its signal aborts, and never answers otherwise. */
+const waiting = (init) =>
+  new Promise((_resolve, reject) => {
+    if (init?.signal?.aborted) reject(abortError());
+    else init?.signal?.addEventListener('abort', () => reject(abortError()), {once: true});
+  });
+/** What an install that is stopped rejects with, whichever way it was stopped. */
+const stoppedWith = async (act) => {
+  try {
+    await act();
+    return {stopped: false, message: 'it did not reject'};
+  } catch (error) {
+    return {stopped: error.stopped === true, message: error.message};
+  }
+};
+const leftovers = () => ({
+  zip: fs.existsSync(ZIP),
+  part: fs.existsSync(`${ZIP}.part`),
+  partBytes: fs.existsSync(`${ZIP}.part`) ? fs.statSync(`${ZIP}.part`).size : 0,
+  unpack: fs.existsSync(BLENDER_FOLDER) && fs.readdirSync(BLENDER_FOLDER).some((name) => name.startsWith('unpack-')),
+});
+const clean = () => fs.rmSync(BLENDER_FOLDER, {recursive: true, force: true});
+
+/**
+ * A Stop (BLOK.CORE.BLENDER-INSTALL-STOP) cuts the install short: in the download, before the answer, in the check, from
+ * the caller's own signal; the .part file is kept and the next install resumes it. Node's fetch is stood in for.
+ */
+async function stops(nodeFetch) {
+  const stops = {};
+  stops.nothingToStop = blender.stop();
+
+  // In the download: the first chunk is written, then Stop comes with the progress; the body is waiting for more bytes.
+  const seen = [];
+  globalThis.fetch = async (url, init) => {
+    seen.push({url: String(url), signal: init?.signal, range: init?.headers?.Range});
+    return answer(200, [Buffer.alloc(CHUNK, 7)], {hang: true});
+  };
+  let stopAnswer = null;
+  const events = [];
+  stops.inDownload = await stoppedWith(() =>
+    blender.install((event) => {
+      events.push(event.event === 'progress' ? `${event.step} ${event.done}` : event.event);
+      if (event.event === 'progress' && stopAnswer === null) stopAnswer = blender.stop();
+    }),
+  );
+  stops.downloadStopAnswer = stopAnswer;
+  stops.downloadEvents = events;
+  stops.downloadGotSignal = seen[0]?.signal instanceof AbortSignal && seen[0].signal.aborted;
+  stops.afterDownload = {...leftovers(), busy: now().busy, stopAgain: blender.stop()};
+
+  // The next install resumes the part: asked for the rest, the whole checked against the list, and unpacked (a stub's bytes are no zip, so tar refuses).
+  const rest = Buffer.alloc(TAIL, 9);
+  const whole = Buffer.concat([Buffer.alloc(CHUNK, 7), rest]);
+  const asked = [];
+  globalThis.fetch = async (url, init) => {
+    asked.push({url: String(url), range: init?.headers?.Range, signal: init?.signal instanceof AbortSignal});
+    if (String(url).endsWith('.sha256')) return {ok: true, status: 200, headers: new Map(), text: async () => listOf(whole)};
+    return answer(206, [rest]);
+  };
+  stops.resumedWith = await stoppedWith(() => blender.install());
+  stops.resumedAsked = asked;
+  stops.afterResume = leftovers();
+  clean();
+
+  // Before the answer: the request is waiting when Stop comes; nothing is written.
+  const early = [];
+  globalThis.fetch = (url, init) => {
+    early.push(String(url));
+    return waiting(init);
+  };
+  const pending = stoppedWith(() => blender.install());
+  stops.earlyStopAnswer = blender.stop();
+  stops.beforeAnswer = await pending;
+  stops.beforeAnswerLeft = leftovers();
+  stops.beforeAnswerAsked = early;
+  clean();
+
+  // In the check: the download is here whole; the checksum list is being asked for when Stop comes. The zip is kept.
+  fs.mkdirSync(BLENDER_FOLDER, {recursive: true});
+  fs.writeFileSync(ZIP, whole);
+  const listed = [];
+  globalThis.fetch = (url, init) => {
+    listed.push({url: String(url), signal: init?.signal instanceof AbortSignal});
+    return waiting(init);
+  };
+  const checking = stoppedWith(() => blender.install());
+  stops.checkStopAnswer = blender.stop();
+  stops.inCheck = await checking;
+  stops.inCheckAsked = listed;
+  stops.afterCheck = leftovers();
+  clean();
+
+  // A caller's own signal stops it too, and one that is aborted already stops it before anything is asked.
+  const own = new AbortController();
+  const ownAsked = [];
+  globalThis.fetch = async (url, init) => {
+    ownAsked.push(String(url));
+    return answer(200, [Buffer.alloc(CHUNK, 7)], {hang: true});
+  };
+  stops.ownSignal = await stoppedWith(() =>
+    blender.install((event) => {
+      if (event.event === 'progress') own.abort();
+    }, {signal: own.signal}),
+  );
+  stops.ownSignalLeft = leftovers();
+  stops.ownSignalBusy = now().busy;
+  clean();
+  const gone = new AbortController();
+  gone.abort();
+  const goneAsked = [];
+  globalThis.fetch = (url) => {
+    goneAsked.push(String(url));
+    return Promise.reject(new Error('it should not be asked'));
+  };
+  stops.abortedAlready = await stoppedWith(() => blender.install(undefined, {signal: gone.signal}));
+  stops.abortedAlreadyAsked = goneAsked;
+  stops.abortedAlreadyMade = fs.existsSync(BLENDER_FOLDER);
+
+  globalThis.fetch = nodeFetch;
+  clean();
+  return stops;
+}
+
 async function main() {
   const out = {loaded: typeof blender.status === 'function'};
   clearEnv();
@@ -90,6 +234,8 @@ async function main() {
   out.installAsked = asked;
   out.installLeftNoDownload = !exists('local', 'blok-ai', 'blender', `blender-${blender.VERSION}-windows-x64.zip`) && !exists('local', 'blok-ai', 'blender', `blender-${blender.VERSION}-windows-x64.zip.part`);
   globalThis.fetch = nodeFetch;
+
+  out.stops = await stops(nodeFetch);
 
   process.env.BLOKAI_BLENDER = FAKE;
   out.named = now();

@@ -7,7 +7,8 @@ with the orchestrator, `aao docs find <words>`, then `aao docs get <id>#<section
 
 ## Live documents
 
-- [CHANGELOG.md](../CHANGELOG.md) (12k): A browser's Blender stills go through a web bridge, and Blender is fetched in plain Node too (AICP.CHROME.BLENDER).
+- [CHANGELOG.md](../CHANGELOG.md) (12k): Stop cuts the Blender download short (BLOK.CORE.BLENDER-INSTALL-STOP).
+  - [0.6.14](../CHANGELOG.md#0614) 430
   - [0.6.13](../CHANGELOG.md#0613) 470
   - [0.6.12](../CHANGELOG.md#0612) 390
   - [0.6.11](../CHANGELOG.md#0611) 430

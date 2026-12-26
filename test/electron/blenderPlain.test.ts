@@ -17,7 +17,35 @@ const FIXTURE = fileURLToPath(new URL('./blenderPlain.fixture.cjs', import.meta.
 const ROOT = path.join(fileURLToPath(new URL('../../.checks/', import.meta.url)), `blender-plain-${process.pid}`);
 
 type Found = {ready: boolean; path: string | null; version: string | null; source: string | null; busy: string | null};
+type Stopped = {stopped: boolean; message: string};
+type Left = {zip: boolean; part: boolean; partBytes: number; unpack: boolean};
+type Stops = {
+  nothingToStop: boolean;
+  inDownload: Stopped;
+  downloadStopAnswer: boolean | null;
+  downloadEvents: string[];
+  downloadGotSignal: boolean;
+  afterDownload: Left & {busy: string | null; stopAgain: boolean};
+  resumedWith: Stopped;
+  resumedAsked: {url: string; range?: string; signal: boolean}[];
+  afterResume: Left;
+  earlyStopAnswer: boolean;
+  beforeAnswer: Stopped;
+  beforeAnswerLeft: Left;
+  beforeAnswerAsked: string[];
+  checkStopAnswer: boolean;
+  inCheck: Stopped;
+  inCheckAsked: {url: string; signal: boolean}[];
+  afterCheck: Left;
+  ownSignal: Stopped;
+  ownSignalLeft: Left;
+  ownSignalBusy: string | null;
+  abortedAlready: Stopped;
+  abortedAlreadyAsked: string[];
+  abortedAlreadyMade: boolean;
+};
 type Out = {
+  stops: Stops;
   loaded: boolean;
   nothing: Found;
   installRefusedWith: string;
@@ -72,6 +100,62 @@ describe('the Blender module without Electron', () => {
     expect(out.installAsked).toEqual([`https://download.blender.org/release/Blender4.5/blender-4.5.15-windows-x64.zip`]);
     expect(out.installFetchedWith).toBe('download.blender.org answered 503.');
     expect(out.installLeftNoDownload).toBe(true);
+  });
+
+  describe('Stop cuts the install short (BLOK.CORE.BLENDER-INSTALL-STOP)', () => {
+    const ZIP_URL = 'https://download.blender.org/release/Blender4.5/blender-4.5.15-windows-x64.zip';
+    const LIST_URL = 'https://download.blender.org/release/Blender4.5/blender-4.5.15.sha256';
+
+    it('has nothing to stop when nothing runs', () => {
+      expect(out.stops.nothingToStop).toBe(false);
+    });
+
+    it('stops the download under way: stop() is true, the install rejects as Stopped., the request got the signal, the .part is kept', () => {
+      const {stops} = out;
+      expect(stops.downloadStopAnswer).toBe(true);
+      expect(stops.inDownload).toEqual({stopped: true, message: 'Stopped.'});
+      expect(stops.downloadEvents).toEqual(['download 5000000']);
+      expect(stops.downloadGotSignal).toBe(true);
+      expect(stops.afterDownload).toEqual({zip: false, part: true, partBytes: 5_000_000, unpack: false, busy: null, stopAgain: false});
+    });
+
+    it('resumes the kept .part with the next install: the rest is asked for, the whole is checked against the list', () => {
+      const {stops} = out;
+      expect(stops.resumedAsked).toEqual([
+        {url: ZIP_URL, range: 'bytes=5000000-', signal: true},
+        {url: LIST_URL, signal: true},
+      ]);
+      // The checksum matched the 5 MB and the rest together (so it was resumed whole), and what is not a zip is not unpacked.
+      expect(stops.resumedWith.stopped).toBe(false);
+      expect(stops.resumedWith.message).toMatch(/^Blender could not be unpacked/);
+      expect(stops.afterResume).toEqual({zip: true, part: false, partBytes: 0, unpack: false});
+    });
+
+    it('stops a download whose request has no answer yet, writing nothing', () => {
+      const {stops} = out;
+      expect(stops.earlyStopAnswer).toBe(true);
+      expect(stops.beforeAnswer).toEqual({stopped: true, message: 'Stopped.'});
+      expect(stops.beforeAnswerAsked).toEqual([ZIP_URL]);
+      expect(stops.beforeAnswerLeft).toEqual({zip: false, part: false, partBytes: 0, unpack: false});
+    });
+
+    it('stops the check, in the checksum list and the read of the download, and keeps the download', () => {
+      const {stops} = out;
+      expect(stops.checkStopAnswer).toBe(true);
+      expect(stops.inCheck).toEqual({stopped: true, message: 'Stopped.'});
+      expect(stops.inCheckAsked).toEqual([{url: LIST_URL, signal: true}]);
+      expect(stops.afterCheck).toEqual({zip: true, part: false, partBytes: 0, unpack: false});
+    });
+
+    it("stops with the caller's own signal as well, and an aborted one before anything is made or asked", () => {
+      const {stops} = out;
+      expect(stops.ownSignal).toEqual({stopped: true, message: 'Stopped.'});
+      expect(stops.ownSignalLeft).toEqual({zip: false, part: true, partBytes: 5_000_000, unpack: false});
+      expect(stops.ownSignalBusy).toBeNull();
+      expect(stops.abortedAlready).toEqual({stopped: true, message: 'Stopped.'});
+      expect(stops.abortedAlreadyAsked).toEqual([]);
+      expect(stops.abortedAlreadyMade).toBe(false);
+    });
   });
 
   it('takes the blender.exe BLOKAI_BLENDER names, first among those found, quotes and all', () => {

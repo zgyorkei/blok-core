@@ -94,7 +94,9 @@ export function useBlender(enabled: boolean) {
     try {
       setStatus(await bridge.install());
     } catch (reason) {
-      setError(readable(reason));
+      // A stopped download is the person's own doing, not an error (as a stopped picture is not); what is kept resumes next time.
+      const message = readable(reason);
+      setError(message === 'Stopped.' ? null : message);
     } finally {
       mine.current = false;
       setProgress(null);

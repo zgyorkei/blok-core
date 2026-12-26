@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.6.14
+
+Stop cuts the Blender download short (BLOK.CORE.BLENDER-INSTALL-STOP).
+`install` fetches Blender 4.5 LTS (about 400 MB), but `stop()` only killed a
+running Blender, so a Stop asked during the download did nothing: in the
+desktop app (`blender:stop`, whose doc comment says it stops the download) and in
+BLOK.AI's Chrome app, where the tray's Stop entry only marked the job stopping
+until the download ended. Built on 0.6.13.
+
+- `electron/blender/index.cjs`: `install` keeps an `AbortController` in `current`
+  while it runs; its signal goes to the request for the download, the read of the
+  body, the request for the checksum list, the read of the zip for the check and
+  the unpacking (the system's tar is killed; the unpacking's own folder is
+  removed). `stop()` aborts it and returns true. The install then rejects with an
+  error whose `stopped` is true and whose message is `Stopped.`, as a stopped
+  picture's. A download's `.part` file is kept, so the next install resumes it
+  (the same Range request as after a crash); a zip downloaded whole is kept too.
+- `install(onEvent, {signal})`: an optional signal of the caller's own stops it as
+  well (a local service passes its job's signal); a signal aborted already
+  rejects with `Stopped.` before anything is made or fetched.
+- `useBlender`: a stopped install is not shown as an error, as a stopped picture
+  is not.
+- Specs, in plain Node (`test/electron/blenderPlain.test.ts`, its fixture stubs
+  fetch): Stop in the download keeps the `.part`, which the next install resumes
+  (Range, and the whole checked against the list); Stop before the request is
+  answered writes nothing; Stop in the check keeps the download; a caller's
+  signal, and one aborted already.
+
 ## 0.6.13
 
 A browser's Blender stills go through a web bridge, and Blender is fetched in

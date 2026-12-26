@@ -23,7 +23,7 @@
  * A render job is a folder: scene.json, the pieces' models and the room's
  * textures beside it, and render.py, copied out of the app's archive for
  * Blender to read. Blender writes its pictures into the same folder. One job
- * runs at a time; it can be stopped.
+ * runs at a time; it can be stopped, a picture's and the install's download alike.
  */
 
 'use strict';
@@ -171,21 +171,32 @@ function choose(exe) {
   return {...locate(true), ...status()};
 }
 
-/** The download, resumed where a part of it is already here, reporting as it goes. */
-async function download(target, onEvent) {
+/** What a stop ends an install or a picture with: `stopped` is true, the message is 'Stopped.' (the page and the service read either). */
+const stoppedError = () => Object.assign(new Error('Stopped.'), {stopped: true});
+
+/**
+ * The download, resumed where a part of it is already here, reporting as it goes. The signal cuts it short (the
+ * request, and the read of the body): what is written stays in the .part file, so the next install resumes from it.
+ */
+async function download(target, onEvent, signal) {
   const part = `${target}.part`;
   const have = fs.existsSync(part) ? fs.statSync(part).size : 0;
-  const response = await netOf().fetch(`${URL_BASE}/${ZIP}`, {headers: have ? {Range: `bytes=${have}-`} : {}});
+  const response = await netOf().fetch(`${URL_BASE}/${ZIP}`, {headers: have ? {Range: `bytes=${have}-`} : {}, signal});
   if (!response.ok && response.status !== 206) throw new Error(`download.blender.org answered ${response.status}.`);
   const resumed = response.status === 206;
   const total = Number(response.headers.get('content-length') || 0) + (resumed ? have : 0) || DOWNLOAD_BYTES;
+  const reader = response.body.getReader();
+  // A read waiting for the next bytes ends at once with the stop, whatever the fetch in use does with its signal.
+  const cancel = () => void reader.cancel().catch(() => {});
+  signal.addEventListener('abort', cancel, {once: true});
   const out = fs.createWriteStream(part, {flags: resumed ? 'a' : 'w'});
   let done = resumed ? have : 0;
   let shown = 0;
-  const reader = response.body.getReader();
   try {
+    if (signal.aborted) cancel();
     for (;;) {
       const {value, done: end} = await reader.read();
+      if (signal.aborted) throw stoppedError();
       if (end) break;
       if (!out.write(Buffer.from(value))) await new Promise((resolve) => out.once('drain', resolve));
       done += value.length;
@@ -195,14 +206,15 @@ async function download(target, onEvent) {
       }
     }
   } finally {
+    signal.removeEventListener('abort', cancel);
     await new Promise((resolve) => out.end(resolve));
   }
   fs.renameSync(part, target);
 }
 
 /** The checksum Blender publishes for the download, from its .sha256 list. */
-async function publishedChecksum() {
-  const response = await netOf().fetch(`${URL_BASE}/blender-${VERSION}.sha256`);
+async function publishedChecksum(signal) {
+  const response = await netOf().fetch(`${URL_BASE}/blender-${VERSION}.sha256`, {signal});
   if (!response.ok) throw new Error(`The checksum list could not be read: download.blender.org answered ${response.status}.`);
   const line = (await response.text()).split('\n').find((each) => each.trim().endsWith(ZIP));
   const sum = line?.trim().split(/\s+/)[0];
@@ -210,10 +222,11 @@ async function publishedChecksum() {
   return sum.toLowerCase();
 }
 
-function checksumOf(file) {
+/** The download's checksum; a stop ends the read (with the stream's abort error: install turns that into its stop). */
+function checksumOf(file, signal) {
   return new Promise((resolve, reject) => {
     const hash = crypto.createHash('sha256');
-    fs.createReadStream(file).on('data', (chunk) => hash.update(chunk)).on('error', reject).on('end', () => resolve(hash.digest('hex')));
+    fs.createReadStream(file, {signal}).on('data', (chunk) => hash.update(chunk)).on('error', reject).on('end', () => resolve(hash.digest('hex')));
   });
 }
 
@@ -221,42 +234,75 @@ function checksumOf(file) {
  * Fetches Blender 4.5 LTS once, checks it, and unpacks it into a folder of its
  * own per machine; a no-op when a usable Blender is here already. The zip is
  * kept until the copy is whole, so a run cut short resumes.
+ *
+ * stop() ends it, and so does the signal of `{signal}`, a caller's own: the download (the request and the read of it),
+ * the checksum list, the check and the unpacking. It then rejects with an error whose `stopped` is true and whose message
+ * is 'Stopped.', as a stopped picture's. The .part file of a download stopped is kept, so the next install resumes.
  */
-async function install(onEvent) {
+async function install(onEvent, {signal: caller} = {}) {
   const at = locate(true);
   if (at) return status();
   // Refused before anything is made or fetched: with neither Electron nor Node's fetch there is no download to make.
   netOf();
   if (current) throw new Error('Blender is busy; it can wait its turn.');
-  current = {kind: 'install'};
+  if (caller?.aborted) throw stoppedError();
+  const control = new AbortController();
+  const {signal} = control;
+  // The caller's own signal stops it too; no AbortSignal.any, which an older Electron's Node has not.
+  const follow = () => control.abort();
+  caller?.addEventListener('abort', follow, {once: true});
+  current = {kind: 'install', abort: control};
+  let unpacking = null;
   try {
     fs.mkdirSync(base(), {recursive: true});
     const zip = path.join(base(), ZIP);
-    if (!fs.existsSync(zip)) await download(zip, onEvent);
+    if (!fs.existsSync(zip)) await download(zip, onEvent, signal);
+    if (signal.aborted) throw stoppedError();
     onEvent?.({event: 'step', step: 'check'});
-    const [want, got] = await Promise.all([publishedChecksum(), checksumOf(zip)]);
+    const [want, got] = await Promise.all([publishedChecksum(signal), checksumOf(zip, signal)]);
     if (want !== got) {
       fs.rmSync(zip, {force: true});
       throw new Error('The download did not match the checksum Blender publishes, and was thrown away. Try again.');
     }
+    if (signal.aborted) throw stoppedError();
     onEvent?.({event: 'step', step: 'unpack'});
     const part = path.join(base(), `unpack-${process.pid}`);
+    unpacking = part;
     fs.rmSync(part, {recursive: true, force: true});
     fs.mkdirSync(part, {recursive: true});
     await new Promise((resolve, reject) => {
       const child = spawn(TAR, ['-xf', zip, '-C', part], {windowsHide: true, stdio: ['ignore', 'ignore', 'pipe']});
       let stderr = '';
+      // A stop ends the unpacking; the copy that is here is not touched until it has been unpacked whole.
+      const kill = () => child.kill();
+      signal.addEventListener('abort', kill, {once: true});
       child.stderr.on('data', (chunk) => (stderr = (stderr + chunk).slice(-2000)));
-      child.on('error', (error) => reject(new Error(`Blender could not be unpacked: ${error.message}`)));
-      child.on('close', (code) => (code === 0 ? resolve() : reject(new Error(`Blender could not be unpacked${stderr.trim() ? `: ${stderr.trim()}` : '.'}`))));
+      child.on('error', (error) => {
+        signal.removeEventListener('abort', kill);
+        reject(new Error(`Blender could not be unpacked: ${error.message}`));
+      });
+      child.on('close', (code) => {
+        signal.removeEventListener('abort', kill);
+        if (code === 0) resolve();
+        else reject(new Error(`Blender could not be unpacked${stderr.trim() ? `: ${stderr.trim()}` : '.'}`));
+      });
+      if (signal.aborted) kill();
     });
     const folder = path.dirname(ownCopy());
     fs.rmSync(folder, {recursive: true, force: true});
     fs.renameSync(path.join(part, path.basename(folder)), folder);
     fs.rmSync(part, {recursive: true, force: true});
+    unpacking = null;
     fs.rmSync(zip, {force: true});
     onEvent?.({event: 'log', message: `Blender ${VERSION} is ready.`});
+  } catch (error) {
+    // Whatever a stop broke off (a fetch's abort error, a read's, a killed tar's exit) is the stop itself.
+    if (signal.aborted && !error?.stopped) throw Object.assign(stoppedError(), {cause: error});
+    throw error;
   } finally {
+    caller?.removeEventListener('abort', follow);
+    // What an unpacking that did not finish left (a stop's, or tar's own failure) is no use to the next one, which has its own folder.
+    if (unpacking) fs.rmSync(unpacking, {recursive: true, force: true});
     current = null;
   }
   locate(true);
@@ -326,14 +372,22 @@ function render(dir, {samples = 96, passes = ['full'], kind = 'render', script =
     });
     child.on('close', (code) => {
       current = null;
-      if (child.stoppedByUs) reject(Object.assign(new Error('Stopped.'), {stopped: true}));
+      if (child.stoppedByUs) reject(stoppedError());
       else if (code === 0 && made.length) resolve({files: made});
       else reject(new Error(`Blender stopped${stderr.trim() ? `: ${stderr.trim().split(/\r?\n/).filter(Boolean).at(-1)}` : ' without a picture.'}`));
     });
   });
 }
 
+/**
+ * Stops what Blender is doing: the picture being rendered (its program is killed), or the install (the download, the
+ * check or the unpacking is cut short, a download's .part file kept to resume). True when there was something to stop.
+ */
 function stop() {
+  if (current?.abort) {
+    current.abort.abort();
+    return true;
+  }
   if (!current?.child) return false;
   current.child.stoppedByUs = true;
   current.child.kill();
