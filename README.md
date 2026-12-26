@@ -20,15 +20,41 @@ process side is CommonJS, run as it is by Electron and Node.
 
 ## Using it
 
-Pin a tagged release's tarball, as a dependency in `package.json`:
+Pin the commit a release tag points to, by GitHub's archive of that commit, as
+a dependency in `package.json` (this one is v0.6.18):
 
 ```json
 "dependencies": {
-  "blok-core": "https://github.com/zgyorkei/blok-core/archive/refs/tags/v0.4.0.tar.gz"
+  "blok-core": "https://github.com/zgyorkei/blok-core/archive/410b66c364ec3a68c3affe11ded14574d5475bb2.tar.gz"
 }
 ```
 
-and import by path, one module at a time:
+Pin the commit, not the tag (`archive/refs/tags/vX.Y.Z.tar.gz`): a tag is a
+name that can be moved. A moved tag leaves the app's `package-lock.json` with
+a sha512 that GitHub does not serve, and `npm ci` fails with EINTEGRITY (v0.6.14
+and v0.6.15 were re-made before their first push, and three installs failed
+that way). To move an app to a new release:
+
+1. Push the release first. The commit must be on GitHub before an app pins
+   it, or the install fails with a 404.
+2. Take the full commit sha the tag points to, in this repository:
+
+   ```bash
+   git rev-parse vX.Y.Z^{commit}
+   ```
+
+   It is the same as the `^{}` line of `git ls-remote origin refs/tags/vX.Y.Z*`.
+3. In the app, let npm write the pin, and the sha512 of GitHub's own bytes, into
+   `package.json` and `package-lock.json`:
+
+   ```bash
+   npm install blok-core@https://github.com/zgyorkei/blok-core/archive/<full sha>.tar.gz
+   ```
+
+   Never compute that sha512 from a local `git archive`. Its bytes differ from
+   GitHub's, so the lockfile would not match what GitHub serves.
+
+Import it by path, one module at a time:
 
 ```ts
 import {FloorPlanModel} from 'blok-core/types/floorplan';

@@ -8,7 +8,7 @@ with the orchestrator, `aao docs find <words>`, then `aao docs get <id>#<section
 ## Live documents
 
 - [CHANGELOG.md](../CHANGELOG.md) (14k): A browser's problem reports and log go through a web bridge (AICP.CHROME.DIAGNOSTICS).
-  - [0.6.18](../CHANGELOG.md#0618) 360
+  - [0.6.18](../CHANGELOG.md#0618) 350
   - [0.6.17](../CHANGELOG.md#0617) 370
   - [0.6.16](../CHANGELOG.md#0616) 380
   - [0.6.15](../CHANGELOG.md#0615) 490
@@ -38,8 +38,8 @@ with the orchestrator, `aao docs find <words>`, then `aao docs get <id>#<section
   - [0.2.1](../CHANGELOG.md#021) 120
   - [0.2.0](../CHANGELOG.md#020) 370
   - [0.1.0](../CHANGELOG.md#010) 200
-- [README.md](../README.md) (5.2k): The shared plan model of BLOK.AI, a building planner:
-  - [Using it](../README.md#using-it) 3k
+- [README.md](../README.md) (5.5k): The shared plan model of BLOK.AI, a building planner:
+  - [Using it](../README.md#using-it) 3.3k
   - [The desktop app's main process](../README.md#the-desktop-apps-main-process) 1.2k
   - [The floor plan tool and the model tool](../README.md#the-floor-plan-tool-and-the-model-tool) 210
   - [The build scripts](../README.md#the-build-scripts) 340
