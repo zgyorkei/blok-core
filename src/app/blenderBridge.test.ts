@@ -16,24 +16,24 @@ const KEY = 'a'.repeat(40);
 
 /** What a web bridge answers: the desktop's calls but renderSite, and its pictures under the service. */
 const webBridge = (): WebBlenderBridge => ({
-  status: vi.fn(async () => STATUS),
-  install: vi.fn(async () => STATUS),
-  choose: vi.fn(async () => STATUS),
-  render: vi.fn(async () => ({key: KEY, cached: false, files: ['full.png']})),
-  kept: vi.fn(async () => ({key: null, files: ['full.png'], near: []})),
-  seen: vi.fn(async () => undefined),
-  saveBlend: vi.fn(async () => ({saved: true, bytes: 10})),
-  stop: vi.fn(async () => true),
+  status: vi.fn(() => Promise.resolve(STATUS)),
+  install: vi.fn(() => Promise.resolve(STATUS)),
+  choose: vi.fn(() => Promise.resolve(STATUS)),
+  render: vi.fn(() => Promise.resolve({key: KEY, cached: false, files: ['full.png']})),
+  kept: vi.fn(() => Promise.resolve({key: null, files: ['full.png'], near: []})),
+  seen: vi.fn(() => Promise.resolve()),
+  saveBlend: vi.fn(() => Promise.resolve({saved: true, bytes: 10})),
+  stop: vi.fn(() => Promise.resolve(true)),
   onEvent: vi.fn(() => () => undefined),
   picture: (key, file) => `/services/blok-render/blender-jobs/${key}/${file}`,
 });
 
 const desktopBlender = (): BlenderBridge => ({
-  status: vi.fn(async () => STATUS),
-  install: vi.fn(async () => STATUS),
-  choose: vi.fn(async () => STATUS),
-  render: vi.fn(async () => ({key: KEY, cached: true, files: ['full.png']})),
-  stop: vi.fn(async () => false),
+  status: vi.fn(() => Promise.resolve(STATUS)),
+  install: vi.fn(() => Promise.resolve(STATUS)),
+  choose: vi.fn(() => Promise.resolve(STATUS)),
+  render: vi.fn(() => Promise.resolve({key: KEY, cached: true, files: ['full.png']})),
+  stop: vi.fn(() => Promise.resolve(false)),
   onEvent: vi.fn(() => () => undefined),
 });
 
