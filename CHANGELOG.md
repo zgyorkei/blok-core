@@ -1,5 +1,36 @@
 # Changelog
 
+## 0.6.15
+
+A browser's 3D models of items go through a web bridge, and a program run from
+the app's sources finds the installed app's model tool (AICP.CHROME.MODELS).
+`useModelQueue` and `ItemModelCard` read `window.desktop?.models` themselves, so
+in a browser (no `window.desktop`) the model queue stayed idle and the item's
+model card was hidden, even where a service on this computer answers the same
+calls (BLOK.AI's Chrome app). Built on 0.6.14.
+
+- `src/app/modelsBridge.ts` (new, the model is `blenderBridge.ts`):
+  `setWebModelsBridge` sets the bridge an app reaches in a browser, a
+  `ModelsBridge` (the desktop's `models` calls: status, fetch, make, cancel,
+  onProgress, and the optional fromProductPage). `modelsBridge()` is the
+  desktop app's `window.desktop.models` where the page runs in the desktop app
+  (where it has none, none, as before), else the web bridge;
+  `usingWebModelsBridge()` says which. `window.desktop` is never set or touched.
+- `useModelQueue` and `ItemModelCard` read `modelsBridge()`.
+- `electron/models.cjs`: a program run from the sources with neither the dev
+  environment (model-build's Python) nor a tool of the app's own build
+  (build/model-tools) uses the tool the installed app has unpacked on this
+  machine, %LOCALAPPDATA%\<the app's data folder>\model-tools\<fingerprint>
+  (the newest; a folder still being unpacked, `.part-<pid>`, is skipped).
+  `unpackedTool()` is exported. The order is unchanged otherwise: the app's
+  `<PREFIX>_MODEL_TOOLS` variable, the installed app's shipped tool when
+  packaged, the dev environment, the app's build.
+- Specs: `src/app/modelsBridge.test.ts` (none in a browser without one, the
+  web bridge, the desktop app's bridge wins, none in a desktop app that has
+  none, taken away again, plain Node); `test/electron/modelsTool.test.ts` (no
+  tool anywhere, the unpacked tool, the newest of several, not a `.part-`
+  folder, the app's build, the variable wins).
+
 ## 0.6.14
 
 Stop cuts the Blender download short (BLOK.CORE.BLENDER-INSTALL-STOP).

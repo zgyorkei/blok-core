@@ -1,6 +1,6 @@
 {
   "name": "blok-core",
-  "version": "0.6.14",
+  "version": "0.6.15",
   "description": "The shared core of the BLOK apps: the plan model (floor plans, items, catalogues, sunlight, render prompts, the 3D scene) as TypeScript source, the Electron shell and its modules, the Python floor plan tool and the build scripts.",
   "license": "Apache-2.0",
   "author": "zgyorkei",
