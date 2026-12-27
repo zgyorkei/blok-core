@@ -7,35 +7,37 @@
  * Connecting an assistant: the app's services offered to Claude, or any
  * other MCP client, as tools (electron/mcp/). Shows what to put in the
  * client's settings to start this copy of the app as its server, with the
- * paths of this installation, and what it can then do.
+ * paths of this installation, and what it can then do. In a browser with a
+ * web bridge (mcpBridge), the server is the one a service on this computer
+ * offers, and the words say so.
  */
 
 import React, {useEffect, useState} from 'react';
 import {Bot, Check, Copy, X} from 'lucide-react';
 import {appIdentity} from '../../app/identity';
-
-interface Setup {
-  command: string;
-  args: string[];
-  env: Record<string, string>;
-  packaged: boolean;
-  dataFolder: string;
-}
+import {mcpBridge, usingWebMcpBridge, type McpSetup} from '../../app/mcpBridge';
 
 const quote = (value: string) => (/[\s"]/.test(value) ? `"${value.replace(/"/g, '\\"')}"` : value);
 
+/** Claude Code's command: each variable as an --env of its own (quoted where it has a space), none where there is none. */
+const claudeCodeCommand =(name: string, setup: McpSetup): string =>
+  ['claude mcp add', name, ...Object.entries(setup.env).map(([key, value]) => `--env ${quote(`${key}=${value}`)}`), '--', ...[setup.command, ...setup.args].map(quote)].join(' ');
+
 export const AssistantSetup: React.FC<{onClose: () => void}> = ({onClose}) => {
   const app = appIdentity();
-  const [setup, setSetup] = useState<Setup | null>(null);
+  const web = usingWebMcpBridge();
+  const [setup, setSetup] = useState<McpSetup | null>(null);
+  const [failed, setFailed] = useState<string | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
   useEffect(() => {
-    window.desktop?.mcp?.setup().then(setSetup).catch(() => {});
+    mcpBridge()
+      ?.setup()
+      .then(setSetup)
+      .catch((error: unknown) => setFailed(error instanceof Error ? error.message : String(error)));
   }, []);
 
   const desktopConfig = setup ? JSON.stringify({mcpServers: {[app.mcpName]: {command: setup.command, args: setup.args, env: setup.env}}}, null, 2) : '';
-  const codeCommand = setup
-    ? `claude mcp add ${app.mcpName} ${Object.entries(setup.env).map(([key, value]) => `--env ${key}=${value}`).join(' ')} -- ${[setup.command, ...setup.args].map(quote).join(' ')}`
-    : '';
+  const codeCommand = setup ? claudeCodeCommand(app.mcpName, setup) : '';
   const copy = async (label: string, value: string) => {
     await navigator.clipboard.writeText(value);
     setCopied(label);
@@ -67,8 +69,10 @@ export const AssistantSetup: React.FC<{onClose: () => void}> = ({onClose}) => {
             </h3>
             <p className="text-[11px] text-slate-400">
               {app.name} offers its services to Claude, or any assistant that speaks the Model Context Protocol (MCP), as tools: floor plans from drawings, products
-              looked for at your vendors and compared, 3D models and renders, and your projects. The assistant starts the app itself, without a window, on this
-              computer.
+              looked for at your vendors and compared, 3D models and renders, and your projects.{' '}
+              {web
+                ? "The assistant starts the app's assistant server itself, with Node, without a window, on this computer; the local service hands its changes to this window."
+                : 'The assistant starts the app itself, without a window, on this computer.'}
             </p>
           </div>
           <button onClick={onClose} className="p-1 rounded text-slate-500 hover:text-white" title="Close">
@@ -77,12 +81,24 @@ export const AssistantSetup: React.FC<{onClose: () => void}> = ({onClose}) => {
         </div>
         <div className="flex-1 min-h-0 overflow-y-auto p-4 space-y-4 text-[12px] text-slate-300">
           {!setup ? (
-            <p className="text-slate-400">Assistants connect to the desktop app.</p>
+            web && failed ? (
+              <p className="text-amber-200" data-testid="assistant-setup-error">
+                {failed}
+              </p>
+            ) : (
+              <p className="text-slate-400">{web ? 'Asking the local service how an assistant starts the server…' : 'Assistants connect to the desktop app.'}</p>
+            )
           ) : (
             <>
               {block('Claude Desktop: add to claude_desktop_config.json (Settings, Developer, Edit Config), then restart it', desktopConfig, 'assistant-desktop-config')}
               {block('Claude Code: run once in a terminal', codeCommand, 'assistant-code-command')}
-              {!setup.packaged && <p className="text-[11px] text-amber-200">This is a development copy: the paths are the repository&apos;s, and `npm run build` has to have been run.</p>}
+              {!setup.packaged && (
+                <p className="text-[11px] text-amber-200">
+                  {web
+                    ? "The paths are this PC's copy of the app, the one the local service runs: `npm run build` has to have been run there."
+                    : "This is a development copy: the paths are the repository's, and `npm run build` has to have been run."}
+                </p>
+              )}
               <div className="space-y-1 text-[11px] text-slate-400">
                 <p>
                   <span className="text-slate-200">What it can do.</span> Read a project&apos;s rooms, items and costs; add, change and remove items, from a product page,
@@ -90,11 +106,19 @@ export const AssistantSetup: React.FC<{onClose: () => void}> = ({onClose}) => {
                   net and gross; add vendors and import their catalogues. Read a product page, fetch its 3D model, write a room&apos;s render prompts and render it with
                   the image key set here.
                 </p>
-                <p>
-                  <span className="text-slate-200">While this window is open,</span> its changes to an open project are made here, so you see them and they are saved
-                  with the rest; with the app closed, they go to the project&apos;s file. Everything stays in the app&apos;s data folder ({setup.dataFolder}). A render is
-                  billed to the image key set in the app.
-                </p>
+                {web ? (
+                  <p>
+                    <span className="text-slate-200">While this window has a project open and the local service runs,</span> an assistant&apos;s changes to it are made
+                    here, so you see them and they are saved with the rest; otherwise they go to the project&apos;s file. Everything stays in the app&apos;s data folder
+                    ({setup.dataFolder}). A render is billed to the image key set in this PC&apos;s environment.
+                  </p>
+                ) : (
+                  <p>
+                    <span className="text-slate-200">While this window is open,</span> its changes to an open project are made here, so you see them and they are saved
+                    with the rest; with the app closed, they go to the project&apos;s file. Everything stays in the app&apos;s data folder ({setup.dataFolder}). A render is
+                    billed to the image key set in the app.
+                  </p>
+                )}
               </div>
             </>
           )}

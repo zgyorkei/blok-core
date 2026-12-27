@@ -46,6 +46,7 @@ import { Item, ItemMode } from '../types/items';
 import { ProjectContent, ProjectDocument } from '../types/project';
 import { aiBridge } from '../app/aiBridge';
 import { appIdentity } from '../app/identity';
+import { mcpBridge } from '../app/mcpBridge';
 import {
   useWorkspaceScene,
   WorkspaceContext,
@@ -233,10 +234,11 @@ export function Workspace({ project, store, onExit }: WorkspaceProps) {
   const autosave = useAutosave(store, project.id, content);
 
   // An assistant's changes to this project's items (the MCP server, through the app): applied here, so they are
-  // shown and saved with the rest, rather than written under the window's feet.
+  // shown and saved with the rest, rather than written under the window's feet. The desktop app's own bridge, or in a
+  // browser the web one an app set (mcpBridge).
   const { applyChange } = registry;
   useEffect(() => {
-    const mcp = window.desktop?.mcp;
+    const mcp = mcpBridge();
     if (!mcp) return;
     mcp.workspace(project.id);
     const stop = mcp.onChange((request) => {

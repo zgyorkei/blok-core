@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.6.22
+
+A browser's assistant connection goes through a web bridge (AICP.CHROME.MCP).
+`Workspace`, `AssistantSetup` and `ProjectList` read `window.desktop?.mcp`
+themselves, so in a browser (no `window.desktop`) Connect an assistant was
+hidden and an assistant's change could not reach an open project.
+
+- `src/app/mcpBridge.ts` (new, the model is `feedBridge.ts`):
+  `setWebMcpBridge(bridge)` sets what an app reaches in a browser, the same six
+  calls as the desktop's (`setup`, `workspace`, `onChange`, `reply`, `onFlush`,
+  `flushed`). `mcpBridge()` is the desktop app's `window.desktop.mcp` where the
+  page runs in the desktop app (none where it has none), else the web bridge;
+  `usingWebMcpBridge()` says which. `window.desktop` is never set or touched.
+- The three files read `mcpBridge()`. Connect an assistant, in the web case,
+  says the server is started with Node and that the local service hands its
+  changes to the window, shows the service's own sentence when it cannot
+  answer, and names this PC's environment for the image key. The Claude Code
+  command quotes a variable with a space and leaves `--env` out where there is
+  none; the desktop app's command is unchanged.
+- Spec: `src/app/mcpBridge.test.ts` (none, the web bridge, the desktop app's
+  wins, none in a desktop app without one, and that the three files read no
+  other place).
+
 ## 0.6.21
 
 A browser's window version and downloads go through a web shell

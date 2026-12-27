@@ -14,6 +14,7 @@ import {AlertTriangle, Bot, Check, FilePlus2, LayoutTemplate, Loader2, Plus, Scr
 import {aiBridge} from '../../app/aiBridge';
 import {diagnosticsBridge} from '../../app/diagnosticsBridge';
 import {appIdentity} from '../../app/identity';
+import {mcpBridge} from '../../app/mcpBridge';
 import {appVersion as shellAppVersion} from '../../app/shellBridge';
 import {viewerBridge} from '../../app/viewerBridge';
 import {choosesItemMode, startingItemMode} from '../../app/itemModes';
@@ -198,7 +199,7 @@ export const ProjectList: React.FC<ProjectListProps> = ({store, open: openDocume
               Settings
             </button>
           )}
-          {window.desktop?.mcp && (
+          {mcpBridge() && (
             <button
               onClick={() => setConnecting(true)}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-semibold border border-slate-700 transition-colors"
