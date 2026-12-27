@@ -20,6 +20,7 @@ import {
   ProjectDocument,
 } from '../types/project';
 import {startingItemMode} from '../app/itemModes';
+import {downloadFile} from '../app/shellBridge';
 import {defaultCeilings} from '../data/ceilings';
 import {DEFAULT_SURROUNDINGS} from '../data/environments';
 import {newParts, pickParts} from './parts';
@@ -153,13 +154,8 @@ function create(input: CreateProjectInput): ProjectDocument {
   return document;
 }
 
-function download(name: string, body: string): void {
-  const url = URL.createObjectURL(new Blob([body], {type: 'application/json'}));
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = name;
-  link.click();
-  URL.revokeObjectURL(url);
+function download(name: string, body: string): Promise<void> {
+  return downloadFile(new Blob([body], {type: 'application/json'}), name);
 }
 
 /** Opens the file picker; resolves with the chosen file's text, or null if cancelled. */
@@ -264,7 +260,7 @@ export const browserStore: ProjectStore = {
     // lost file (optionalMedia).
     const optional = parsed.ok ? optionalMedia(parsed.document) : new Set<string>();
     const missingMedia = parsed.ok ? referencedMedia(parsed.document).filter((file) => !optional.has(file)) : [];
-    download(
+    await download(
       `${safeFileName(typeof raw.name === 'string' ? raw.name : 'project')}.blokai.json`,
       JSON.stringify({
         format: PROJECT_EXPORT_FORMAT,

@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.6.21
+
+A browser's window version and downloads go through a web shell
+(AICP.CHROME.SHELL). `ProjectList` read `window.desktop?.appVersion` itself, and
+five places made a file with a detached anchor and `click()` (the plan export,
+a render picture, the render prompts, the item list, a browser store's project
+export), so in a browser (no `window.desktop`) the version was missing and a
+download went where Chrome's own setting sent it, where the desktop app's shell
+asks (electron/shell.cjs, will-download).
+
+- `src/app/shellBridge.ts` (new, the model is `viewerBridge.ts`):
+  `setWebShell({appVersion?, saveFile?})` sets what an app reaches in a browser.
+  `appVersion()` is the desktop app's `window.desktop.appVersion` where the page
+  runs in the desktop app (none where it has none), else the web shell's.
+  `downloadFile(blob, name)` is, in a browser with a web shell that saves, its
+  `saveFile` (true: it took the file, saved or cancelled; false or a throw: it
+  could not ask, so the plain download follows); in the desktop app, and in a
+  browser without one, the plain anchor download as before (the desktop shell
+  asks where to save). The blob is released a minute later, not at the click.
+  `window.desktop` is never set or touched.
+- `ProjectList` reads `appVersion()`; `ExportModal`, `RenderBaseButtons`,
+  `RoomVisualiserModal`, `ItemListCard` and `browserStore` save through
+  `downloadFile`. Without a web shell nothing changes but the blob's release.
+- Spec: `src/app/shellBridge.test.ts` (the version: none, the web shell's, the
+  desktop app's wins, a failing answer rejects; the download: plain without a
+  web shell, the web shell asked first and in the click's turn, the plain
+  download when it declines, fails or throws, the desktop app never asks it),
+  and `browserStore.test.ts` (the export asks the web shell).
+
 ## 0.6.20
 
 A browser's publishing for viewing goes through a web bridge

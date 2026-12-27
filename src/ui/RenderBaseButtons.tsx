@@ -14,6 +14,7 @@
 
 import {useState} from 'react';
 import {Check, Copy, ImageDown, Loader2} from 'lucide-react';
+import {downloadFile} from '../app/shellBridge';
 
 interface Props {
   /** The view as a PNG data URL, at the frame the prompt describes; null when there is nothing to take. */
@@ -48,12 +49,8 @@ export function RenderBaseButtons({capture, fileName, what = '3D picture'}: Prop
     if (!picture) return;
     // As a blob, not the data URL itself: a reference sheet's is megabytes long. Decoded here, as the page may not fetch data URLs.
     const bytes = Uint8Array.from(atob(picture.slice(picture.indexOf(',') + 1)), (c) => c.charCodeAt(0));
-    const url = URL.createObjectURL(new Blob([bytes], {type: 'image/png'}));
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `${fileName}.png`;
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    // Asks where to save, as the desktop app does; the picture was captured first, so a browser's picker may find the click gone and download plainly.
+    await downloadFile(new Blob([bytes], {type: 'image/png'}), `${fileName}.png`);
   };
 
   const copy = async () => {

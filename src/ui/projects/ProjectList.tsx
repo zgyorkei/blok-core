@@ -14,6 +14,7 @@ import {AlertTriangle, Bot, Check, FilePlus2, LayoutTemplate, Loader2, Plus, Scr
 import {aiBridge} from '../../app/aiBridge';
 import {diagnosticsBridge} from '../../app/diagnosticsBridge';
 import {appIdentity} from '../../app/identity';
+import {appVersion as shellAppVersion} from '../../app/shellBridge';
 import {viewerBridge} from '../../app/viewerBridge';
 import {choosesItemMode, startingItemMode} from '../../app/itemModes';
 import type {ProjectListProps as ShellListProps} from '../App';
@@ -128,7 +129,8 @@ export const ProjectList: React.FC<ProjectListProps> = ({store, open: openDocume
   // Which build this is, so an upgrade can be told from the one before.
   const [appVersion, setAppVersion] = useState<string | null>(null);
   useEffect(() => {
-    window.desktop?.appVersion?.().then(setAppVersion).catch(() => {});
+    // The desktop shell's, or a browser app's web shell's; a failing answer leaves the version out.
+    shellAppVersion().then(setAppVersion).catch(() => {});
   }, []);
   /** What a new project is made as: domestic or industrial; the one kind an app offers, when it offers one. */
   const [newMode, setNewMode] = useState<ItemMode>(startingItemMode);

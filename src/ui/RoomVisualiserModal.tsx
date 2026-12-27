@@ -57,6 +57,7 @@ import {BlenderSceneInput} from './blender/builder';
 import {referenceSheet} from './blender/sheet';
 import {aiBridge} from '../app/aiBridge';
 import {itemsBridge} from '../app/itemsBridge';
+import {downloadFile} from '../app/shellBridge';
 
 interface RoomVisualiserModalProps {
   isOpen: boolean;
@@ -227,12 +228,7 @@ export const RoomVisualiserModal: React.FC<RoomVisualiserModalProps> = ({
 
   const downloadPrompts = () => {
     const blob = new Blob([allPrompts], {type: 'text/plain'});
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `render-prompts-${room.code}.txt`;
-    link.click();
-    URL.revokeObjectURL(url);
+    void downloadFile(blob, `render-prompts-${room.code}.txt`);
   };
 
   const saveModel = async () => {

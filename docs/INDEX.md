@@ -7,7 +7,8 @@ with the orchestrator, `aao docs find <words>`, then `aao docs get <id>#<section
 
 ## Live documents
 
-- [CHANGELOG.md](../CHANGELOG.md) (15k): A browser's publishing for viewing goes through a web bridge (AICP.CHROME.VIEWER).
+- [CHANGELOG.md](../CHANGELOG.md) (15k): A browser's window version and downloads go through a web shell (AICP.CHROME.SHELL).
+  - [0.6.21](../CHANGELOG.md#0621) 460
   - [0.6.20](../CHANGELOG.md#0620) 380
   - [0.6.19](../CHANGELOG.md#0619) 360
   - [0.6.18](../CHANGELOG.md#0618) 350

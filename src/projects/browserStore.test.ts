@@ -10,6 +10,7 @@
 // sample plan.
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
 import {browserStore} from './browserStore';
+import {setWebShell} from '../app/shellBridge';
 import {registerProjectPart} from './parts';
 import {ProjectContent} from '../types/project';
 
@@ -69,6 +70,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  setWebShell(null);
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
 });
@@ -152,5 +154,21 @@ describe('the web store', () => {
     expect(exported.project.items[0].design).toEqual({id: 'shelf-3fa9c1', version: 2});
     expect(exported.missingMedia).toEqual(['photo-shelf.jpg']);
     expect(result).toEqual({saved: true, missingMedia: 1});
+  });
+
+  it('asks the web shell where an export goes, and downloads nothing plainly when it took the file (AICP.CHROME.SHELL)', async () => {
+    const saved: Array<{name: string; text: string}> = [];
+    setWebShell({
+      saveFile: async (blob, name) => {
+        saved.push({name, text: await blob.text()});
+        return true;
+      },
+    });
+    const created = await browserStore.create({name: 'Test flat', content: withSwitches()});
+    await browserStore.exportToFile(created.id);
+
+    expect(saved.map((file) => file.name)).toEqual(['Test flat.blokai.json']);
+    expect((JSON.parse(saved[0].text) as {project: Record<string, unknown>}).project.switches).toEqual(switches);
+    expect(downloaded).toBeUndefined();
   });
 });

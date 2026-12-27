@@ -15,6 +15,7 @@ import { RoomFlooring } from '../types/flooring';
 import { Surroundings } from '../types/surroundings';
 import { Balustrade } from '../types/terrace';
 import { Download, Copy, Check, X, FileCode } from 'lucide-react';
+import { downloadFile } from '../app/shellBridge';
 
 interface ExportModalProps {
   isOpen: boolean;
@@ -178,12 +179,7 @@ GRAND TOTAL: ${formatTotals(sumPrices(items).totals) ?? 'no priced items'}${
     const blob = new Blob([currentContent], {
       type: exportFormat === 'json' ? 'application/json' : 'text/plain',
     });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = filename;
-    link.click();
-    URL.revokeObjectURL(url);
+    void downloadFile(blob, filename);
   };
 
   return (

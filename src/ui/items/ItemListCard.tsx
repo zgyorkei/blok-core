@@ -20,6 +20,7 @@ import {useEffect, useState} from 'react';
 import {Check, ChevronDown, ChevronRight, Copy, FileSpreadsheet, Link2, List, Loader2, RotateCcw, X} from 'lucide-react';
 import {itemListFile, itemListFileName} from '../../data/itemListCsv';
 import {feedBridge, usingWebFeedBridge} from '../../app/feedBridge';
+import {downloadFile} from '../../app/shellBridge';
 import {Item, WishlistFeedState} from '../../types/items';
 
 const FOLDED_KEY = 'blok-ai.items.itemListFolded';
@@ -91,12 +92,7 @@ export function ItemListCard({projectId, projectName, items}: Props) {
     setTimeout(() => setCopied(false), 1500);
   };
   const exportCsv = () => {
-    const url = URL.createObjectURL(itemListFile(items));
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = itemListFileName(projectName);
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    void downloadFile(itemListFile(items), itemListFileName(projectName));
   };
   const canShare = Boolean(bridge && projectId);
 
