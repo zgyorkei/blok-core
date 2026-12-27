@@ -6,8 +6,8 @@ A browser's publishing for viewing goes through a web bridge
 (AICP.CHROME.VIEWER). `ProjectList` (its Publish button) and `PublishDialog`
 read `window.desktop?.viewer` themselves, so in a browser (no `window.desktop`)
 the Publish button was hidden, even where a service on this computer publishes
-with the same code (BLOK.AI's Chrome app). Built on 0.6.18: 0.6.19
-(AICP.CHROME.FEED) is on its own branch, not yet on main.
+with the same code (BLOK.AI's Chrome app). Built on 0.6.19
+(AICP.CHROME.FEED), merged in (AICP.CHROME.VIEWER.MERGE1).
 
 - `src/app/viewerBridge.ts` (new, the model is `diagnosticsBridge.ts`):
   `setWebViewerBridge(bridge)` sets the bridge an app reaches in a browser, a
@@ -24,6 +24,31 @@ with the same code (BLOK.AI's Chrome app). Built on 0.6.18: 0.6.19
   closed (the desktop app, as before), until you sign out (a web bridge: the
   service keeps it).
 - Spec: `src/app/viewerBridge.test.ts` (none in a browser without one, the web
+  bridge's, the desktop app's bridge wins, none in a desktop app that has none,
+  taken away again, plain Node).
+
+## 0.6.19
+
+A browser's item list feed goes through a web bridge (AICP.CHROME.FEED).
+`ItemListCard` (the items panel's card for the project's item list) read
+`window.desktop?.feed` itself, so in a browser (no `window.desktop`) the share,
+renew and stop buttons were hidden, even where a service on this computer keeps
+the same links and serves the same feeds (BLOK.AI's Chrome app). Built on 0.6.18.
+
+- `src/app/feedBridge.ts` (new, the model is `diagnosticsBridge.ts`):
+  `setWebFeedBridge(bridge)` sets the bridge an app reaches in a browser, a
+  `FeedBridge` (state, share, renew, unshare: the same calls as
+  `window.desktop.feed`). `feedBridge()` is the desktop app's
+  `window.desktop.feed` where the page runs in the desktop app (where it has
+  none, none, as before), else the web bridge's; `usingWebFeedBridge()` says
+  which. `window.desktop` is never set or touched.
+- `ItemListCard` reads `feedBridge()`. A state that cannot be read (a web
+  bridge whose service is not there) is now shown in the card's error line,
+  where it was dropped silently; with the web bridge the card says the link
+  works "while the local service runs" instead of "while BLOK.AI is open".
+  Without any bridge nothing changes: the card offers the spreadsheet export
+  only.
+- Spec: `src/app/feedBridge.test.ts` (none in a browser without one, the web
   bridge's, the desktop app's bridge wins, none in a desktop app that has none,
   taken away again, plain Node).
 

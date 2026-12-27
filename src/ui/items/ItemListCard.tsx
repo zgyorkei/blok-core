@@ -7,7 +7,8 @@
  * The project's item list, to take elsewhere: saved as a CSV for a
  * spreadsheet (blok-core/src/data/itemListCsv.ts), or shared with BrickBudget as a
  * wishlist feed (electron/wishlistFeed.cjs): one link for this project and no
- * other, served by the desktop app on this computer, while it runs. A new
+ * other, served on this computer by the desktop app while it runs, or by an
+ * app's local service where the page is in a browser (src/app/feedBridge.ts). A new
  * link stops the old one answering; so does stopping the share. The link is
  * shown only here, as it opens the list to whoever has it.
  *
@@ -18,6 +19,7 @@
 import {useEffect, useState} from 'react';
 import {Check, ChevronDown, ChevronRight, Copy, FileSpreadsheet, Link2, List, Loader2, RotateCcw, X} from 'lucide-react';
 import {itemListFile, itemListFileName} from '../../data/itemListCsv';
+import {feedBridge, usingWebFeedBridge} from '../../app/feedBridge';
 import {Item, WishlistFeedState} from '../../types/items';
 
 const FOLDED_KEY = 'blok-ai.items.itemListFolded';
@@ -39,7 +41,7 @@ interface Props {
 }
 
 export function ItemListCard({projectId, projectName, items}: Props) {
-  const bridge = typeof window !== 'undefined' ? window.desktop?.feed : undefined;
+  const bridge = feedBridge();
   const [state, setState] = useState<WishlistFeedState | null>(null);
   const [busy, setBusy] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -49,7 +51,11 @@ export function ItemListCard({projectId, projectName, items}: Props) {
   useEffect(() => {
     if (!bridge || !projectId) return;
     let live = true;
-    bridge.state(projectId).then((next) => live && setState(next)).catch(() => {});
+    // Where the state cannot be read (a web bridge whose service is not there) the card says why, as a failed share does.
+    bridge
+      .state(projectId)
+      .then((next) => live && setState(next))
+      .catch((reason: unknown) => live && setError(reason instanceof Error ? reason.message : String(reason)));
     return () => {
       live = false;
     };
@@ -159,7 +165,7 @@ export function ItemListCard({projectId, projectName, items}: Props) {
               )}
               <p className="text-[10px] text-slate-500 leading-snug">
                 {state?.shared
-                  ? 'Paste the link into BrickBudget. It lists this project’s items, one per product with their number, and nothing of any other project. It works on this computer while BLOK.AI is open. Treat it as a password: whoever has it sees the list.'
+                  ? `Paste the link into BrickBudget. It lists this project’s items, one per product with their number, and nothing of any other project. It works on this computer ${usingWebFeedBridge() ? 'while the local service runs' : 'while BLOK.AI is open'}. Treat it as a password: whoever has it sees the list.`
                   : 'Lists this project’s items for BrickBudget’s wishlist, with their prices, pictures and shop links, at a link of its own on this computer.'}
               </p>
               {state?.shared && !state.running && <p className="text-[10px] text-amber-300">The feed is not being served{state.error ? `: ${state.error}` : '.'}</p>}
