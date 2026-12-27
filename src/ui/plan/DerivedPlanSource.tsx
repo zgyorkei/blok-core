@@ -16,6 +16,7 @@ import {isSamplePlan} from '../../data/startingPlan';
 import {PlanStage} from '../../types/floorplan';
 import {PageRole, PlanDocumentRef} from '../../types/planDocuments';
 import {itemsBridge} from '../../app/itemsBridge';
+import {planDocumentOpener} from '../../app/planDocumentsBridge';
 
 const m2 = (value: number | undefined) => (value === undefined ? '—' : `${value.toFixed(2).replace('.', ',')} m²`);
 
@@ -159,7 +160,7 @@ const ROLE_NAMES: Record<PageRole, string> = {
 /** The plan documents kept with the project, each to open in the system's PDF viewer. */
 const PlanDocuments: React.FC<{projectId: string; documents: PlanDocumentRef[]}> = ({projectId, documents}) => {
   const [failure, setFailure] = useState<string | null>(null);
-  const openDocument = window.desktop?.projects?.openDocument;
+  const openDocument = planDocumentOpener();
   return (
     <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2" data-testid="plan-documents-kept">
       <div className="flex items-center gap-2 text-sm font-bold text-white">

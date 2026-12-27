@@ -53,6 +53,7 @@ import {
 } from '../../../types/planDocuments';
 import {PageCanvas} from './PageCanvas';
 import {emptyMarks, FIXTURE_NAMES, MarkForm, MarksList, MarksOverlay, Selection, Tool, useMarking} from './marks';
+import {planDocumentsBridge, planPictureUrl} from '../../../app/planDocumentsBridge';
 
 interface Props {
   documentId: string;
@@ -141,7 +142,7 @@ function groupLabel(g: LineGroup): string {
 }
 
 export const PreparePage: React.FC<Props> = ({documentId, documentName, page, prepared, earlier, onDone, onCancel}) => {
-  const bridge = window.desktop?.planDocuments;
+  const bridge = planDocumentsBridge();
   const isVector = prepared.kind === 'vector';
   const vector = isVector ? (prepared) : null;
   const scan = !isVector ? (prepared) : null;
@@ -278,8 +279,8 @@ export const PreparePage: React.FC<Props> = ({documentId, documentName, page, pr
     setHasWalls(true);
   };
   useEffect(() => {
-    if (scan && scanChoices?.walls === 'walls-edited.png') void loadMask(`app://local/plan-jobs/${prepared.prepId}/walls-edited.png?v=${Date.now()}`);
-    else if (scan && scanChoices) void loadMask(`app://local/plan-jobs/${prepared.prepId}/walls.png?v=${Date.now()}`);
+    if (scan && scanChoices?.walls === 'walls-edited.png') void loadMask(`${planPictureUrl(prepared.prepId, 'walls-edited.png')}?v=${Date.now()}`);
+    else if (scan && scanChoices) void loadMask(`${planPictureUrl(prepared.prepId, 'walls.png')}?v=${Date.now()}`);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

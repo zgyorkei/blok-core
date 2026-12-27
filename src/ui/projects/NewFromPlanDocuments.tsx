@@ -37,6 +37,7 @@ import {ItemModeSwitch} from './ItemModeSwitch';
 import {ItemMode, ReportRequest} from '../../types/items';
 import {ReportDialog} from '../diagnostics/ReportDialog';
 import {diagnosticsBridge} from '../../app/diagnosticsBridge';
+import {planDocumentsBridge} from '../../app/planDocumentsBridge';
 
 interface Props {
   onClose: () => void;
@@ -73,7 +74,7 @@ interface Step {
 }
 
 export const NewFromPlanDocuments: React.FC<Props> = ({onClose, onCreated}) => {
-  const bridge = window.desktop?.planDocuments;
+  const bridge = planDocumentsBridge();
   const [documents, setDocuments] = useState<PickedDocument[]>([]);
   const [roles, setRoles] = useState<PageRoles>({});
   const [flat, setFlat] = useState<string | null>(null);

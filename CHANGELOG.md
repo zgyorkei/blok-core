@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.6.23
+
+A browser's new project from plan documents goes through a web bridge
+(AICP.CHROME.PLAN-DOCS). `NewFromPlanDocuments`, `PreparePage` and
+`ProjectList` read `window.desktop?.planDocuments` themselves, `PreparePage`
+loaded the walls from app://local/plan-jobs/, and `DerivedPlanSource` read
+`window.desktop.projects.openDocument`, so in a browser (no `window.desktop`)
+the card said "Desktop app only" and a kept plan PDF had no Open button.
+
+- `src/app/planDocumentsBridge.ts` (new, the model is `mcpBridge.ts`):
+  `setWebPlanDocumentsBridge(bridge)` sets what an app reaches in a browser:
+  the desktop's eleven calls (`pick`, `prepare`, `findWalls`, `readers`,
+  `read`, `trial`, `dropPrepared`, `derive`, `cancel`, `commit`,
+  `onProgress`), `picture(id, file)` (where the service serves a prepared
+  page's or a derivation's picture) and an optional `openDocument(projectId,
+  file)`. `planDocumentsBridge()` is the desktop app's
+  `window.desktop.planDocuments` where the page runs in the desktop app (none
+  where it has none), else the web bridge; `usingWebPlanDocumentsBridge()` says
+  which. `planPictureUrl(id, file)` is app://local/plan-jobs/<id>/<file> in the
+  desktop app, the web bridge's address in a browser. `planDocumentOpener()` is
+  the desktop app's `projects.openDocument` (none where it has none), else the
+  web bridge's. `window.desktop` is never set or touched.
+- The four files read these. The desktop app is unchanged: the same bridge,
+  the same addresses.
+- Spec: `src/app/planDocumentsBridge.test.ts` (none, the web bridge, the
+  desktop app's wins, none in a desktop app without one, the picture address
+  and the opener each way, and that the four files read no other place).
+
 ## 0.6.22
 
 A browser's assistant connection goes through a web bridge (AICP.CHROME.MCP).

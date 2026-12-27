@@ -31,6 +31,7 @@ import {ItemModeSwitch, itemModeLabel} from './ItemModeSwitch';
 import {ItemMode, ReportRequest} from '../../types/items';
 import {ReportDialog} from '../diagnostics/ReportDialog';
 import {PublishDialog} from './PublishDialog';
+import {planDocumentsBridge} from '../../app/planDocumentsBridge';
 
 /** The shell's list props, and the kind (blok-core/projects/kinds) the store's own projects open as. */
 export type ProjectListProps = ShellListProps & {kind: string};
@@ -125,7 +126,7 @@ export const ProjectList: React.FC<ProjectListProps> = ({store, open: openDocume
 
   const projectCount = entries?.length ?? 0;
   const deleteGoesToTrash = store.kind === 'desktop';
-  const canDerive = store.kind === 'desktop' && Boolean(window.desktop?.planDocuments);
+  const canDerive = store.kind === 'desktop' && Boolean(planDocumentsBridge());
   const [deriving, setDeriving] = useState(false);
   // Which build this is, so an upgrade can be told from the one before.
   const [appVersion, setAppVersion] = useState<string | null>(null);
