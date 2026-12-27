@@ -14,6 +14,7 @@ import React, {useCallback, useEffect, useState} from 'react';
 import {AlertTriangle, Check, Copy, ExternalLink, FileKey2, FolderOpen, Globe, Loader2, LogIn, LogOut, RefreshCw, X} from 'lucide-react';
 import type {PublishedProject, ViewerPublishStatus} from '../../types/items';
 import {appIdentity} from '../../app/identity';
+import {usingWebViewerBridge, viewerBridge} from '../../app/viewerBridge';
 
 interface Props {
   projectId: string;
@@ -42,7 +43,9 @@ const button =
 const plain = `${button} bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100`;
 
 export const PublishDialog: React.FC<Props> = ({projectId, projectName, onClose}) => {
-  const bridge = window.desktop?.viewer;
+  const bridge = viewerBridge();
+  // A local service keeps its sign-in until it is signed out; the desktop app keeps it until it is closed.
+  const lasts = usingWebViewerBridge() ? 'until you sign out' : 'until the app is closed';
   const [status, setStatus] = useState<ViewerPublishStatus | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -127,7 +130,7 @@ export const PublishDialog: React.FC<Props> = ({projectId, projectName, onClose}
                 <>
                   <p className="leading-relaxed text-slate-400">
                     First the desktop client’s file from your Google Cloud project (Clients, “Desktop app”, Download JSON). The app keeps only where the file lies and reads it
-                    when it signs in; the sign-in lasts until the app is closed.
+                    when it signs in; the sign-in lasts {lasts}.
                   </p>
                   <button onClick={() => void act('client', () => bridge!.chooseClient())} disabled={busy !== null} className={plain} data-testid="publish-choose-client">
                     {busy === 'client' ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <FileKey2 className="w-3.5 h-3.5" />}

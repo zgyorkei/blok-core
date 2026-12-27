@@ -14,6 +14,7 @@ import {AlertTriangle, Bot, Check, FilePlus2, LayoutTemplate, Loader2, Plus, Scr
 import {aiBridge} from '../../app/aiBridge';
 import {diagnosticsBridge} from '../../app/diagnosticsBridge';
 import {appIdentity} from '../../app/identity';
+import {viewerBridge} from '../../app/viewerBridge';
 import {choosesItemMode, startingItemMode} from '../../app/itemModes';
 import type {ProjectListProps as ShellListProps} from '../App';
 import {ProjectListContext, ProjectListSection, useProjectListSections} from '../workspace/extensions';
@@ -53,8 +54,8 @@ export const ProjectList: React.FC<ProjectListProps> = ({store, open: openDocume
   const [reporting, setReporting] = useState<ReportRequest | null>(null);
   const diagnostics = diagnosticsBridge();
   const canReport = Boolean(diagnostics);
-  // Publishing for viewing, through Google Drive; the desktop app's only.
-  const viewer = window.desktop?.viewer;
+  // Publishing for viewing, through Google Drive; the desktop app's, and the browser app's where its local service publishes.
+  const viewer = viewerBridge();
   const [publishing, setPublishing] = useState<{id: string; name: string} | null>(null);
   const [publishedIds, setPublishedIds] = useState<Set<string>>(new Set());
   const [error, setError] = useState<string | null>(null);

@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.6.20
+
+A browser's publishing for viewing goes through a web bridge
+(AICP.CHROME.VIEWER). `ProjectList` (its Publish button) and `PublishDialog`
+read `window.desktop?.viewer` themselves, so in a browser (no `window.desktop`)
+the Publish button was hidden, even where a service on this computer publishes
+with the same code (BLOK.AI's Chrome app). Built on 0.6.18: 0.6.19
+(AICP.CHROME.FEED) is on its own branch, not yet on main.
+
+- `src/app/viewerBridge.ts` (new, the model is `diagnosticsBridge.ts`):
+  `setWebViewerBridge(bridge)` sets the bridge an app reaches in a browser, a
+  `ViewerBridge` (status, chooseClient, signIn, signOut, publish, publishNow,
+  unpublish, openLink: the same calls as `window.desktop.viewer`).
+  `viewerBridge()` is the desktop app's `window.desktop.viewer` where the page
+  runs in the desktop app (where it has none, none, as before), else the web
+  bridge's; `usingWebViewerBridge()` says which. `window.desktop` is never set
+  or touched.
+- `ProjectList` (the Publish button, still only for a store of files, kind
+  `desktop`) and `PublishDialog` read `viewerBridge()`. Without any bridge
+  nothing changes: the button is hidden.
+- `PublishDialog` says how long a sign-in lasts by the bridge: until the app is
+  closed (the desktop app, as before), until you sign out (a web bridge: the
+  service keeps it).
+- Spec: `src/app/viewerBridge.test.ts` (none in a browser without one, the web
+  bridge's, the desktop app's bridge wins, none in a desktop app that has none,
+  taken away again, plain Node).
+
 ## 0.6.18
 
 A browser's problem reports and log go through a web bridge
