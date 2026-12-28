@@ -1,5 +1,49 @@
 # Changelog
 
+## 0.6.23
+
+Another program sets an open project's fields through the window
+(BLOK.CORE.RELAY-APPLY). The assistants' bridge changed an item
+(`project.change`) and saved (`project.flush`), but had no way to set the
+fields an app's part keeps whole (in BLOK.AI the phone's `lamps`, `doors` and
+`kitchen` choice, through the relay), so a program that changed them in the
+file was written over by the open window's autosave.
+
+- The bridge's `project.apply` (`electron/mcp/apply.cjs`, new, shared by the
+  desktop app and a service that hands a browser page the same requests):
+  input `{projectId, fields}`, each field by its name in the project's file
+  with its whole value; answer `{via: 'window', fields}`, the names the window
+  took, once it has saved them. A project open in no window fails with
+  `The project <id> is not open in a window: nothing was changed.` and the
+  code `not-open`, so the caller writes the file itself. Fields missing or not
+  an object fail too, and the window's own refusal comes back as its sentence.
+  The file exports `applyInWindow`, `applyRequest`, `notOpen` and `NOT_OPEN`.
+- `electron/mcp/bridge.cjs`: an error thrown with a string `code` is answered
+  with it, and the caller's `Error` carries it. `hello`, `project.change` and
+  `project.flush` are unchanged.
+- `electron/modules/mcp.cjs`: `project.apply` on the pipe, handed to the window
+  that has the project open over `mcp:apply`, answered over `mcp:applied`
+  (15 seconds' wait); the page's `window.desktop.mcp.onApply` and `applied`.
+- `src/types/bridge.ts`: `onApply` and `applied`, optional (a bridge made
+  before 0.6.23 has neither, and its window takes no fields), and the types
+  `McpApplyRequest` and `McpApplyAnswer`. A web bridge (`app/mcpBridge`)
+  offers the same two calls.
+- `src/ui/workspace/extensions.ts`: a stage's `take(fields)` sets its state to
+  its own fields as the file keeps them, or throws a sentence. `stageTakes`
+  routes each field to the stage whose `content` has it and refuses the whole
+  request for a field no stage keeps or takes (the items included: they go
+  through `project.change`); `applyStageFields` takes, waits for the render to
+  commit, then saves, and names what it took. `Workspace` listens through
+  `mcpBridge().onApply`.
+- A field is taken whole, not merged: a caller that builds it from the file
+  overwrites a change the user made in the window to that field in between
+  (README, the bridge's requests).
+- Specs: `src/ui/workspace/applyFields.test.ts` (routing, refusals, take then
+  commit then save, a part's refusal, a failed save) and
+  `test/electron/mcpApply.test.ts` (the channels, the window's answer,
+  `not-open`, bad requests, the window's refusal, the other requests as they
+  were). The page side has not been tried in a live window.
+
 ## 0.6.22
 
 A browser's assistant connection goes through a web bridge (AICP.CHROME.MCP).

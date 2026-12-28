@@ -387,6 +387,11 @@ a stage cannot take) or does not answer in 15 seconds. The page takes it as
 (`app/mcpBridge`) offers the same two calls for a service that hands a browser
 page these requests.
 
+Each field is taken whole: the window's value is replaced, not merged. A caller
+that builds a field from the file (flush, read, change, apply) overwrites a
+change the user made in the window to that same field between its read and its
+apply, so it keeps that gap short and applies only the fields it changed.
+
 **The AI routes and the own keys** (`ai/appAi.cjs`, `ai/keys.cjs`): an AI
 call goes to Claude Code's sign-in first (through Claude Code itself, while
 Settings has it on), then to the own keys in the order Settings lists them,
