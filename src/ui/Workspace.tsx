@@ -9,7 +9,7 @@
  * saves its changes back as they happen.
  */
 
-import React, { ReactNode, useEffect, useMemo, useRef, useState } from 'react';
+import React, { ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { APARTMENT_DATA } from '../data/floorplanData';
 import { Point2D, RoomData } from '../types/floorplan';
 import { FloorPlanSVG, MAX_PLAN_ZOOM, MIN_PLAN_ZOOM } from './plan/FloorPlanSVG';
@@ -48,6 +48,7 @@ import { aiBridge } from '../app/aiBridge';
 import { appIdentity } from '../app/identity';
 import { mcpBridge } from '../app/mcpBridge';
 import {
+  applyStageFields,
   useWorkspaceScene,
   WorkspaceContext,
   workspaceDialogs,
@@ -233,6 +234,25 @@ export function Workspace({ project, store, onExit }: WorkspaceProps) {
         };
   const autosave = useAutosave(store, project.id, content);
 
+  // Fields another program sets in this project (the bridge's project.apply: a phone's lamps, doors and kitchen choice,
+  // through the relay) go to the app parts that keep them, as the stages ran last. Saved once the render that shows them
+  // is committed: the effect below runs after the autosave's own (declared above it), so the saver has the new content.
+  const stageRunsNow = useRef(stageRuns);
+  stageRunsNow.current = stageRuns;
+  const [appliedTick, setAppliedTick] = useState(0);
+  const afterApplied = useRef<Array<() => void>>([]);
+  useEffect(() => {
+    for (const settle of afterApplied.current.splice(0)) settle();
+  }, [appliedTick]);
+  const committed = useCallback(
+    () =>
+      new Promise<void>((resolve) => {
+        afterApplied.current.push(resolve);
+        setAppliedTick((tick) => tick + 1);
+      }),
+    []
+  );
+
   // An assistant's changes to this project's items (the MCP server, through the app): applied here, so they are
   // shown and saved with the rest, rather than written under the window's feet. The desktop app's own bridge, or in a
   // browser the web one an app set (mcpBridge).
@@ -260,12 +280,21 @@ export function Workspace({ project, store, onExit }: WorkspaceProps) {
         );
       }, 30);
     });
+    // Another program's fields (project.apply): taken by the parts that keep them, saved, then answered. A bridge made
+    // before blok-core 0.6.23 has no onApply, and the window takes none.
+    const stopApply = mcp.onApply?.((request) => {
+      if (request.projectId !== project.id) return;
+      void applyStageFields(stageRunsNow.current, request.fields, { committed, save: autosave.flush }).then((answer) =>
+        mcp.applied?.(request.requestId, answer)
+      );
+    });
     return () => {
       stop();
       stopFlush();
+      stopApply?.();
       mcp.workspace(null);
     };
-  }, [project.id, applyChange, autosave]);
+  }, [project.id, applyChange, autosave, committed]);
 
   useEffect(() => {
     document.title = `${project.name} · ${appIdentity().name}`;

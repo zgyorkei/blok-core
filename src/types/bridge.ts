@@ -48,6 +48,17 @@ import type {
   WishlistFeedState,
 } from './items';
 
+/** Some of the open project's fields another program sets (the bridge's `project.apply`), for the window to take. */
+export interface McpApplyRequest {
+  requestId: string;
+  projectId: string;
+  /** Each field by its name in the project's file, with its whole value as the file keeps it (`{lamps, doors, kitchen}` in BLOK.AI). */
+  fields: Record<string, unknown>;
+}
+
+/** The window's answer to an apply: the fields it took and saved, or why it took none (or, past the first part, why it stopped). */
+export type McpApplyAnswer = {ok: true; fields: string[]} | {ok: false; error: string};
+
 export interface DesktopBridge {
   isElectron: boolean;
   platform: string;
@@ -269,6 +280,14 @@ export interface DesktopBridge {
     /** A tool is about to read the project's file: save what waits first, then say so with `flushed`. */
     onFlush: (listener: (request: {requestId: string; projectId: string}) => void) => () => void;
     flushed: (requestId: string, answer: {ok: true} | {ok: false; error: string}) => void;
+    /**
+     * Another program sets some of the open project's fields that an app's part keeps (the bridge's `project.apply`: the
+     * phone's lamps, doors and kitchen choice through the relay), each as the project's file keeps it: the window hands them
+     * to its parts, saves, then says so with `applied`. Absent from a bridge made before blok-core 0.6.23, which takes none.
+     */
+    onApply?: (listener: (request: McpApplyRequest) => void) => () => void;
+    /** The window's answer to `onApply`, once it has saved: the fields it took, or why it took none. */
+    applied?: (requestId: string, answer: McpApplyAnswer) => void;
   };
 }
 

@@ -264,6 +264,14 @@ first. Register them before the first render: the workspace calls the
 stages' hooks in that order on each render. `useProjectList` adds a tile,
 cards, an overlay or a dialog to the project list (`ui/projects/ProjectList`).
 
+A stage whose `content` fields another program may set while the project is
+open (a phone's lamps, through the relay) also returns `take(fields)`: given
+only its own fields, each as the project's file keeps it, it sets its state to
+them at once, or throws a sentence on a value it cannot take. The window takes
+them through the bridge's `project.apply` (below): each field goes to the stage
+whose `content` has it, a request with a field no stage keeps or takes is
+refused whole, and the window saves before it answers.
+
 `useBlender` (`ui/blender/useBlender`) renders a still of a scene the app
 builds: register the builder with `registerBlenderScene`
 (`ui/blender/builder`); an app with its own parts in the scene adds them to
@@ -356,6 +364,28 @@ server needs when its file is loaded.
 
 `mcp/stdio.cjs` `launch({root, name})` is what an assistant starts: the app's
 own `electron/mcp/stdio.cjs` is one line that calls it.
+
+While the app is open, the MCP server and other programs of this user reach it
+through the assistants' bridge (`mcp/bridge.cjs`: `reach(dataFolder).request(op,
+payload)`), and a project open in a window is changed by that window, so its
+autosave never writes over the change:
+
+| Request | Input | Answer |
+| --- | --- | --- |
+| `hello` | none | `{version, open}`: the projects open in a window |
+| `project.change` | `{projectId, change}`: an item's add, update or removal (`mcp/changes`) | `{item, via}`, through the window or the file |
+| `project.flush` | `{projectIds?}` | `{flushed}`, once those windows (all, without ids) have saved |
+| `project.apply` | `{projectId, fields}`: fields an app's stage keeps, each whole, by its name in the file | `{via: 'window', fields}`, once the window has taken and saved them |
+
+`project.apply` (`mcp/apply.cjs`) is only for a project open in a window: for
+one open in none it fails with the code `not-open` (the caller's error has
+`code`) and changes nothing, so the caller writes the file itself. It also
+fails on fields missing or not an object, and with the window's own sentence
+when the window refuses them (a field no stage keeps or takes, an item, a value
+a stage cannot take) or does not answer in 15 seconds. The page takes it as
+`window.desktop.mcp.onApply` and answers with `applied`; a web bridge
+(`app/mcpBridge`) offers the same two calls for a service that hands a browser
+page these requests.
 
 **The AI routes and the own keys** (`ai/appAi.cjs`, `ai/keys.cjs`): an AI
 call goes to Claude Code's sign-in first (through Claude Code itself, while
