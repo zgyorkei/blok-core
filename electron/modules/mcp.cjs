@@ -9,9 +9,13 @@
 // the window that has it open, so it is shown and saved there; else to the
 // project's file. Each window says which project it has open. The project
 // rules come from the app's built dist/mcp-core.cjs (blok-core/mcp, bundled).
+// Another program's fields of an open project that an app's part keeps (the
+// relay's lamps, doors and kitchen choice) go to that window too, through
+// project.apply (mcp/apply.cjs); a project open in no window is refused.
 
 const path = require('node:path');
 const {invoke, send, listen} = require('../bridgeSpec.cjs');
+const {applyInWindow} = require('../mcp/apply.cjs');
 
 let assistantBridge = null;
 /** Starts the assistant bridge, once the module is set up. */
@@ -33,6 +37,10 @@ module.exports = {
       onFlush: listen('mcp:flush'),
       /** The window's answer to a flush. */
       flushed: send('mcp:flushed'),
+      /** Another program's fields of the open project (project.apply), for its parts to take and the window to save. Returns the way to stop listening. */
+      onApply: listen('mcp:apply'),
+      /** The window's answer to an apply, once saved. */
+      applied: send('mcp:applied'),
     },
   },
   setup(ctx) {
@@ -55,6 +63,9 @@ module.exports = {
       mcpReplies.get(requestId)?.(answer);
     });
     ctx.on('mcp:flushed', (_event, requestId, answer) => {
+      mcpReplies.get(requestId)?.(answer);
+    });
+    ctx.on('mcp:applied', (_event, requestId, answer) => {
       mcpReplies.get(requestId)?.(answer);
     });
     const mcpCore = () => require(path.join(ctx.distDir, 'mcp-core.cjs'));
@@ -105,6 +116,15 @@ module.exports = {
       projects().update(id, {items});
       return {item: item ? core.itemView(item) : null, via: 'file'};
     };
+    // Another program's fields of a project open in a window (the relay's lamps, doors and kitchen choice): that window
+    // takes them and saves them before it answers. A project open in none is an error (code 'not-open'): nothing here
+    // writes its file, the caller does (mcp/apply.cjs).
+    const applyFromProgram = (request) =>
+      applyInWindow(
+        request,
+        (id) => BrowserWindow.getAllWindows().find((win) => !win.isDestroyed() && openProjects.get(win.webContents.id) === id),
+        (window, message) => askWindow(window, 'mcp:apply', message, 'The window did not take the fields in time.'),
+      );
     // How an assistant starts this copy of the app as its MCP server: its own executable, run as Node on the launcher.
     ctx.handle('mcp:setup', (event) => {
       assertTrusted(event);
@@ -119,6 +139,7 @@ module.exports = {
           if (op === 'hello') return {version: app.getVersion(), open: [...new Set(openProjects.values())]};
           if (op === 'project.change') return changeFromAssistant(request);
           if (op === 'project.flush') return flushForAssistant(request);
+          if (op === 'project.apply') return applyFromProgram(request);
           throw new Error(`The app does not do ${op}.`);
         },
         (line) => console.log(line),

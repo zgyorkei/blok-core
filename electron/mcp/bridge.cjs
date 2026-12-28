@@ -14,7 +14,11 @@
  * file it asks the app to have the window write it (`project.flush`). With the
  * app closed, there is nothing to reach, and the server changes the file itself.
  *
- * One request a line, JSON both ways: {id, token, op, ...} and {id, ok, result | error}.
+ * One request a line, JSON both ways: {id, token, op, ...} and {id, ok, result | error}. An error thrown with a
+ * string `code` (project.apply's 'not-open', mcp/apply.cjs) is answered with it, and the caller's error carries it.
+ *
+ * The app's requests: hello, project.change (an item's add, update or removal), project.flush (save now) and
+ * project.apply (fields an app's part keeps, taken and saved by the window that has the project open).
  */
 
 'use strict';
@@ -57,7 +61,8 @@ function listen(dir, onRequest, log = () => {}) {
         const result = await onRequest(String(request.op), request);
         socket.write(`${JSON.stringify({id: request.id, ok: true, result: result ?? null})}\n`);
       } catch (error) {
-        socket.write(`${JSON.stringify({id: request.id, ok: false, error: error instanceof Error ? error.message : String(error)})}\n`);
+        const code = typeof error?.code === 'string' ? {code: error.code} : {};
+        socket.write(`${JSON.stringify({id: request.id, ok: false, error: error instanceof Error ? error.message : String(error), ...code})}\n`);
       }
     });
     socket.on('error', () => {});
@@ -125,7 +130,7 @@ function reach(dir) {
             return reject(new Error('The app answered something unreadable.'));
           }
           if (answer.ok) resolve(answer.result);
-          else reject(new Error(answer.error));
+          else reject(Object.assign(new Error(answer.error), typeof answer.code === 'string' ? {code: answer.code} : {}));
         });
         socket.on('connect', () => socket.write(`${JSON.stringify({...payload, id, token: kept.token, op})}\n`));
       });

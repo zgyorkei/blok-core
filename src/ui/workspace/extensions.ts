@@ -23,6 +23,7 @@ import type {ScenePart} from '../../three/sceneParts';
 import type {CeilingHeights} from '../../types/ceilings';
 import type {Appliance, FloorPlanModel} from '../../types/floorplan';
 import type {Item, ItemMode, ReportRequest} from '../../types/items';
+import type {McpApplyAnswer} from '../../types/bridge';
 import type {ProjectDocument} from '../../types/project';
 import type {Surroundings} from '../../types/surroundings';
 import type {Balustrade} from '../../types/terrace';
@@ -50,6 +51,13 @@ export interface WorkspaceStageResult<V = unknown> {
   plan?: FloorPlanModel;
   /** Its fields of the project's content, saved with the rest. */
   content?: Record<string, unknown>;
+  /**
+   * Takes some of its `content` fields as another program set them (a phone's lamps, through the relay and the bridge's
+   * `project.apply`): given only its own fields, each as the project's file keeps it, it sets its state to them at once (a
+   * state setter, not later), so they are shown and saved with the rest. It throws, with a sentence for that program, on a
+   * value it cannot take. A stage without it takes none: such a request is refused whole.
+   */
+  take?: (fields: Record<string, unknown>) => void;
   /** Where the building is, for the sun; the first stage's that gives one. */
   place?: PlaceState;
 }
@@ -256,6 +264,82 @@ const every = <T>(pick: (extension: WorkspaceExtension) => readonly T[] | undefi
 /** The stages, of one phase or all, each with its extension's id. */
 export function workspaceStages(phase?: WorkspaceStage['phase']): Array<WorkspaceStage & {id: string}> {
   return workspaceExtensions().flatMap(({id, stage}) => (stage && (!phase || stage.phase === phase) ? [{...stage, id}] : []));
+}
+
+/** One stage's share of the fields another program sets: its `take`, and only its own fields. */
+export interface StageTake {
+  id: string;
+  take: (fields: Record<string, unknown>) => void;
+  fields: Record<string, unknown>;
+}
+
+/**
+ * Hands each field another program sets (the bridge's `project.apply`) to the stage whose `content` has it, as the stages
+ * ran this render. Nothing is taken unless every field is: the fields must be a plain object of one field or more, each
+ * kept by a stage that gives `take`; else it throws, naming the field. An item's change is not a field here: it goes
+ * through `project.change`, which keeps the item rules.
+ */
+export function stageTakes(runs: ReadonlyArray<{id: string; result: WorkspaceStageResult}>, fields: unknown): StageTake[] {
+  if (!fields || typeof fields !== 'object' || Array.isArray(fields)) throw new Error('The fields to set must be an object of field names and values.');
+  const names = Object.keys(fields);
+  if (!names.length) throw new Error('No field to set was given.');
+  const byStage = new Map<string, StageTake>();
+  for (const name of names) {
+    const value = (fields as Record<string, unknown>)[name];
+    if (value === undefined) throw new Error(`The field ${name} has no value.`);
+    const run = runs.find(({result}) => result.content && Object.prototype.hasOwnProperty.call(result.content, name));
+    if (!run) {
+      if (name === 'items') throw new Error('The items are not set as a field: change an item through project.change.');
+      throw new Error(`This window keeps no field ${name}.`);
+    }
+    const {take} = run.result;
+    if (!take) throw new Error(`This window's ${run.id} part does not take its field ${name} from another program.`);
+    const share = byStage.get(run.id) ?? {id: run.id, take, fields: {}};
+    share.fields[name] = value;
+    byStage.set(run.id, share);
+  }
+  return [...byStage.values()];
+}
+
+const messageOf = (error: unknown): string => (error instanceof Error ? error.message : String(error));
+
+/**
+ * Another program's fields applied in the open window, as the workspace does for the bridge's `project.apply`: handed to
+ * the stages (`stageTakes`: refused whole when one is not kept or not taken), then, once the render that shows them is
+ * committed (`committed`, so the autosave has the new content), saved (`save`, the autosave's flush). The answer names the
+ * fields taken and saved. Where a part's `take` throws, the parts before it keep what they took, which is saved, and the
+ * error names those fields.
+ */
+export async function applyStageFields(
+  runs: ReadonlyArray<{id: string; result: WorkspaceStageResult}>,
+  fields: unknown,
+  o: {committed: () => Promise<void>; save: () => Promise<void>},
+): Promise<McpApplyAnswer> {
+  let shares: StageTake[];
+  try {
+    shares = stageTakes(runs, fields);
+  } catch (error) {
+    return {ok: false, error: messageOf(error)};
+  }
+  const taken: string[] = [];
+  let refused: string | null = null;
+  for (const share of shares) {
+    try {
+      share.take(share.fields);
+    } catch (error) {
+      refused = messageOf(error);
+      break;
+    }
+    taken.push(...Object.keys(share.fields));
+  }
+  if (!taken.length) return {ok: false, error: refused ?? 'No field was taken.'};
+  try {
+    await o.committed();
+    await o.save();
+  } catch (error) {
+    return {ok: false, error: `The window took ${taken.join(', ')} but could not save the project: ${messageOf(error)}`};
+  }
+  return refused === null ? {ok: true, fields: taken} : {ok: false, error: `${refused} (taken and saved before it: ${taken.join(', ')})`};
 }
 
 export const workspaceTabs = (): WorkspaceTab[] => every((extension) => extension.tabs);

@@ -7,8 +7,9 @@ with the orchestrator, `aao docs find <words>`, then `aao docs get <id>#<section
 
 ## Live documents
 
-- [CHANGELOG.md](../CHANGELOG.md) (16k): A browser's new project from plan documents goes through a web bridge (AICP.CHROME.PLAN-DOCS).
-  - [0.6.23](../CHANGELOG.md#0623) 430
+- [CHANGELOG.md](../CHANGELOG.md) (17k): A browser's new project from plan documents goes through a web bridge (AICP.CHROME.PLAN-DOCS).
+  - [0.6.24](../CHANGELOG.md#0624) 430
+  - [0.6.23](../CHANGELOG.md#0623) 700
   - [0.6.22](../CHANGELOG.md#0622) 340
   - [0.6.21](../CHANGELOG.md#0621) 460
   - [0.6.20](../CHANGELOG.md#0620) 380
@@ -43,9 +44,9 @@ with the orchestrator, `aao docs find <words>`, then `aao docs get <id>#<section
   - [0.2.1](../CHANGELOG.md#021) 120
   - [0.2.0](../CHANGELOG.md#020) 370
   - [0.1.0](../CHANGELOG.md#010) 200
-- [README.md](../README.md) (5.5k): The shared plan model of BLOK.AI, a building planner:
-  - [Using it](../README.md#using-it) 3.3k
-  - [The desktop app's main process](../README.md#the-desktop-apps-main-process) 1.2k
+- [README.md](../README.md) (6.1k): The shared plan model of BLOK.AI, a building planner:
+  - [Using it](../README.md#using-it) 3.4k
+  - [The desktop app's main process](../README.md#the-desktop-apps-main-process) 1.6k
   - [The floor plan tool and the model tool](../README.md#the-floor-plan-tool-and-the-model-tool) 210
   - [The build scripts](../README.md#the-build-scripts) 340
   - [The sample plan](../README.md#the-sample-plan) 70
