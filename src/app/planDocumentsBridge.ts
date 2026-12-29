@@ -75,10 +75,14 @@ export function planPictureUrl(id: string, file: string): string {
 /**
  * How a plan document kept with a project opens: the desktop app's `window.desktop.projects.openDocument` in the desktop app
  * (none where it has none); in a browser, the project store's an app gave (setProjectsBridge, setProjectStore in
- * projects/index.ts: its bridge's openDocument), else the web bridge's; undefined without any.
+ * projects/index.ts: its bridge's openDocument), else the web bridge's; undefined without any. The store's is called on the
+ * store, as `projectStore.openDocument` does (projects/index.ts): a store whose openDocument is a method that reads `this`
+ * still finds its own, though the page calls the result bare.
  */
 export function planDocumentOpener(): PlanDocumentOpener | undefined {
   const app = desktop();
   if (app) return app.openDocument;
-  return currentProjectStore().openDocument ?? WEB?.openDocument;
+  const store = currentProjectStore();
+  if (store.openDocument) return (id, file) => store.openDocument!(id, file);
+  return WEB?.openDocument;
 }

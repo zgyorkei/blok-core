@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.6.26
+
+The plan document's Open button works with a store an app gives whose
+`openDocument` reads `this` (BLOK.CORE.PROJECTS-NO-ELECTRON.FIX1).
+`planDocumentOpener()` returned the given store's `openDocument` loose, and
+`DerivedPlanSource` calls it bare, so a store handed to `setProjectStore`
+whose `openDocument` is a method lost its `this` when the button was pressed.
+`planDocumentOpener()` now takes the store once and returns a function that
+calls `openDocument` on it, as `projectStore.openDocument` does. The desktop
+app's own `window.desktop.projects.openDocument` and the web bridge's are
+returned as before.
+
+- Spec in `src/app/planDocumentsBridge.test.ts`: a store given through
+  `setProjectStore` whose `openDocument` is a method reading `this` is opened
+  through `planDocumentOpener()` and sees its own `this`; the opener keeps the
+  store it was taken from; a store without `openDocument` leaves the web
+  bridge's; the desktop app's still wins over a given store.
+
 ## 0.6.25
 
 The desktop's project files without Electron, a store an app gives, and the

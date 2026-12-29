@@ -11,6 +11,8 @@ import {readFileSync} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {afterEach, describe, expect, it, vi} from 'vitest';
+import {setProjectStore} from '../projects/index';
+import type {ProjectStore} from '../projects/store';
 import {
   planDocumentOpener,
   planDocumentsBridge,
@@ -45,6 +47,7 @@ const web = (openDocument?: WebPlanDocumentsBridge['openDocument']): WebPlanDocu
 
 afterEach(() => {
   setWebPlanDocumentsBridge(null);
+  setProjectStore(null);
   vi.unstubAllGlobals();
 });
 
@@ -115,6 +118,78 @@ describe('planDocumentOpener', () => {
     expect(planDocumentOpener()).toBe(open);
     setWebPlanDocumentsBridge(web());
     expect(planDocumentOpener()).toBeUndefined();
+  });
+});
+
+/** A store an app gives (setProjectStore) whose openDocument is a method that reads `this`; the rest is not used here. */
+class OwnStore implements ProjectStore {
+  readonly kind = 'browser' as const;
+  readonly opened: string[] = [];
+  list = never;
+  open = never;
+  create = never;
+  rename = never;
+  setItemMode = never;
+  save = never;
+  saveSync = (): void => {
+    throw new Error('not in this spec');
+  };
+  duplicate = never;
+  remove = never;
+  exportToFile = never;
+  importFromFile = never;
+  openDocument(id: string, file: string): Promise<void> {
+    this.opened.push(`${id}/${file}`);
+    return Promise.resolve();
+  }
+}
+
+describe('planDocumentOpener with a store an app gave', () => {
+  it("calls the store's openDocument on the store, though the page calls the result bare", async () => {
+    const own = new OwnStore();
+    const viaWeb: string[] = [];
+    vi.stubGlobal('window', {});
+    setWebPlanDocumentsBridge(web((id, file) => Promise.resolve(void viaWeb.push(`${id}/${file}`))));
+    setProjectStore(own);
+    const open = planDocumentOpener();
+    expect(open).toBeDefined();
+    await open!('proj-1', 'Plan.pdf');
+    expect(own.opened).toEqual(['proj-1/Plan.pdf']);
+    expect(viaWeb).toEqual([]);
+  });
+
+  it('takes the store once: the opener it returned keeps that store, though another is given after', async () => {
+    const first = new OwnStore();
+    const second = new OwnStore();
+    vi.stubGlobal('window', {});
+    setProjectStore(first);
+    const open = planDocumentOpener();
+    setProjectStore(second);
+    await open!('proj-1', 'Plan.pdf');
+    expect(first.opened).toEqual(['proj-1/Plan.pdf']);
+    expect(second.opened).toEqual([]);
+  });
+
+  it("is the web bridge's where the store has no openDocument", () => {
+    vi.stubGlobal('window', {});
+    const without: ProjectStore = {...new OwnStore(), openDocument: undefined};
+    setProjectStore(without);
+    expect(planDocumentOpener()).toBeUndefined();
+    const open = (): Promise<void> => Promise.resolve();
+    setWebPlanDocumentsBridge(web(open));
+    expect(planDocumentOpener()).toBe(open);
+  });
+
+  it("is still the desktop app's own in the desktop app, whatever store was given", async () => {
+    const own = new OwnStore();
+    const viaDesktop: string[] = [];
+    const open = (id: string, file: string): Promise<void> => Promise.resolve(void viaDesktop.push(`${id}/${file}`));
+    setProjectStore(own);
+    vi.stubGlobal('window', {desktop: {projects: {openDocument: open}}});
+    expect(planDocumentOpener()).toBe(open);
+    await planDocumentOpener()!('proj-1', 'Plan.pdf');
+    expect(viaDesktop).toEqual(['proj-1/Plan.pdf']);
+    expect(own.opened).toEqual([]);
   });
 });
 
