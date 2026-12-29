@@ -1,5 +1,59 @@
 # Changelog
 
+## 0.6.27
+
+The built-in appliances as a catalogue an app can show, search and add from
+(BLOK.CORE.APPLIANCES-CATALOGUE). The Appliances tab of Blok (design pick B,
+BLOK.APPLIANCES.DESIGN) needs the list of every built-in model with its
+colours, size and parts, grouped by category with the brand under it, a
+checked maker's page to fill the link, and a way to make a project item from a
+model and a chosen colour that the existing matcher recognises. Until now the
+models were only matched from an item's name, url and offer text, with no list
+to read. Added only: nothing existing changes, and no app wiring is done here.
+
+- `src/data/brandModels.ts`: `BrandModel.productUrl`, the maker's own page for
+  the model, checked, left out where it was not (never guessed). All 25 models
+  have one (7 Philips Avent, 18 Nespresso). A Philips page holds the part
+  number, so `brandModelOf` matches an item that carries it as its url.
+- `src/data/applianceCatalogue.ts` (new, `blok-core/data/applianceCatalogue`,
+  no React): `APPLIANCES`, the 25 models as `Appliance` records (id, brand,
+  maker, name, category and its label, size in metres and in millimetres, size
+  text, parts, codes, variants, finishes with a colour name, a swatch and codes,
+  a swatch, `productUrl` or null, and the `BrandModel` itself), sorted by
+  category, then brand; `APPLIANCE_CATEGORY_ORDER`, `APPLIANCE_BRANDS`.
+  `groupAppliances(list, 'category' | 'brand')` for the menu's groups with the
+  other level under them; `searchAppliances(query, list)`, the design's
+  weighted search (parts, codes, variants, name, finishes, brand and category,
+  colours; every word must match); `filterAppliances(list, {category, brand,
+  query})`; `chosenFinish(appliance, name?)`; `colourSwatch(name)`;
+  `applianceById`, `applianceOfModel`, `applianceCategories`, `applianceBrands`,
+  `applianceBrandFamily`.
+- The item an Add makes: `itemFromAppliance(appliance | id, {finish,
+  placement, id?, collectedAt?})` returns an `Item` whose name is
+  "Brand Model Colour" (with a part number or a code in brackets only where the
+  plain name would not be matched), whose url is the model's page, and whose
+  size is the model's, so `brandModelOf`, `brandFinishOf` and
+  `builtInModelOf` give the model and the colour back and the 3D model, the
+  colour and the size come with it. `applianceItemName(appliance, finish)`
+  makes the name; `applianceOfItem(item)` gives `{appliance, finish}` back, or
+  null for an item that is not a built-in model. The placement is the caller's:
+  the room selected on the plan and the floor.
+- `src/data/applianceThumbnail.ts` (new, `blok-core/data/applianceThumbnail`):
+  `applianceThumbnail(appliance, {swatch?, fill?})`, the design's vector
+  drawing as an SVG string (one drawing per kind: Vertuo machine, Vertuo with
+  milk, Original machine, Original with milk, frother, bottle warmer,
+  steriliser, blender), in the chosen colour; `thumbnailKind(appliance)`. A
+  simple drawing, not a render of the 3D model.
+- Specs: `src/data/applianceCatalogue.test.ts` (the list, the groups, the
+  filter, the search, the colour chosen, and the item an Add makes, with every
+  model in every colour made into an item and matched back to the same model,
+  colour and size); `src/data/applianceThumbnail.test.ts` (the drawing for each
+  model: valid, safe, in the colour, ids that do not collide);
+  `src/data/brandModels.test.ts` (every model's page is an https address on its
+  own maker's site, a Philips address holds a listed part number and matches
+  its model).
+- README: "The appliance catalogue", how to list, group, search and add.
+
 ## 0.6.26
 
 The plan document's Open button works with a store an app gives whose

@@ -134,6 +134,42 @@ describe('the library', () => {
   });
 });
 
+// The maker's page of each model (BLOK.CORE.APPLIANCES-CATALOGUE), checked to load on 29 December 2026: the address
+// an item made from the model keeps, which the Appliances menu links to.
+describe('a model’s product page', () => {
+  const withPage = BRAND_MODELS.filter((model) => model.productUrl);
+
+  it('is held for every one of the 25 models, each on its maker’s own site, each its own', () => {
+    expect(BRAND_MODELS).toHaveLength(25);
+    expect(withPage).toHaveLength(25);
+    const urls = withPage.map((model) => model.productUrl!);
+    expect(new Set(urls).size).toBe(urls.length);
+    for (const model of BRAND_MODELS) {
+      const url = new URL(model.productUrl!);
+      expect(url.protocol, model.id).toBe('https:');
+      expect(url.search + url.hash, model.id).toBe('');
+      expect(url.hostname, model.id).toBe(model.id.startsWith('avent-') ? 'www.philips.co.uk' : 'www.nespresso.com');
+      expect(url.pathname, model.id).toMatch(model.id.startsWith('avent-') ? /^\/c-p\/[A-Z0-9]+_\d{2}\/[a-z0-9-]+$/ : /^\/uk\/en\/order\/(machines|accessories)\/(vertuo|original)\/[a-z0-9-]+$/);
+    }
+  });
+
+  it('has a Philips address that holds the model’s own part number and one of its listed variants', () => {
+    for (const model of BRAND_MODELS.filter((entry) => entry.id.startsWith('avent-'))) {
+      const code = /\/c-p\/([A-Z0-9]+_\d{2})\//.exec(model.productUrl!)![1];
+      expect(model.variants, model.id).toContain(code.replace('_', '/'));
+      // The address alone names the model: a piece with only it is that model.
+      expect(brandModelOf({name: '', url: model.productUrl}), model.id).toBe(model);
+    }
+  });
+
+  it('is the page of the newer part where the one first listed is discontinued, and of the part listed first where two share a page name', () => {
+    const page = (id: string) => BRAND_MODELS.find((model) => model.id === id)?.productUrl;
+    expect(page('avent-scf284')).toBe('https://www.philips.co.uk/c-p/SCF284_02/avent-3-in-1-electric-steam-steriliser');
+    expect(page('avent-scf883')).toBe('https://www.philips.co.uk/c-p/SCF883_02/4-in-1-healthy-baby-food-maker');
+    expect(page('nespresso-vertuo-plus')).toBe('https://www.nespresso.com/uk/en/order/machines/vertuo/vertuo-plus-cherry-red-d');
+  });
+});
+
 describe('a baby appliance’s type, from its name', () => {
   it.each([
     ['Philips Avent Premium steriliser and dryer', 'bottleSteriliser'],
