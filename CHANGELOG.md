@@ -1,5 +1,54 @@
 # Changelog
 
+## 0.6.25
+
+The desktop's project files without Electron, a store an app gives, and the
+guard on two writers in the desktop app's own saves
+(BLOK.CORE.PROJECTS-NO-ELECTRON). `electron/projects.cjs` required Electron
+for the data folder, the export folder, the save and open dialogs, the
+Recycle Bin and the opening of a plan document, so a local service that keeps
+the same files (BLOK.AI's Chrome app) could load it only with a stand-in for
+Electron. `projects/index` picked the desktop store or the browser's own
+storage with no way to give another. And the desktop app wrote each save
+unguarded, so it could write over a change the app in a browser had made.
+
+- `electron/projectStore.cjs` (new, the store moved out of `projects.cjs`):
+  the format, the cleaning and the atomic writes as they were, and
+  `createProjectStore(host)`: `dataFolder()` and `trashItem(dir)` needed,
+  `documentsFolder()`, `showSaveDialog(win, options)`,
+  `showOpenDialog(win, options)`, `openPath(file)` and `changedElsewhere`
+  optional (without a dialog an export or an import is canceled, without
+  `openPath` a document is not opened). `provideProjectStore(store)` gives the
+  process's store, which `electron/projects.cjs` is from then on;
+  `CHANGED_ELSEWHERE` and `isLightPatch` are exported.
+- `electron/projects.cjs`: the given store, else the store over Electron
+  (each part of Electron read as it is used); where neither is there it says
+  so plainly.
+- The guard on two writers, in the store's `update(id, patch, {expect,
+  writer})`: a save whose page last had the project at `expect` and finds the
+  file changed since by another is refused (error code `CHANGED_ELSEWHERE`,
+  the host's sentence or `CHANGED_ELSEWHERE`) and writes nothing; a rename or
+  the item mode alone is written and answered `behind: true`; a save that
+  finds the file as the same writer's last save left it (the save at close) is
+  taken. Without an `expect` a save is taken as before.
+- The desktop app: `projects:update` and `projects:updateSync` pass the guard
+  on, the writer prefixed with the window's id. `projects/desktopStore` keeps
+  the `updatedAt` of the copy the page opened, made or imported (never the
+  list's), moved on by its own saves and kept after a save answered
+  `behind`, and sends it with a random id per page. `SaveGuard` in
+  `types/bridge`; `update` answers `behind?`.
+- `projects/index`: `setProjectStore(store)`, `setProjectsBridge(bridge)`
+  (the desktop store over a bridge with the desktop's calls) and
+  `currentProjectStore()`; `projectStore` asks the current store at each call.
+  In the desktop app its own bridge stays the store's.
+- `ProjectStore.openDocument` (optional): the desktop store's, where its
+  bridge has one. `planDocumentOpener()` in a browser is the given store's,
+  else the web plan documents bridge's.
+- Specs: `test/electron/projectStore.test.ts` (the store over a host with no
+  Electron, the guard on two writers, `projects.cjs` given a store, over
+  Electron, and with neither) and `src/projects/desktopStore.test.ts` (the
+  desktop store's guard, the store an app gives, the Open button's opener).
+
 ## 0.6.24
 
 A browser's new project from plan documents goes through a web bridge

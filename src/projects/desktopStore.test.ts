@@ -24,7 +24,10 @@ function documentAt(updatedAt: string, name = 'Flat') {
     createdAt: '2026-12-01T10:00:00.000Z',
     updatedAt,
     floorplan: {source: 'generated', id: 'plan', label: 'Plan'},
-    plan: {rooms: []},
+    plan: {
+      rooms: [{id: 'living', code: '01', polygon: [{x: 0, y: 0}, {x: 4, y: 0}, {x: 4, y: 3}], labelPosition: {x: 1, y: 1}}],
+      boundingBox: {minX: 0, maxX: 4, minY: 0, maxY: 3},
+    },
     items: [],
     itemMode: 'domestic',
     flooring: {},

@@ -166,7 +166,7 @@ left out (`partsSkipped`).
 
 An export carries the media files a project points at (`referencedMedia`,
 the same list in `projects/format` for the page and in
-`electron/projects.cjs` for the main process): the items' photos, their
+`electron/projectStore.cjs` for the main process): the items' photos, their
 cut-outs and 3D models, the floors' pictures, the plan's derivation pictures,
 the parts' files, and for a piece placed from a design (`item.design`, its id
 and version) that version's blueprints, `design-<id>-v<n>-blueprint.pdf` and
@@ -176,6 +176,35 @@ has none: they travel when they are there and are never listed as missing
 (`optionalMedia`). An import writes them under the names its pieces give and
 no others, and keeps this computer's file where one of that name is already
 there.
+
+The desktop's project files can be kept by a process without Electron too (a
+local service that serves them to the app in a browser).
+`electron/projectStore.cjs` has the format, the cleaning and the atomic writes,
+and `createProjectStore(host)` takes what the desktop app gets from Electron:
+the data folder (`dataFolder()`) and the Recycle Bin (`trashItem(dir)`) are
+needed; the export folder (`documentsFolder()`), the save and open dialogs
+(`showSaveDialog(win, options)`, `showOpenDialog(win, options)`, answered as
+Electron's are), the opening of a plan document (`openPath(file)`) and the
+sentence a refused save is told (`changedElsewhere`) are not. Give the store
+with `provideProjectStore(store)` before anything requires
+`electron/projects.cjs`, and every file that reaches the projects through it
+(plan documents, renders, the assistants' bridge) gets that store.
+`electron/projects.cjs` is the desktop app's store over Electron where none was
+given.
+
+Two programs can write the same project (the desktop app and the app in a
+browser through such a service). A save names the `updatedAt` of the copy its
+page has and the page's own id (`update(id, patch, {expect, writer})`); one
+that finds the file changed since by another is refused with the error code
+`CHANGED_ELSEWHERE` and a sentence to show, and a rename or the item mode
+alone is written and answered `behind: true`. The desktop store
+(`projects/desktopStore`) sends both.
+
+A page reaches the projects through `projectStore` (`projects/index`): the
+desktop app's files in the desktop app, else the store an app gave
+(`setProjectStore(store)`, or `setProjectsBridge(bridge)` for a bridge with the
+desktop's calls), else the browser's own storage. A plan document's Open
+button uses the given store's `openDocument` where it has one.
 
 The shell (`ui/App`) opens the app's list at launch and a project in the
 view of its kind; it knows no kind of its own. The app registers each kind
