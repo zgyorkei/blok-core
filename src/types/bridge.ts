@@ -59,6 +59,12 @@ export interface McpApplyRequest {
 /** The window's answer to an apply: the fields it took and saved, or why it took none (or, past the first part, why it stopped). */
 export type McpApplyAnswer = {ok: true; fields: string[]} | {ok: false; error: string};
 
+/** What a save names for the guard on two writers: the project's updatedAt the page last had, and the page's own id. */
+export interface SaveGuard {
+  expect?: string;
+  writer?: string;
+}
+
 export interface DesktopBridge {
   isElectron: boolean;
   platform: string;
@@ -178,7 +184,14 @@ export interface DesktopBridge {
         vendorChoice?: unknown;
         /** An app's own parts of a project (ProjectParts), by key; the main process keeps each as it is told. */
         [part: string]: unknown;
-      }) => Promise<{updatedAt: string}>;
+      },
+      /**
+       * The guard on two writers (electron/projectStore.cjs update): the updatedAt the page last had and its own id. A
+       * save that finds the file changed since by another is refused with a sentence to show; a rename or the item mode
+       * alone is taken and answered `behind`. A bridge that guards by itself (BLOK.AI's Chrome app's) need not read it.
+       */
+      guard?: SaveGuard,
+    ) => Promise<{updatedAt: string; behind?: boolean}>;
     updateSync: (
       id: string,
       patch: {
@@ -193,7 +206,9 @@ export interface DesktopBridge {
         vendorChoice?: unknown;
         /** An app's own parts of a project (ProjectParts), by key; the main process keeps each as it is told. */
         [part: string]: unknown;
-      }) => {ok: true} | {ok: false; error: string};
+      },
+      guard?: SaveGuard,
+    ) => {ok: true} | {ok: false; error: string};
     duplicate: (id: string) => Promise<unknown>;
     remove: (id: string) => Promise<void>;
     export: (id: string) => Promise<

@@ -32,6 +32,11 @@ export interface ProjectStore {
   exportToFile(id: string): Promise<{saved: boolean; missingMedia: number}>;
   /** The imported project, or null if the user cancelled the file picker. */
   importFromFile(): Promise<ProjectDocument | null>;
+  /**
+   * Opens one of the plan documents a project was derived from (its own app on the desktop, a tab in a browser), where
+   * the store's bridge can; absent where it cannot, and then no Open button is offered.
+   */
+  openDocument?(id: string, file: string): Promise<void>;
 }
 
 /**

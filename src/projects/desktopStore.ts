@@ -5,7 +5,7 @@
 
 /** Projects as files in the desktop app's data folder, through the preload bridge. */
 
-import {DesktopBridge} from '../types/bridge';
+import {DesktopBridge, SaveGuard} from '../types/bridge';
 import {carriedParts, sentParts} from './parts';
 import {ProjectDocument} from '../types/project';
 import {listEntryFor, parseProjectDocument} from './format';
@@ -34,7 +34,35 @@ function checked(raw: unknown): ProjectDocument {
   return parsed.document;
 }
 
+/** This page's own id, for the guard on two writers: a random one per store (one per page load). */
+function newWriter(): string {
+  const uuid = globalThis.crypto?.randomUUID?.();
+  return uuid ?? `w-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
+}
+
+/**
+ * The desktop's projects through a bridge (the desktop app's own, or one an app answers elsewhere).
+ *
+ * The guard on two writers (BLOK.CORE.PROJECTS-NO-ELECTRON): each save names the updatedAt of the copy this page has
+ * (the one it opened or made, moved on by its own saves) and the page's own id, so the main process refuses one made
+ * over a change of another's (the app in a browser, another window) rather than writing over it. The list gives names
+ * only: it is also read while a project is open, and its newer updatedAt would let the open copy's next save write
+ * over the change that made it. A bridge that guards by itself may leave the guard unread.
+ */
 export function createDesktopStore(bridge: Bridge): ProjectStore {
+  const writer = newWriter();
+  /** The updatedAt of the copy of each project this page has. */
+  const known = new Map<string, string>();
+  const remember = (document: ProjectDocument) => {
+    if (typeof document.updatedAt === 'string' && document.updatedAt) known.set(document.id, document.updatedAt);
+  };
+  const guard = (id: string): SaveGuard => ({expect: known.get(id), writer});
+  const update = async (id: string, patch: Parameters<Bridge['update']>[1]) => {
+    const made = await call(() => bridge.update(id, patch, guard(id)));
+    // behind: a rename taken over a change made elsewhere; the copy the page has is still the older one.
+    if (!made?.behind && typeof made?.updatedAt === 'string') known.set(id, made.updatedAt);
+  };
+
   return {
     kind: 'desktop',
 
@@ -46,13 +74,14 @@ export function createDesktopStore(bridge: Bridge): ProjectStore {
     async open(id) {
       const parsed = parseProjectDocument(await call(() => bridge.read(id)), id);
       if (!parsed.ok) throw new Error(parsed.message);
+      remember(parsed.document);
       return parsed.document;
     },
 
     async create(input) {
       const {name, content, migratedFrom} = input;
       const {floorplan, plan} = withPlan(input);
-      return checked(
+      return made(
         await call(() =>
           bridge.create({
             name,
@@ -74,21 +103,22 @@ export function createDesktopStore(bridge: Bridge): ProjectStore {
     },
 
     async rename(id, name) {
-      await call(() => bridge.update(id, {name}));
+      await update(id, {name});
     },
 
     async setItemMode(id, mode) {
-      await call(() => bridge.update(id, {itemMode: mode}));
+      await update(id, {itemMode: mode});
     },
 
     async save(id, content) {
       const {items, itemMode, flooring, balustrade, surroundings, ceilings, guides, editedWalls, vendorChoice} = content;
-      await call(() => bridge.update(id, {items, itemMode, flooring, balustrade, surroundings, ceilings, guides, editedWalls, vendorChoice, ...sentParts(content, 'save')}));
+      await update(id, {items, itemMode, flooring, balustrade, surroundings, ceilings, guides, editedWalls, vendorChoice, ...sentParts(content, 'save')});
     },
 
     saveSync(id, content) {
       const {items, itemMode, flooring, balustrade, surroundings, ceilings, guides, editedWalls, vendorChoice} = content;
-      const result = bridge.updateSync(id, {items, itemMode, flooring, balustrade, surroundings, ceilings, guides, editedWalls, vendorChoice, ...sentParts(content, 'save')});
+      // The window is closing, so no updatedAt is kept from it: the main process knows it wrote it for this page.
+      const result = bridge.updateSync(id, {items, itemMode, flooring, balustrade, surroundings, ceilings, guides, editedWalls, vendorChoice, ...sentParts(content, 'save')}, guard(id));
       if (!result.ok) throw new Error(result.error);
     },
 
@@ -98,6 +128,7 @@ export function createDesktopStore(bridge: Bridge): ProjectStore {
 
     async remove(id) {
       await call(() => bridge.remove(id));
+      known.delete(id);
     },
 
     async exportToFile(id) {
@@ -107,7 +138,16 @@ export function createDesktopStore(bridge: Bridge): ProjectStore {
 
     async importFromFile() {
       const result = await call(() => bridge.import());
-      return result.canceled ? null : checked(result.document);
+      return result.canceled ? null : made(result.document);
     },
+
+    ...(bridge.openDocument ? {openDocument: (id: string, file: string) => call(() => bridge.openDocument!(id, file))} : {}),
   };
+
+  /** A project this page made (created or imported): checked, and its updatedAt kept as the copy it has. */
+  function made(raw: unknown): ProjectDocument {
+    const document = checked(raw);
+    remember(document);
+    return document;
+  }
 }

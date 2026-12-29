@@ -52,18 +52,25 @@ module.exports = {
       assertTrusted(event);
       return projects().create(input);
     });
-    ctx.handle('projects:update', (event, id, patch) => {
+    // A save names what its page last had (guard: expect, writer), so one made over a change of another's (the app in a
+    // browser, another window) is refused rather than written over it (projectStore.cjs update). The writer is the
+    // page's own id within its window.
+    const guardOf = (event, guard) => ({
+      expect: typeof guard?.expect === 'string' ? guard.expect : undefined,
+      writer: typeof guard?.writer === 'string' && guard.writer ? `${event.sender.id}:${guard.writer}` : undefined,
+    });
+    ctx.handle('projects:update', (event, id, patch, guard) => {
       assertTrusted(event);
-      return projects().update(id, patch);
+      return projects().update(id, patch, guardOf(event, guard));
     });
     // The save made while the window closes. It has to be synchronous: the page
     // is gone before an asynchronous reply could arrive. The reply is always
     // set, or the renderer would wait on it forever.
-    ctx.on('projects:updateSync', (event, id, patch) => {
+    ctx.on('projects:updateSync', (event, id, patch, guard) => {
       let reply = {ok: false, error: 'Not saved.'};
       try {
         assertTrusted(event);
-        projects().update(id, patch);
+        projects().update(id, patch, guardOf(event, guard));
         reply = {ok: true};
       } catch (error) {
         reply = {ok: false, error: error instanceof Error ? error.message : String(error)};

@@ -14,9 +14,11 @@
  * `!window.desktop` to know they are in a browser.
  *
  * A plan document kept with a project opens through the same place (`planDocumentOpener`): the desktop app's
- * `window.desktop.projects.openDocument` (the system's PDF viewer), or the web bridge's (a browser tab).
+ * `window.desktop.projects.openDocument` (the system's PDF viewer), or in a browser the project store's an app gave
+ * (projects/index.ts), else the web bridge's (a browser tab).
  */
 
+import {currentProjectStore} from '../projects/index';
 import type {DesktopBridge} from '../types/bridge';
 
 /** The desktop's calls for plan documents, as a web bridge answers them too. */
@@ -72,10 +74,11 @@ export function planPictureUrl(id: string, file: string): string {
 
 /**
  * How a plan document kept with a project opens: the desktop app's `window.desktop.projects.openDocument` in the desktop app
- * (none where it has none), the web bridge's in a browser; undefined without either.
+ * (none where it has none); in a browser, the project store's an app gave (setProjectsBridge, setProjectStore in
+ * projects/index.ts: its bridge's openDocument), else the web bridge's; undefined without any.
  */
 export function planDocumentOpener(): PlanDocumentOpener | undefined {
   const app = desktop();
   if (app) return app.openDocument;
-  return WEB?.openDocument;
+  return currentProjectStore().openDocument ?? WEB?.openDocument;
 }
