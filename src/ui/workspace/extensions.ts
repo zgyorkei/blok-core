@@ -92,6 +92,24 @@ export interface WorkspaceContext {
   plan: FloorPlanModel;
   /** Opens a view tab by its id. */
   openTab: (id: string) => void;
+  /**
+   * The id of the room selected on the plan, or null when none is: the workspace's one selection, which the plan, the 3D
+   * view, the Room Inspector and the items panel show and set, heard here whichever of them set it.
+   */
+  selectedRoom: string | null;
+  /**
+   * Selects a room by its id, as a press on it on the plan does, or none with null; an id the open plan has no room of
+   * selects none (`roomToSelect`). The same function from render to render.
+   */
+  selectRoom: (id: string | null) => void;
+}
+
+/**
+ * The room `selectRoom` selects: the plan's room of that id, or null for null or for an id the plan has no room of, so the
+ * selection is cleared rather than left on a room that is not there.
+ */
+export function roomToSelect<R extends {id: string}>(rooms: readonly R[], id: string | null): R | null {
+  return id === null ? null : (rooms.find((room) => room.id === id) ?? null);
 }
 
 /** A view beside the plan and the 3D view, with its button after theirs. */

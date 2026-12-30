@@ -49,6 +49,7 @@ import { appIdentity } from '../app/identity';
 import { mcpBridge } from '../app/mcpBridge';
 import {
   applyStageFields,
+  roomToSelect,
   useWorkspaceScene,
   WorkspaceContext,
   workspaceDialogs,
@@ -119,8 +120,10 @@ export function Workspace({ project, store, onExit }: WorkspaceProps) {
   // Navigation View Tab: the plan, 3D, the schedules, the reference, or an app part's tab by its id.
   const [activeView, setActiveView] = useState<string>('2d');
 
-  // Selected Room
+  // Selected Room: the plan, the 3D view and the inspector set it; the items panel and the app parts' tabs, panels and
+  // buttons set it by its id, with the open plan's room of that id (or none).
   const [selectedRoom, setSelectedRoom] = useState<RoomData | null>(null);
+  const selectRoom = useCallback((id: string | null) => setSelectedRoom(roomToSelect(APARTMENT_DATA.rooms, id)), []);
 
   // Inspector Sidebar
   const [showInspector, setShowInspector] = useState(true);
@@ -556,6 +559,8 @@ export function Workspace({ project, store, onExit }: WorkspaceProps) {
     onSurroundingsChange: setSurroundings,
     plan,
     openTab: setActiveView,
+    selectedRoom: selectedRoom?.id ?? null,
+    selectRoom,
   };
   const tabs = workspaceTabs().filter((tab) => !tab.when || tab.when(context));
   const panels = workspacePanels().filter((panel) => !panel.when || panel.when(context));
@@ -1021,9 +1026,7 @@ export function Workspace({ project, store, onExit }: WorkspaceProps) {
                   flooring={flooring}
                   mode={itemMode}
                   focusRoomId={selectedRoom?.id ?? null}
-                  onFocusRoom={(roomId) =>
-                    setSelectedRoom(APARTMENT_DATA.rooms.find((room) => room.id === roomId) ?? null)
-                  }
+                  onFocusRoom={selectRoom}
                   ceilings={ceilings}
                   projectId={project.id}
                   projectName={project.name}

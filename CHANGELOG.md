@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.6.28
+
+A workspace tab, panel or toolbar button hears the room selected on the plan
+and can select one (BLOK.CORE.WORKSPACE-SELECTED-ROOM). The workspace kept its
+selected room to itself: an app part heard it only through a card in the Room
+Inspector, which is given the room's id, so a room selected with the items
+panel open was not heard (Blok's Appliances tab worked around it that way).
+Added only: no existing field changes, and an extension written for 0.6.27
+type-checks as it is.
+
+- `WorkspaceContext.selectedRoom`: the id of the room selected on the plan, or
+  null. It is the workspace's one selection, which the plan, the 3D view, the
+  Room Inspector and the items panel show and set.
+- `WorkspaceContext.selectRoom(id | null)`: selects the open plan's room of
+  that id, as a press on it on the plan does, or none; an id the plan has no
+  room of selects none. The same function from render to render. The items
+  panel's room now goes through it too.
+- `roomToSelect(rooms, id)` (`blok-core/ui/workspace/extensions`): the room
+  `selectRoom` selects, null for null or an unknown id.
+- Spec in `src/ui/workspace/extensions.test.ts`: the room looked up in the
+  open plan, none for null or an unknown id, and a tab that names the room
+  selected and selects another by its id.
+- README: "What an app registers" names the two fields.
+
 ## 0.6.27
 
 The built-in appliances as a catalogue an app can show, search and add from

@@ -6,14 +6,16 @@
 import {describe, expect, it} from 'vitest';
 import {createElement} from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
+import {APARTMENT_DATA} from '../../data/floorplanData';
 import type {ScenePart} from '../../three/sceneParts';
-import type {Appliance} from '../../types/floorplan';
+import type {Appliance, RoomData} from '../../types/floorplan';
 import type {Item} from '../../types/items';
 import {
   designRebuilder,
   inspectorCards,
   itemCardSections,
   registerWorkspaceExtension,
+  roomToSelect,
   useProjectListSections,
   usePlanFixtureLook,
   useWorkspaceScene,
@@ -94,6 +96,34 @@ describe('workspace extensions registry (the contract an app fills)', () => {
     };
     renderToStaticMarkup(createElement(Probe));
     expect(seen).toEqual([{kind: 'sink', fill: '#8b5a2b', attributes: {'data-shed': 'bench'}}, null, [shedPart], [], ['shed']]);
+  });
+});
+
+describe('the room selected on the plan, as a tab, a panel or a button is given it (BLOK.CORE.WORKSPACE-SELECTED-ROOM)', () => {
+  /** A tab that names the room selected on the plan, and selects the kitchen when pressed, as an app's tab does. */
+  const Beds = ({selectedRoom, selectRoom}: Pick<WorkspaceContext, 'selectedRoom' | 'selectRoom'>) =>
+    createElement('button', {onClick: () => selectRoom('05_kitchen')}, selectedRoom ? `Bed in ${selectedRoom}` : 'No room');
+
+  it('selects the open plan room of the id, and none for null or for an id the plan has no room of', () => {
+    const kitchen = APARTMENT_DATA.rooms.find((room) => room.id === '05_kitchen');
+    expect(kitchen).toBeDefined();
+    expect(roomToSelect(APARTMENT_DATA.rooms, '05_kitchen')).toBe(kitchen);
+    expect(roomToSelect(APARTMENT_DATA.rooms, null)).toBeNull();
+    expect(roomToSelect(APARTMENT_DATA.rooms, 'no_such_room')).toBeNull();
+  });
+
+  it('hears the selection by its id and sets it by an id, over the selection the workspace keeps', () => {
+    // As Workspace.tsx keeps it: one room of the open plan or none, given to the context as its id with a setter by id.
+    let selected: RoomData | null = null;
+    const selectRoom = (id: string | null) => {
+      selected = roomToSelect(APARTMENT_DATA.rooms, id);
+    };
+    const contextNow = () => ({selectedRoom: selected?.id ?? null, selectRoom});
+    expect(renderToStaticMarkup(createElement(Beds, contextNow()))).toBe('<button>No room</button>');
+    (Beds(contextNow()).props as {onClick: () => void}).onClick();
+    expect(renderToStaticMarkup(createElement(Beds, contextNow()))).toBe('<button>Bed in 05_kitchen</button>');
+    contextNow().selectRoom('no_such_room');
+    expect(contextNow().selectedRoom).toBeNull();
   });
 });
 

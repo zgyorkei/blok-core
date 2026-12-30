@@ -287,7 +287,11 @@ registerWorkspaceExtension({
 
 Tabs, panels and toolbar buttons are given the workspace's context
 (`WorkspaceContext`: the project, its items, the plan as changed, the
-surroundings, `openTab`). Each slot is read across the extensions in the
+surroundings, `openTab`, and the room selected on the plan: `selectedRoom`,
+its id or null, and `selectRoom(id | null)`, which selects a room as a press on
+the plan does; it is the one selection the plan, the 3D view, the Room
+Inspector and the items panel show, so a tab hears a room selected with any
+sidebar panel open). Each slot is read across the extensions in the
 order they were registered, and a second registration of an id replaces the
 first. Register them before the first render: the workspace calls the
 stages' hooks in that order on each render. `useProjectList` adds a tile,
