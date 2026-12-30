@@ -62,6 +62,12 @@ export interface BrandModel {
   colours: string[];
   /** Where its size is from. */
   source: string;
+  /**
+   * The maker's page for it, checked to load (BLOK.CORE.APPLIANCES-CATALOGUE, December 2026): a product made
+   * from it takes this as its page's address. Left out when no page has been checked, never guessed. A Philips
+   * address holds the part number, so the piece made with it is matched as this model by its address alone.
+   */
+  productUrl?: string;
 }
 
 interface Brand {
@@ -71,6 +77,10 @@ interface Brand {
 }
 
 const mm = (width: number, depth: number, height: number) => ({width: width / 1000, depth: depth / 1000, height: height / 1000});
+
+/** Where each maker's product pages are: a Philips page is /c-p/<part>_<region>/<name>, a Nespresso one is under /order/. */
+const PHILIPS_PAGE = 'https://www.philips.co.uk/c-p/';
+const NESPRESSO_PAGE = 'https://www.nespresso.com/uk/en/order/';
 
 /**
  * Philips Avent's electric kitchen appliances, as philips.co.uk sold them in December 2026. Philips states each
@@ -88,6 +98,8 @@ const AVENT: Brand = {
       parts: ['SCF359'], variants: ['SCF359/00', 'SCF359/20'],
       names: [['2in1', 'warm', 'steril'], ['2in1', 'melegit', 'steril']],
       size: mm(150, 210.5, 260.4), colours: ['white', 'grey'],
+      // One Philips page calls it discontinued; its page still loads, and no newer one is named.
+      productUrl: `${PHILIPS_PAGE}SCF359_00/2-in-1-warmer-steriliser-premium`,
       source: 'philips.co.uk/c-p/SCF359_00 (260.4 x 150 x 210.5 mm)',
     },
     {
@@ -95,6 +107,7 @@ const AVENT: Brand = {
       parts: ['SCF293'], variants: ['SCF293/00', 'SCF293/01', 'SCF293/02'],
       names: [['steril', 'dry'], ['steril', 'szarit'], ['premium', 'steril']],
       size: mm(304, 191, 378), colours: ['white', 'grey'],
+      productUrl: `${PHILIPS_PAGE}SCF293_01/avent-steriliser`,
       source: 'philips.co.uk/c-p/SCF293_01 and its leaflet, documents.philips.com/assets/20210106/566ba78efc1640e98276aca8004ee446.pdf (304 x 191 x 378 mm, 2.4 kg)',
     },
     {
@@ -102,6 +115,7 @@ const AVENT: Brand = {
       parts: ['SCF291'], variants: ['SCF291/00', 'SCF291/01', 'SCF291/30'],
       names: [['advanced', 'steril']],
       size: mm(304, 183, 359), colours: ['white', 'grey'],
+      productUrl: `${PHILIPS_PAGE}SCF291_01/avent-steriliser`,
       source: 'philips.co.uk/c-p/SCF291_01 and its leaflet, documents.philips.com/assets/20220407/49fc135ad4b245f29deeae7000294b1e.pdf (304 x 183 x 359 mm, 1.78 kg)',
     },
     {
@@ -109,6 +123,8 @@ const AVENT: Brand = {
       parts: ['SCF284'], variants: ['SCF284/01', 'SCF284/02', 'SCF284/03', 'SCF284/04', 'SCF284/05'],
       names: [['3in1', 'steril']],
       size: mm(290, 160, 350), colours: ['white', 'grey'],
+      // The SCF284_01 page is marked discontinued; the newer SCF284_02 is this model's page.
+      productUrl: `${PHILIPS_PAGE}SCF284_02/avent-3-in-1-electric-steam-steriliser`,
       source: 'Philips leaflet SCF284-287, documents.philips.com/assets/20201021/8e7ca01b19e946cd8cc9ac5b01538da8.pdf (290 x 160 x 350 mm)',
     },
     {
@@ -116,6 +132,7 @@ const AVENT: Brand = {
       parts: ['SCF358'], variants: ['SCF358/00'],
       names: [['premium', 'warm'], ['premium', 'melegit']],
       size: mm(160.4, 148.55, 139.9), colours: ['white', 'grey'],
+      productUrl: `${PHILIPS_PAGE}SCF358_00/avent-fast-bottle-warmer`,
       source: 'philips.co.uk/c-p/SCF358_00 (160.4 x 139.9 x 148.55 mm, W x H x D)',
     },
     {
@@ -123,6 +140,7 @@ const AVENT: Brand = {
       parts: ['SCF355'], variants: ['SCF355/07', 'SCF355/08', 'SCF355/09'],
       names: [['fast', 'warm'], ['gyors', 'melegit']],
       size: mm(160.4, 148.55, 139.9), colours: ['white', 'grey'],
+      productUrl: `${PHILIPS_PAGE}SCF355_09/advanced-fast-bottle-warmer`,
       source: 'philips.co.uk/c-p/SCF355_09 (160.4 x 139.9 x 148.55 mm, W x H x D)',
     },
     {
@@ -130,6 +148,8 @@ const AVENT: Brand = {
       parts: ['SCF883', 'SCF885'], variants: ['SCF883/01', 'SCF883/02', 'SCF885/01'],
       names: [['4in1', 'food'], ['4in1', 'steamer'], ['4in1', 'bebiet'], ['steamer', 'blender']],
       size: mm(245, 194, 368), colours: ['white', 'dark grey', 'clear'],
+      // SCF885_01 has a page of the same name; this model covers both parts, and the SCF883_02 page is the one kept.
+      productUrl: `${PHILIPS_PAGE}SCF883_02/4-in-1-healthy-baby-food-maker`,
       source: 'philips.co.uk/c-p/SCF883_02 (245 W x 194 D x 368 H mm, 2.47 kg; SCF885/01 is the same steamer-blender)',
     },
   ],
@@ -168,6 +188,7 @@ const NESPRESSO: Brand = {
         finish('Black Truffle', '#333333', ['GCV5-*-BK', 'SVE850BTR'], 'truffle', ...BLACK),
         finish('Brushed Stainless Steel', '#adb2bd', ['GCV5-*-ME', 'SVE850BSS'], 'stainless', 'steel', 'acel', 'rozsdamentes'),
       ],
+      productUrl: `${NESPRESSO_PAGE}machines/vertuo/vertuo-creatista-stainless-steel`,
       source: 'nespresso.com/uk, vertuo-creatista-stainless-steel (24.5 x 41.7 x 32.2 cm); Sage SVE850 named there',
     },
     {
@@ -179,6 +200,7 @@ const NESPRESSO: Brand = {
         finish('Matte Black', '#222121', ['GDV5-*-BK', 'ENV300.B'], ...BLACK),
         finish('White', '#ffffff', ['GDV5-*-WH', 'ENV300.W'], ...WHITE),
       ],
+      productUrl: `${NESPRESSO_PAGE}machines/vertuo/vertuo-lattissima-matte-white-and-glossy`,
       source: "nespresso.com/uk, vertuo-lattissima-matte-white-and-glossy (19 x 40.7 x 31.5 cm); De'Longhi ENV300 named there",
     },
     {
@@ -187,6 +209,7 @@ const NESPRESSO: Brand = {
       names: [['vertuo', 'pop+'], ['vertuo', 'pop plus'], ['vertuo', 'popplus']],
       size: mm(219, 356, 265), colours: ['titan'],
       finishes: [finish('Titan', '#857f7b', ['GCV6-*-TI'], 'titan')],
+      productUrl: `${NESPRESSO_PAGE}machines/vertuo/vertuo-pop-plus-titan-nespresso-coffee-machine`,
       source: "nespresso.com/uk, vertuo-pop-plus-titan-nespresso-coffee-machine (219 x 356 x 265 mm, its water tank at its side); De'Longhi ENV92 as retailers list it",
     },
     {
@@ -202,6 +225,7 @@ const NESPRESSO: Brand = {
         finish('Coconut White', '#e9e0d2', ['GCV2-*-WH'], 'coconut', ...WHITE),
         finish('Lilac', '#ead6f6', ['GCV2-*-LI'], 'lilac', 'lila'),
       ],
+      productUrl: `${NESPRESSO_PAGE}machines/vertuo/vertuo-pop-candy-pink-nespresso-coffee-machine`,
       source: "nespresso.com/uk, vertuo-pop-candy-pink-nespresso-coffee-machine (13.6 x 42.6 x 25 cm); De'Longhi ENV90 and Krups XN920 as retailers list them",
     },
     {
@@ -219,6 +243,7 @@ const NESPRESSO: Brand = {
         finish('Matt Black', '#141517', ['GCV1-*-MB'], 'matt black', 'matt fekete', ...BLACK),
         finish('White', '#ffffff', ['GDV1-*-WH', 'ENV120.W'], ...WHITE),
       ],
+      productUrl: `${NESPRESSO_PAGE}machines/vertuo/vertuo-next-dark-grey`,
       source: "nespresso.com/uk, vertuo-next-dark-grey (14.2 x 42.9 x 31.4 cm, 4 kg); De'Longhi ENV120 and Krups XN910 as retailers list them",
     },
     {
@@ -233,6 +258,7 @@ const NESPRESSO: Brand = {
         finish('Pearl White', '#dcd8d2', ['MD1-*-WH'], 'pearl', ...WHITE),
         finish('Ink Black', '#37393b', ['MC1-*-BK', 'XN9408'], 'ink', ...BLACK),
       ],
+      productUrl: `${NESPRESSO_PAGE}machines/vertuo/vertuo-up-ink-black`,
       source: "nespresso.com/uk, vertuo-up-ink-black (12 x 49 x 25.5 cm with its water tank at the back, as drawn; 22 x 39 x 25.5 cm with it turned to the side); De'Longhi ENV200, Krups XN940 and Breville BNV620 as retailers list them",
     },
     {
@@ -244,6 +270,8 @@ const NESPRESSO: Brand = {
         finish('Cherry Red', '#a50d24', ['GDB2-*-CR'], 'cherry', ...RED),
         finish('Ink Black', '#1d1d1f', ['GCB2-*-IB'], 'ink', ...BLACK),
       ],
+      // The page of the cherry red one; it carries no GCB2 or GDB2 code, so the model is matched by its name.
+      productUrl: `${NESPRESSO_PAGE}machines/vertuo/vertuo-plus-cherry-red-d`,
       source: "Krups XN903140 as retailers list it (220 x 349 x 325.1 mm, its water tank at its side); nespresso.com/uk sells it (GCB2, GDB2) with no size stated; De'Longhi ENV150 and ENV155 as retailers list them",
     },
     {
@@ -255,6 +283,7 @@ const NESPRESSO: Brand = {
         finish('Black', '#171717', ['F531-*-BK', 'EN640.B'], ...BLACK),
         finish('White', '#e9e8e8', ['F531-*-WH', 'EN640.W', 'EN650.WH'], ...WHITE),
       ],
+      productUrl: `${NESPRESSO_PAGE}machines/original/delonghi-gran-lattissima-dark-coffee-machine`,
       source: "nespresso.com/uk, delonghi-gran-lattissima-dark-coffee-machine (20.3 x 36.7 x 27.6 cm, 5.2 kg); De'Longhi EN640 and EN650 named there",
     },
     {
@@ -266,6 +295,7 @@ const NESPRESSO: Brand = {
         finish('Black', '#1d1d1f', ['F121-*-BK', 'EN510.B'], ...BLACK),
         finish('White', '#ffffff', ['F121-*-WH', 'EN510.W'], ...WHITE),
       ],
+      productUrl: `${NESPRESSO_PAGE}machines/original/lattissima-one-coffee-machine-shadow-black`,
       source: "nespresso.com/uk, lattissima-one-coffee-machine-shadow-black (15.4 x 32.4 x 25.6 cm); De'Longhi EN510 named there",
     },
     {
@@ -274,6 +304,7 @@ const NESPRESSO: Brand = {
       names: [['creatista', 'pro']],
       size: mm(196.5, 429.4, 327.5), colours: ['aluminium'],
       finishes: [finish('Aluminium', '#adb2bd', ['J620-*-ME'], 'aluminium', 'steel', 'acel')],
+      productUrl: `${NESPRESSO_PAGE}machines/original/creatista-pro-coffee-machine-sage`,
       source: 'nespresso.com/uk, creatista-pro-coffee-machine-sage (429.4 x 327.5 x 196.5 labelled W x D x H in cm: depth, height and width in mm, as its comparison table\'s 19.6 x 42.9 x 32.8 cm); Sage BNE900 as retailers list it',
     },
     {
@@ -285,6 +316,7 @@ const NESPRESSO: Brand = {
         finish('Black Truffle', '#1d1d1f', ['J520-*-MB'], 'truffle', ...BLACK),
         finish('Stainless Steel', '#e0dfdb', ['J520-*-ME'], 'stainless', 'steel', 'acel', 'rozsdamentes'),
       ],
+      productUrl: `${NESPRESSO_PAGE}machines/original/creatista-plus-sage-coffee-machine`,
       source: 'nespresso.com/uk, creatista-plus-sage-coffee-machine (17.1 x 39.3 x 30.8 cm, 5.46 kg); Sage BNE800 as retailers list it',
     },
     {
@@ -296,6 +328,7 @@ const NESPRESSO: Brand = {
         finish('Chrome', '#808080', ['D140-*-SW'], 'swarovski', 'chrome', 'krom'),
         finish('Titan', '#b6afa9', ['D140-*-TI'], 'titan'),
       ],
+      productUrl: `${NESPRESSO_PAGE}machines/original/citiz-platinum-titan-coffee-machine`,
       source: 'nespresso.com/uk, citiz-platinum-titan-coffee-machine (13 x 38.9 x 27.4 cm, 4 kg)',
     },
     {
@@ -309,6 +342,7 @@ const NESPRESSO: Brand = {
         finish('Black', '#1d1d1f', ['D123-*-BK'], ...BLACK),
         finish('White', '#ffffff', ['D123-*-WH'], ...WHITE),
       ],
+      productUrl: `${NESPRESSO_PAGE}machines/original/citizandmilk-d123-white-refresh`,
       source: "nespresso.com/uk, citizandmilk-d123-white-refresh (21.9 x 37.2 x 27.8 cm, 4 kg, an Aeroccino at its side); De'Longhi EN267 and Krups XN760 as retailers list them",
     },
     {
@@ -324,6 +358,8 @@ const NESPRESSO: Brand = {
         finish('Limousine Black', '#1d1d1f', ['D113-*-BK'], 'limousine', ...BLACK),
         finish('White', '#ffffff', ['D113-*-WH'], ...WHITE),
       ],
+      // The page of the limousine black one; it carries no C113 or D113 code, so the model is matched by its name.
+      productUrl: `${NESPRESSO_PAGE}machines/original/nespresso-citiz-limousine-black-refresh`,
       source: "nespresso.com/uk, its Original machines' comparison table (13.0 x 37.2 x 27.8 cm); De'Longhi EN167 and Krups XN740 as retailers list them, Magimix's 11744 (pink) named there",
     },
     {
@@ -336,6 +372,7 @@ const NESPRESSO: Brand = {
         finish('Intense Grey', '#808080', ['C30-*-GR'], ...GREY),
         finish('Matte Black', '#1d1d1f', ['C30-*-MM'], ...BLACK),
       ],
+      productUrl: `${NESPRESSO_PAGE}machines/original/essenza-mini-c30-matt-black`,
       source: "nespresso.com/uk, essenza-mini-c30-matt-black and its comparison table (8.4 x 33.0 x 20.4 cm); De'Longhi EN85 and Krups XN110 as retailers list them",
     },
     {
@@ -348,6 +385,7 @@ const NESPRESSO: Brand = {
         finish('Dark Green', '#008000', ['C62-*-GR'], 'green', 'zold'),
         finish('Silver', '#cccccc', ['D62-*-SI'], 'silver', 'ezust'),
       ],
+      productUrl: `${NESPRESSO_PAGE}machines/original/pixie-coffee-machine-silver`,
       source: 'nespresso.com/uk, pixie-coffee-machine-silver (11.66 x 32.42 x 23.46 cm)',
     },
     {
@@ -355,6 +393,7 @@ const NESPRESSO: Brand = {
       parts: [], codes: ['4192', '4194'], variants: ['4192-GB-SI-NE2', '4194-GB-SI-NE'],
       names: [['aeroccino4'], ['aeroccino 4']],
       size: mm(100, 100, 170), colours: ['silver'],
+      productUrl: `${NESPRESSO_PAGE}accessories/original/aeroccino-4-milk-frother`,
       source: 'nespresso.com/uk, aeroccino-4-milk-frother (diameter 10 cm, height 17 cm)',
     },
     {
@@ -363,6 +402,7 @@ const NESPRESSO: Brand = {
       // A plain "Aeroccino" is taken for the 3, the one most sold alone and with machines.
       names: [['aeroccino3'], ['aeroccino 3'], ['aeroccino']],
       size: mm(90, 90, 186), colours: ['black'],
+      productUrl: `${NESPRESSO_PAGE}accessories/original/aeroccino-3-black`,
       source: 'nespresso.com/uk, aeroccino-3-black (9 x 18.6 cm, its width across and its height)',
     },
   ],

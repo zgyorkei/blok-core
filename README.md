@@ -69,7 +69,7 @@ a peer dependency: the app installs it, so there is one copy.
 | Path | What is there |
 | --- | --- |
 | `blok-core/types/*` | `floorplan`, `items`, `project`, `planDocuments`, `ceilings`, `flooring`, `guides`, `surroundings`, `terrace`, `vendors`, `climate` |
-| `blok-core/data/*` | `floorplanData` (the open plan, a live binding), `startingPlan`, `planScale`, `openings`, `closingWalls`, `wallEdits`, `guides`, `footprints`, `fixtures`, `ceilings`, `terrace`, `viewLayout`, `navigation`, `activeProject`, `itemGrouping`, `offers`, `attachments`, `compare`, `promptLayout`, `renderUsage`, `productImage`, `shops`, `aiRoutes`; items: `itemCategories` (the types and the classifier), `itemForm`, `itemListCsv`, `modelQueue`, `designModel`, `plantLookup`; surroundings and light: `environments`, `sunlight`, `sunExposure`; rendering: `renderPrompt` |
+| `blok-core/data/*` | `floorplanData` (the open plan, a live binding), `startingPlan`, `planScale`, `openings`, `closingWalls`, `wallEdits`, `guides`, `footprints`, `fixtures`, `ceilings`, `terrace`, `viewLayout`, `navigation`, `activeProject`, `itemGrouping`, `offers`, `attachments`, `compare`, `promptLayout`, `renderUsage`, `productImage`, `shops`, `aiRoutes`; items: `itemCategories` (the types and the classifier), `itemForm`, `itemListCsv`, `modelQueue`, `designModel`, `plantLookup`, `brandModels` (the built-in models of branded products), `applianceCatalogue` and `applianceThumbnail` (their menu, see [The appliance catalogue](#the-appliance-catalogue)); surroundings and light: `environments`, `sunlight`, `sunExposure`; rendering: `renderPrompt` |
 | `blok-core/three/*` | The 3D scene: `buildApartmentScene`, `buildModelScene`, `buildRoomScene`, `sceneParts`, `itemObject`, `itemShapes`, `modelAnatomy`, `mounting`, `walls`, `ceilings`, `balustrade`, `surroundings`, `sunlight` |
 | `blok-core/data/plans/sample.json` | The plan a new project starts on: a made-up two-bedroom flat |
 | `blok-core/projects/*` | `planModel` (a stored plan checked before it is drawn), `planDocumentRoles`, `planRevision` |
@@ -309,6 +309,39 @@ builds: register the builder with `registerBlenderScene`
 The MCP page side (`mcp/core`) reads a project as the workspace does, for an
 MCP server in the app's main process: the app re-exports it from its own core
 with its registrations and its own tools, and bundles that.
+
+### The appliance catalogue
+
+`data/applianceCatalogue` is every built-in model of `data/brandModels` (25 in
+December 2026: Philips Avent's bottle warmers, sterilisers and baby food maker,
+Nespresso's machines and Aeroccino frothers) as the list an Appliances menu
+reads. It is built from `BRAND_MODELS`, so a brand added there is listed with
+nothing more to write. An `Appliance` has the brand (without its maker), the
+name, the category and its label, the size in metres and millimetres, the
+part numbers and codes, the colours it is sold in (`finishes`, each with a
+swatch) or the one it has (`fixedColours`), and `productUrl`, the maker's page,
+checked to load, or `null` where none has been (never a guess).
+
+```ts
+import {APPLIANCES, filterAppliances, groupAppliances, itemFromAppliance} from 'blok-core/data/applianceCatalogue';
+import {applianceThumbnail} from 'blok-core/data/applianceThumbnail';
+
+// By category with its brands under it, or by brand with its categories under it.
+const groups = groupAppliances(filterAppliances(APPLIANCES, {brand: 'Nespresso', query: 'grey'}), 'category');
+
+// What an Add makes: a project item the matcher takes for that model in that colour,
+// so the views draw its 3D model, in its colour, at its size.
+const item = itemFromAppliance('nespresso-vertuo-next', {finish: 'Dark Grey', placement: {x: 2, y: 1, rotation: 0}});
+const picture = applianceThumbnail(APPLIANCES[0], {swatch: '#696868'}); // an SVG string
+```
+
+The item's name has the brand, the model and the colour, its address is the
+model's page, and a part number or a code is added to the name only where
+those would not name the model (`applianceItemName`). It is placed where the
+caller says: the catalogue knows no room or surface. `applianceOfItem` reads an
+item back as its appliance and colour. `searchAppliances` ranks by part number,
+code, variant, name, finish, brand and category, colour words, each word of the
+search found in some field.
 
 ### Settings an app needs
 
