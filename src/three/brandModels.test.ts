@@ -20,8 +20,6 @@ import {formOf, shapeOf} from './itemShapes';
 
 /** The views' loader reads the file the address names, as the page would fetch it. */
 vi.stubGlobal('fetch', async (input: string | Request) => new Response(readFileSync(fileURLToPath(typeof input === 'string' ? input : input.url))));
-/** Node has no ProgressEvent, which three's FileLoader raises as the body streams in. */
-vi.stubGlobal('ProgressEvent', class extends Event {});
 
 const fileOf = (id: string) => fileURLToPath(brandModelUrl({id})!);
 

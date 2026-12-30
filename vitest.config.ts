@@ -10,5 +10,7 @@ export default defineConfig({
   test: {
     include: ['src/**/*.test.ts', 'test/**/*.test.ts'],
     environment: 'node',
+    // The browser globals three's loaders need that Node lacks (test/setup/progressEvent.ts).
+    setupFiles: ['test/setup/progressEvent.ts'],
   },
 });
