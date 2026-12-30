@@ -55,7 +55,7 @@ const KINDS: readonly string[] = ['domestic', 'industrial'];
 /** Registers the app's identity; a second registration replaces the first. */
 export function registerAppIdentity(app: AppIdentity): void {
   const modes: unknown = app.itemModes;
-  if (modes !== undefined && (!Array.isArray(modes) || modes.length === 0 || modes.some((mode) => !KINDS.includes(mode)))) {
+  if (modes !== undefined && (!Array.isArray(modes) || modes.length === 0 || modes.some((mode: unknown) => typeof mode !== 'string' || !KINDS.includes(mode)))) {
     throw new TypeError(`An app identity's itemModes lists 'domestic', 'industrial' or both, not ${JSON.stringify(modes)}.`);
   }
   identity = app;

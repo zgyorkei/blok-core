@@ -126,6 +126,11 @@ describe('which kinds of project an app offers (identity.itemModes)', () => {
     expect(() => identity.registerAppIdentity({...SHED, itemModes} as unknown as AppIdentity)).toThrow(/itemModes lists 'domestic', 'industrial' or both/);
   });
 
+  it.each([[[1]], [['industrial', 1]], [[null]]])('turns away a non-string in itemModes %j with a TypeError', async (itemModes) => {
+    const {identity} = await fresh();
+    expect(() => identity.registerAppIdentity({...SHED, itemModes} as unknown as AppIdentity)).toThrow(TypeError);
+  });
+
   it('is plain data: it survives JSON, as the shared identity file would carry it', async () => {
     const {identity, modes} = await fresh();
     identity.registerAppIdentity(JSON.parse(JSON.stringify({...SHED, itemModes: ['industrial']})));
