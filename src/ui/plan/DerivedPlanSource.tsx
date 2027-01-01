@@ -17,6 +17,7 @@ import {PlanStage} from '../../types/floorplan';
 import {PageRole, PlanDocumentRef} from '../../types/planDocuments';
 import {itemsBridge} from '../../app/itemsBridge';
 import {planDocumentOpener} from '../../app/planDocumentsBridge';
+import {crossOriginFor} from '../crossOriginFor';
 
 const m2 = (value: number | undefined) => (value === undefined ? '—' : `${value.toFixed(2).replace('.', ',')} m²`);
 
@@ -47,7 +48,7 @@ const StagePicture: React.FC<{stage: PlanStage; onOpen: () => void}> = ({stage, 
       className="group relative block w-full rounded-lg overflow-hidden border border-slate-700 bg-white cursor-zoom-in"
       title="Open it full size"
     >
-      <img src={url} alt={stage.title} className="w-full max-h-[34rem] object-contain" onError={() => setFailed(true)} data-testid="stage-image" />
+      <img src={url} alt={stage.title} crossOrigin={crossOriginFor(url)} className="w-full max-h-[34rem] object-contain" onError={() => setFailed(true)} data-testid="stage-image" />
       <span className="absolute top-2 right-2 flex items-center gap-1 px-2 py-1 rounded-md bg-slate-900/80 text-[10px] text-slate-200 opacity-0 group-hover:opacity-100 transition-opacity">
         <Maximize2 className="w-3 h-3" /> Full size
       </span>
@@ -75,7 +76,7 @@ const Lightbox: React.FC<{stage: PlanStage; onClose: () => void}> = ({stage, onC
         </button>
       </div>
       <div className="flex-1 overflow-auto p-4" onClick={onClose}>
-        {url && <img src={url} alt={stage.title} className="mx-auto max-w-none bg-white" onClick={(event) => event.stopPropagation()} />}
+        {url && <img src={url} alt={stage.title} crossOrigin={crossOriginFor(url)} className="mx-auto max-w-none bg-white" onClick={(event) => event.stopPropagation()} />}
       </div>
     </div>
   );

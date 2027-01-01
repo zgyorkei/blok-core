@@ -16,6 +16,7 @@ import React, {useState} from 'react';
 import {AlertTriangle, Check, Copy, Loader2, Sparkles, X} from 'lucide-react';
 import {blenderPicture, BlenderControls, BlenderStill} from './blender/useBlender';
 import {BlenderStillPanel} from './BlenderStillPanel';
+import {crossOriginFor} from './crossOriginFor';
 
 interface DollhouseOverlayProps {
   open: boolean;
@@ -125,6 +126,7 @@ export const DollhouseOverlay: React.FC<DollhouseOverlayProps> = ({
             <>
               <img
                 src={bridge.items.mediaUrl(file)}
+                crossOrigin={crossOriginFor(bridge.items.mediaUrl(file))}
                 alt="Dollhouse render of the plan"
                 className="w-full rounded-lg"
               />

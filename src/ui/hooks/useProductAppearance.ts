@@ -14,8 +14,10 @@
  * web bridge passes it on (BLOK.CORE.WEB-ITEMS-PASS). The page can read the
  * photos' pixels because they are served from the same origin: the desktop
  * app's media folder, or the collector service's media route that also serves
- * the page. A page on another origin than its service has its canvas tainted:
- * the read fails, is skipped for the session, and the views keep the name's
+ * the page. A page on another origin than its service (the hosted page and
+ * desktop-kit's local service) asks for the photo with CORS (crossOriginFor),
+ * which the service answers; where it does not, the canvas is tainted: the
+ * read fails, is skipped for the session, and the views keep the name's
  * colour, as without a bridge.
  */
 
@@ -24,6 +26,7 @@ import {analysePhoto, APPEARANCE_VERSION, PhotoAnalysis} from '../../data/produc
 import {Item, ItemAppearance} from '../../types/items';
 import {UseItemsResult} from './useItems';
 import {itemsBridge} from '../../app/itemsBridge';
+import {crossOriginFor} from '../crossOriginFor';
 
 /** Photos are read at most this big on their longer side: plenty for a mask and the colours. */
 const MAX_SIDE = 800;
@@ -46,6 +49,9 @@ export function photosToRead(items: Item[]): string[] {
 function loadImage(url: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const image = new Image();
+    // Its pixels are read back: a service on another origin (the hosted page and the local service) must allow it by CORS, or the canvas is tainted. Set before src; never assigned undefined, which would make it 'undefined', read as anonymous.
+    const crossOrigin = crossOriginFor(url);
+    if (crossOrigin) image.crossOrigin = crossOrigin;
     image.onload = () => resolve(image);
     image.onerror = () => reject(new Error('The photo could not be loaded.'));
     image.src = url;

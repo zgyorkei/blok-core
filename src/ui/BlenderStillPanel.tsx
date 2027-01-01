@@ -14,6 +14,7 @@ import {createPortal} from 'react-dom';
 import {AlertTriangle, Download, FolderOpen, Loader2, Maximize2, Square, Sun, X} from 'lucide-react';
 import {BlenderControls} from './blender/useBlender';
 import {blenderBridge} from '../app/blenderBridge';
+import {crossOriginFor} from './crossOriginFor';
 
 interface Props {
   blender: BlenderControls;
@@ -77,7 +78,7 @@ function StillPicture({picture, alt}: {picture: string; alt: string}) {
         title="See it full frame"
         className="group relative w-full h-full flex items-center justify-center cursor-zoom-in focus:outline-none"
       >
-        <img src={picture} alt={alt} data-testid="blender-still" className="max-w-full max-h-full object-contain rounded-lg" />
+        <img src={picture} alt={alt} crossOrigin={crossOriginFor(picture)} data-testid="blender-still" className="max-w-full max-h-full object-contain rounded-lg" />
         <span className="absolute top-2 right-2 flex items-center gap-1 px-2 py-1 rounded-md bg-slate-950/75 text-[10px] font-semibold text-slate-200 opacity-70 group-hover:opacity-100 pointer-events-none">
           <Maximize2 className="w-3 h-3" />
           Full frame
@@ -106,7 +107,7 @@ function StillPicture({picture, alt}: {picture: string; alt: string}) {
             className="fixed inset-0 z-[100] bg-black/95 flex items-center justify-center p-4 cursor-zoom-out"
           >
             {/* As large as the window holds, up or down, its shape kept. */}
-            <img src={picture} alt={alt} className="w-full h-full object-contain" />
+            <img src={picture} alt={alt} crossOrigin={crossOriginFor(picture)} className="w-full h-full object-contain" />
             <button
               onClick={() => setFull(false)}
               title="Close (Esc)"

@@ -52,6 +52,7 @@ import {useWorkspaceScene} from './workspace/extensions';
 import {RoomView3D, RoomView3DHandle} from './RoomView3D';
 import {RenderBaseButtons} from './RenderBaseButtons';
 import {BlenderStillPanel} from './BlenderStillPanel';
+import {crossOriginFor} from './crossOriginFor';
 import {blenderPicture, BlenderStill, useBlender} from './blender/useBlender';
 import {BlenderSceneInput} from './blender/builder';
 import {referenceSheet} from './blender/sheet';
@@ -433,6 +434,7 @@ export const RoomVisualiserModal: React.FC<RoomVisualiserModalProps> = ({
                 <div className="max-w-full max-h-full flex flex-col items-center">
                   <img
                     src={itemsCalls.mediaUrl(currentRender)}
+                    crossOrigin={crossOriginFor(itemsCalls.mediaUrl(currentRender))}
                     alt={`AI render looking ${view.headingLabel}`}
                     className="max-w-full min-h-0 object-contain rounded-lg"
                   />

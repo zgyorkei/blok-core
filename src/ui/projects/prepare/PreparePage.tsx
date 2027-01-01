@@ -54,6 +54,7 @@ import {
 import {PageCanvas} from './PageCanvas';
 import {emptyMarks, FIXTURE_NAMES, MarkForm, MarksList, MarksOverlay, Selection, Tool, useMarking} from './marks';
 import {planDocumentsBridge, planPictureUrl} from '../../../app/planDocumentsBridge';
+import {crossOriginFor} from '../../crossOriginFor';
 
 interface Props {
   documentId: string;
@@ -254,6 +255,9 @@ export const PreparePage: React.FC<Props> = ({documentId, documentName, page, pr
 
   const loadMask = async (url: string) => {
     const picture = new Image();
+    // Read back below (getImageData): from another origin (the hosted page and the local service) it needs CORS, or the canvas is tainted. Set before src; never assigned undefined, which would make it 'undefined', read as anonymous.
+    const crossOrigin = crossOriginFor(url);
+    if (crossOrigin) picture.crossOrigin = crossOrigin;
     picture.src = url;
     await picture.decode();
     const canvas = mask.current!;
@@ -916,7 +920,7 @@ export const PreparePage: React.FC<Props> = ({documentId, documentName, page, pr
                 </table>
                 {trial.pictures.rooms && (
                   <button onClick={() => setEnlarged(trial.pictures.rooms)} className="block w-full rounded overflow-hidden bg-white border border-slate-800" title="See it larger">
-                    <img src={trial.pictures.rooms} alt="The rooms as traced" className="w-full" data-testid="trial-picture" />
+                    <img src={trial.pictures.rooms} alt="The rooms as traced" crossOrigin={crossOriginFor(trial.pictures.rooms)} className="w-full" data-testid="trial-picture" />
                   </button>
                 )}
               </div>
@@ -947,7 +951,7 @@ export const PreparePage: React.FC<Props> = ({documentId, documentName, page, pr
 
       {enlarged && (
         <div className="fixed inset-0 z-[70] bg-black/85 flex items-center justify-center p-6" onClick={() => setEnlarged(null)}>
-          <img src={enlarged} alt="The rooms as traced" className="max-w-full max-h-full object-contain bg-white rounded" />
+          <img src={enlarged} alt="The rooms as traced" crossOrigin={crossOriginFor(enlarged)} className="max-w-full max-h-full object-contain bg-white rounded" />
         </div>
       )}
     </div>

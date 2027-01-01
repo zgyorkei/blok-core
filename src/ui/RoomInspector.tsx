@@ -22,6 +22,7 @@ import { RoomFlooringCard } from './RoomFlooringCard';
 import { inspectorCards } from './workspace/extensions';
 import { RoomVisualiserModal } from './RoomVisualiserModal';
 import { itemsBridge } from '../app/itemsBridge';
+import { crossOriginFor } from './crossOriginFor';
 import {
   DoorOpen,
   Sparkles,
@@ -173,6 +174,7 @@ export const RoomInspector: React.FC<RoomInspectorProps> = ({
                     {floorThumb ? (
                       <img
                         src={floorThumb}
+                        crossOrigin={crossOriginFor(floorThumb)}
                         alt=""
                         title={`Flooring: ${floor?.name}`}
                         className="w-6 h-6 rounded object-cover border border-slate-600"

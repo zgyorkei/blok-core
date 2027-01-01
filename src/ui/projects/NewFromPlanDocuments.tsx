@@ -38,6 +38,7 @@ import {ItemMode, ReportRequest} from '../../types/items';
 import {ReportDialog} from '../diagnostics/ReportDialog';
 import {diagnosticsBridge} from '../../app/diagnosticsBridge';
 import {planDocumentsBridge} from '../../app/planDocumentsBridge';
+import {crossOriginFor} from '../crossOriginFor';
 
 interface Props {
   onClose: () => void;
@@ -454,7 +455,7 @@ export const NewFromPlanDocuments: React.FC<Props> = ({onClose, onCreated}) => {
       {enlarged && (
         <div className="fixed inset-0 z-[60] bg-black/85 flex flex-col items-center justify-center p-6" onClick={() => setEnlarged(null)} data-testid="plan-documents-lightbox">
           <div className="text-sm text-slate-200 mb-3">{enlarged.title}</div>
-          <img src={enlarged.url} alt={enlarged.title} className="max-w-full max-h-[85vh] object-contain bg-white rounded-lg" />
+          <img src={enlarged.url} alt={enlarged.title} crossOrigin={crossOriginFor(enlarged.url)} className="max-w-full max-h-[85vh] object-contain bg-white rounded-lg" />
           <div className="text-[11px] text-slate-500 mt-2">Click anywhere or press Esc to close</div>
         </div>
       )}
@@ -646,7 +647,7 @@ const PageCard: React.FC<{
         title="See it larger"
         className="w-28 h-24 shrink-0 rounded bg-white overflow-hidden flex items-center justify-center"
       >
-        <img src={page.thumbnail} alt={`Page ${page.index}`} className="max-w-full max-h-full object-contain" />
+        <img src={page.thumbnail} alt={`Page ${page.index}`} crossOrigin={crossOriginFor(page.thumbnail)} className="max-w-full max-h-full object-contain" />
       </button>
       <div className="min-w-0 flex-1 space-y-1">
         <div className="flex items-center gap-2">
@@ -916,7 +917,7 @@ const ReviewStep: React.FC<{
               </div>
               {picture && (
                 <button onClick={() => onEnlarge({url: picture, title: stage!.title})} title="See it larger" className="rounded-lg overflow-hidden bg-white border border-slate-800">
-                  <img src={picture} alt={stage!.title} className="w-full object-contain" data-testid="revision-picture" />
+                  <img src={picture} alt={stage!.title} crossOrigin={crossOriginFor(picture)} className="w-full object-contain" data-testid="revision-picture" />
                 </button>
               )}
             </div>
@@ -942,7 +943,7 @@ const ReviewStep: React.FC<{
                   className="shrink-0 w-36 rounded-lg overflow-hidden border border-slate-800 bg-white text-left"
                   title={s.title}
                 >
-                  <img src={result.pictures[s.imageFile!]} alt={s.title} className="w-36 h-24 object-cover" />
+                  <img src={result.pictures[s.imageFile!]} alt={s.title} crossOrigin={crossOriginFor(result.pictures[s.imageFile!])} className="w-36 h-24 object-cover" />
                   <span className="block px-1.5 py-1 text-[9px] text-slate-700 truncate bg-slate-100">
                     {s.order}. {s.title}
                   </span>

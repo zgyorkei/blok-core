@@ -66,6 +66,7 @@ import {ParapetPlacement} from '../../types/terrace';
 import {UseItemsResult} from '../hooks/useItems';
 import {UseFlooringResult} from '../hooks/useFlooring';
 import {useItemsBridge} from '../hooks/useItemsBridge';
+import {crossOriginFor} from '../crossOriginFor';
 import {ItemLightingCard} from './ItemLightingCard';
 import {ItemModelCard} from './ItemModelCard';
 import {ProductFinder} from './ProductFinder';
@@ -247,7 +248,7 @@ const ItemCard: React.FC<{
       <div className="flex gap-2.5">
         <div className="w-12 h-12 shrink-0 rounded-lg bg-slate-900 border border-slate-800 overflow-hidden flex items-center justify-center">
           {thumbnail ? (
-            <img src={thumbnail} alt="" className="w-full h-full object-contain" />
+            <img src={thumbnail} alt="" crossOrigin={crossOriginFor(thumbnail)} className="w-full h-full object-contain" />
           ) : (
             <ImageIcon className="w-4 h-4 text-slate-700" />
           )}

@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.6.29
+
+A picture loaded from another origin carries `crossOrigin='anonymous'`
+(BLOK.CORE.CROSSORIGIN-IMAGES). The hosted BLOK.AI page loads its pictures from
+desktop-kit's local service (`http://127.0.0.1:47380/services/<module>/...`), a
+different origin; desktop-kit's host turns away a request that has no Origin
+header when the browser marks it cross-site, and a plain `<img>` or `new Image()`
+sends none. Nothing changes where the address is the page's own or the desktop
+app's `app://local/...` (its protocol handler sends no CORS headers, so
+`crossOrigin` there would break every picture). No API changes.
+
+- `crossOriginFor(url, pageOrigin)` (`src/ui/crossOriginFor.ts`, internal, not a
+  package export): `'anonymous'` for an absolute http(s) address whose origin
+  differs from the page's, else `undefined`.
+- Used as `crossOrigin={crossOriginFor(src)}` on every `<img>` of a picture from
+  the bridges' media and job addresses: the Blender still and its full frame, the
+  dollhouse and room AI renders, the flooring and item thumbnails, the model
+  queue, the plan's derivation pictures, and the prepare page's and the new
+  project dialog's pictures.
+- The two that read pixels back (`useProductAppearance`'s `loadImage`, the prepare
+  page's `loadMask`) set `image.crossOrigin` before `src`, only where it is
+  needed, so the canvas is not tainted.
+- Spec in `src/ui/crossOriginFor.test.ts`: the hosted page and the service
+  address get `anonymous`; `app://local`, a `blob:`, a `data:`, a relative and a
+  same-origin address get none.
+
 ## 0.6.28
 
 A workspace tab, panel or toolbar button hears the room selected on the plan

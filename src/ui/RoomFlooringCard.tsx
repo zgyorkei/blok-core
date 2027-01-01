@@ -27,6 +27,7 @@ import {typedPrice} from '../data/itemGrouping';
 import {RoomData} from '../types/floorplan';
 import {UseFlooringResult} from './hooks/useFlooring';
 import {useItemsBridge} from './hooks/useItemsBridge';
+import {crossOriginFor} from './crossOriginFor';
 
 interface RoomFlooringCardProps {
   room: RoomData;
@@ -102,7 +103,7 @@ export const RoomFlooringCard: React.FC<RoomFlooringCardProps> = ({room, floorin
           <div className="flex gap-2.5 mt-2">
             <div className="w-14 h-14 shrink-0 rounded-lg bg-slate-900 border border-slate-800 overflow-hidden flex items-center justify-center">
               {thumbnail ? (
-                <img src={thumbnail} alt="" className="w-full h-full object-cover" />
+                <img src={thumbnail} alt="" crossOrigin={crossOriginFor(thumbnail)} className="w-full h-full object-cover" />
               ) : (
                 <ImageIcon className="w-4 h-4 text-slate-700" />
               )}

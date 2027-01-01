@@ -20,6 +20,7 @@ import {describeDuration, ModelProduct, piecesWithoutModelSource, productSeconds
 import {ModelJob, ModelQueue} from '../hooks/useModelQueue';
 import {Item, ModelToolProgress} from '../../types/items';
 import {itemsBridge} from '../../app/itemsBridge';
+import {crossOriginFor} from '../crossOriginFor';
 
 const STEPS: Record<string, string> = {
   unpack: 'Unpacking the 3D model tool, the first time only',
@@ -368,7 +369,7 @@ export const ModelsDialog: React.FC<{queue: ModelQueue; items: Item[]; open: boo
                       className="accent-sky-500"
                     />
                     <span className="w-10 h-10 rounded bg-slate-800 shrink-0 flex items-center justify-center overflow-hidden">
-                      {mediaUrl ? <img src={mediaUrl(product.cutout)} alt="" className="max-w-full max-h-full object-contain" /> : null}
+                      {mediaUrl ? <img src={mediaUrl(product.cutout)} crossOrigin={crossOriginFor(mediaUrl(product.cutout))} alt="" className="max-w-full max-h-full object-contain" /> : null}
                     </span>
                     <span className="flex-1 min-w-0">
                       <span className="block truncate text-[12px] text-slate-100" title={product.name}>

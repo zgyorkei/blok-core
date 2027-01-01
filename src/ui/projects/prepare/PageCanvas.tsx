@@ -13,6 +13,7 @@
 import React, {useCallback, useEffect, useRef, useState} from 'react';
 import {Maximize, Minus, Plus} from 'lucide-react';
 import {Pt} from '../../../types/planDocuments';
+import {crossOriginFor} from '../../crossOriginFor';
 
 interface Props {
   imageUrl: string;
@@ -132,7 +133,7 @@ export const PageCanvas: React.FC<Props> = ({imageUrl, width, height, panning, c
         style={{position: 'absolute', left: 0, top: 0, width, height, transform: `translate(${view.x}px, ${view.y}px) scale(${view.zoom})`, transformOrigin: '0 0'}}
         data-zoom={view.zoom}
       >
-        <img src={imageUrl} alt="" draggable={false} style={{position: 'absolute', left: 0, top: 0, width, height, maxWidth: 'none'}} />
+        <img src={imageUrl} crossOrigin={crossOriginFor(imageUrl)} alt="" draggable={false} style={{position: 'absolute', left: 0, top: 0, width, height, maxWidth: 'none'}} />
         {under}
         <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible', pointerEvents: 'none'}} data-testid="page-overlay">
           {children?.(view.zoom)}
